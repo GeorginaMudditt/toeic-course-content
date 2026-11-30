@@ -338,8 +338,9 @@ export default function StudentAssignmentManager({ student, resources, courses }
         (resource.title || '').toLowerCase().includes(titleSearchNormalized)
 
       // Level filter
-      const levelMatch = selectedLevels.includes('All') || 
-        selectedLevels.includes(resource.level || '')
+      const levelMatch = selectedLevels.includes('All') ||
+        selectedLevels.includes(resource.level || '') ||
+        (resource.level || '').toLowerCase() === 'all'
       
       // Skill filter
       const skillMatch = selectedSkills.includes('All') || 

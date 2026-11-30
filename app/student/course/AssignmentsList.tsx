@@ -1,6 +1,6 @@
 'use client'
 
-import { useMemo } from 'react'
+import { useEffect, useMemo, useRef, type ReactNode } from 'react'
 import Link from 'next/link'
 import { isStudentUploadedResource } from '@/lib/student-uploaded-resource'
 import { useSessionState } from '@/lib/use-session-state'
@@ -99,6 +99,77 @@ function parseAssignmentListView(value: unknown): AssignmentListView {
   }
 }
 
+function ReferenceDocumentsFolder({
+  count,
+  children,
+}: {
+  count: number
+  children: ReactNode
+}) {
+  const detailsRef = useRef<HTMLDetailsElement>(null)
+  useEffect(() => {
+    if (detailsRef.current) detailsRef.current.open = true
+  }, [])
+
+  return (
+    <details ref={detailsRef} className="rounded-lg border border-[#c5c9e4] bg-[#f4f6fb]">
+      <summary className="cursor-pointer px-3 py-3 font-medium text-gray-900">
+        Reference documents
+        <span className="ml-2 text-sm font-normal text-gray-500">{count}</span>
+      </summary>
+      <div className="space-y-2 px-3 pb-3">{children}</div>
+    </details>
+  )
+}
+
+function isReferenceAssignment(assignment: Assignment): boolean {
+  return assignment.resource?.skill === 'REFERENCE'
+}
+
+function AssignmentLink({ assignment, viewAs }: { assignment: Assignment; viewAs?: string }) {
+  const progress = Array.isArray(assignment.progress) ? assignment.progress[0] : null
+  const status = progress?.status || 'NOT_STARTED'
+  const isNew = !(assignment.progress && assignment.progress.length > 0)
+
+  return (
+    <Link
+      href={viewAs ? `/student/assignment/${assignment.id}?viewAs=${viewAs}` : `/student/assignment/${assignment.id}`}
+      className="block p-3 border rounded-lg bg-white hover:bg-gray-50 transition"
+    >
+      <div className="flex justify-between items-center">
+        <div className="flex items-center gap-3">
+          {isNew && (
+            <span className="inline-flex items-center px-3 py-1 rounded-md text-xs font-bold text-white shadow-md" style={{ backgroundColor: '#ef4444' }}>
+              NEW!
+            </span>
+          )}
+          <div>
+            <div className="font-medium text-gray-900">
+              {assignment.resource?.title || 'Unknown Resource'}
+            </div>
+            {assignment.resource && (
+              <div className="text-sm text-gray-500">
+                {isStudentUploadedResource(assignment.resource.content) ? 'PDF' : `${assignment.resource.estimatedHours}h`} • {formatSkill(assignment.resource.skill)} • Level {assignment.resource.level}
+              </div>
+            )}
+          </div>
+        </div>
+        <div className="text-sm">
+          {status === 'COMPLETED' && (
+            <span className="text-green-600 font-medium">✓ Completed</span>
+          )}
+          {status === 'IN_PROGRESS' && (
+            <span className="font-medium" style={{ color: '#38438f' }}>In Progress</span>
+          )}
+          {status === 'NOT_STARTED' && (
+            <span className="text-gray-500">Not Started</span>
+          )}
+        </div>
+      </div>
+    </Link>
+  )
+}
+
 function getAssignmentStatus(assignment: Assignment): ProgressStatusKey {
   const progress = Array.isArray(assignment.progress) ? assignment.progress[0] : null
   const raw = progress?.status as string | undefined
@@ -135,11 +206,6 @@ export default function AssignmentsList({ assignments, viewAs, storageKey }: Pro
   const selectedSkill = categoryOptions.some((option) => option.value === view.selectedSkill)
     ? view.selectedSkill
     : 'All'
-
-  // Check if assignment has been viewed (has progress record)
-  const hasBeenViewed = (assignment: Assignment) => {
-    return assignment.progress && assignment.progress.length > 0
-  }
 
   const matchesSearch = (assignment: Assignment, query: string) => {
     const trimmed = query.trim().toLowerCase()
@@ -203,6 +269,9 @@ export default function AssignmentsList({ assignments, viewAs, storageKey }: Pro
       showStatuses: { ...prev.showStatuses, [key]: !prev.showStatuses[key] },
     }))
   }
+
+  const worksheetAssignments = sortedAssignments.filter((assignment) => !isReferenceAssignment(assignment))
+  const referenceAssignments = sortedAssignments.filter(isReferenceAssignment)
 
   const anyStatusSelected =
     showStatuses.NOT_STARTED || showStatuses.IN_PROGRESS || showStatuses.COMPLETED
@@ -351,53 +420,21 @@ export default function AssignmentsList({ assignments, viewAs, storageKey }: Pro
         </p>
       )}
       <div className="space-y-2">
-        {sortedAssignments.length === 0 ? (
+        {worksheetAssignments.length === 0 && referenceAssignments.length === 0 ? (
           <p className="text-sm text-gray-500">{emptyMessage}</p>
         ) : (
-          sortedAssignments.map((assignment) => {
-            const progress = Array.isArray(assignment.progress) ? assignment.progress[0] : null
-            const status = progress?.status || 'NOT_STARTED'
-            const isNew = !hasBeenViewed(assignment)
-            
-            return (
-              <Link
-                key={assignment.id}
-                href={viewAs ? `/student/assignment/${assignment.id}?viewAs=${viewAs}` : `/student/assignment/${assignment.id}`}
-                className="block p-3 border rounded-lg hover:bg-gray-50 transition"
-              >
-                <div className="flex justify-between items-center">
-                  <div className="flex items-center gap-3">
-                    {isNew && (
-                      <span className="inline-flex items-center px-3 py-1 rounded-md text-xs font-bold text-white shadow-md" style={{ backgroundColor: '#ef4444' }}>
-                        NEW!
-                      </span>
-                    )}
-                    <div>
-                      <div className="font-medium text-gray-900">
-                        {assignment.resource?.title || 'Unknown Resource'}
-                      </div>
-                      {assignment.resource && (
-                        <div className="text-sm text-gray-500">
-                          {isStudentUploadedResource(assignment.resource.content) ? 'PDF' : `${assignment.resource.estimatedHours}h`} • {formatSkill(assignment.resource.skill)} • Level {assignment.resource.level}
-                        </div>
-                      )}
-                    </div>
-                  </div>
-                  <div className="text-sm">
-                    {status === 'COMPLETED' && (
-                      <span className="text-green-600 font-medium">✓ Completed</span>
-                    )}
-                    {status === 'IN_PROGRESS' && (
-                      <span className="font-medium" style={{ color: '#38438f' }}>In Progress</span>
-                    )}
-                    {status === 'NOT_STARTED' && (
-                      <span className="text-gray-500">Not Started</span>
-                    )}
-                  </div>
-                </div>
-              </Link>
-            )
-          })
+          <>
+            {worksheetAssignments.map((assignment) => (
+              <AssignmentLink key={assignment.id} assignment={assignment} viewAs={viewAs} />
+            ))}
+            {referenceAssignments.length > 0 && (
+              <ReferenceDocumentsFolder count={referenceAssignments.length}>
+                {referenceAssignments.map((assignment) => (
+                  <AssignmentLink key={assignment.id} assignment={assignment} viewAs={viewAs} />
+                ))}
+              </ReferenceDocumentsFolder>
+            )}
+          </>
         )}
       </div>
     </div>

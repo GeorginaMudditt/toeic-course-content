@@ -1,0 +1,258 @@
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&display=swap');
+
+  .ipa-sheet {
+    max-width: 920px;
+    margin: 0 auto;
+    color: #1c2430;
+    font-family: "Noto Sans", Arial, sans-serif;
+    line-height: 1.45;
+  }
+
+  .ipa-sheet header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding-bottom: 10px;
+    border-bottom: 2.5px solid #38438f;
+  }
+
+  .ipa-sheet .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .ipa-sheet .brand img {
+    width: 42px;
+    height: 42px;
+  }
+
+  .ipa-sheet .school {
+    margin: 0;
+    color: #38438f;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .ipa-sheet h1 {
+    margin: 2px 0 0;
+    color: #1c2430;
+    font-size: 26px;
+    font-weight: 700;
+  }
+
+  .ipa-sheet .accent {
+    margin: 0;
+    color: #38438f;
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .ipa-sheet h2 {
+    margin: 0 0 8px;
+    color: #38438f;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .ipa-sheet .pair {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 22px;
+    margin-top: 18px;
+  }
+
+  .ipa-sheet table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  .ipa-sheet th {
+    padding: 0 8px 6px 0;
+    color: #6b7280;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-align: left;
+    text-transform: uppercase;
+  }
+
+  .ipa-sheet td {
+    padding: 5px 8px 5px 0;
+    font-size: 16px;
+    vertical-align: baseline;
+  }
+
+  .ipa-sheet tbody tr:nth-child(even) td {
+    background: #f4f6fb;
+  }
+
+  .ipa-sheet td.sound {
+    color: #38438f;
+    font-weight: 700;
+  }
+
+  .ipa-sheet .consonants {
+    margin-top: 18px;
+  }
+
+  .ipa-sheet .columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 16px;
+  }
+
+  @media (max-width: 720px) {
+    .ipa-sheet .pair,
+    .ipa-sheet .columns {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media print {
+    @page {
+      margin: 1.2cm;
+    }
+    .ipa-sheet .pair,
+    .ipa-sheet .columns {
+      grid-template-columns: 1.15fr 0.85fr;
+    }
+    .ipa-sheet .columns {
+      grid-template-columns: 1fr 1fr 1fr;
+    }
+  }
+</style>
+
+<div class="ipa-sheet">
+  <header>
+    <div class="brand">
+      <img src="/brizzle-logo.png" alt="" />
+      <div>
+        <p class="school">Brizzle English School</p>
+        <h1>International Phonetic Alphabet</h1>
+      </div>
+    </div>
+    <p class="accent">British English</p>
+  </header>
+
+  <div class="pair">
+    <section>
+      <h2>Vowels</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Sound</th>
+            <th>Example</th>
+            <th>Phonetics</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="sound">/iː/</td><td>eat</td><td>/iːt/</td></tr>
+          <tr><td class="sound">/ɪ/</td><td>sit</td><td>/sɪt/</td></tr>
+          <tr><td class="sound">/e/</td><td>bed</td><td>/bed/</td></tr>
+          <tr><td class="sound">/æ/</td><td>cat</td><td>/kæt/</td></tr>
+          <tr><td class="sound">/ɑː/</td><td>car</td><td>/kɑː/</td></tr>
+          <tr><td class="sound">/ɒ/</td><td>hot</td><td>/hɒt/</td></tr>
+          <tr><td class="sound">/ɔː/</td><td>saw</td><td>/sɔː/</td></tr>
+          <tr><td class="sound">/ʊ/</td><td>put</td><td>/pʊt/</td></tr>
+          <tr><td class="sound">/uː/</td><td>food</td><td>/fuːd/</td></tr>
+          <tr><td class="sound">/ʌ/</td><td>cup</td><td>/kʌp/</td></tr>
+          <tr><td class="sound">/ɜː/</td><td>bird</td><td>/bɜːd/</td></tr>
+          <tr><td class="sound">/ə/</td><td>about</td><td>/əˈbaʊt/</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>Diphthongs</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Sound</th>
+            <th>Example</th>
+            <th>Phonetics</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="sound">/eɪ/</td><td>day</td><td>/deɪ/</td></tr>
+          <tr><td class="sound">/aɪ/</td><td>time</td><td>/taɪm/</td></tr>
+          <tr><td class="sound">/ɔɪ/</td><td>boy</td><td>/bɔɪ/</td></tr>
+          <tr><td class="sound">/əʊ/</td><td>go</td><td>/gəʊ/</td></tr>
+          <tr><td class="sound">/aʊ/</td><td>now</td><td>/naʊ/</td></tr>
+          <tr><td class="sound">/ɪə/</td><td>near</td><td>/nɪə/</td></tr>
+          <tr><td class="sound">/eə/</td><td>hair</td><td>/heə/</td></tr>
+          <tr><td class="sound">/ʊə/</td><td>pure</td><td>/pjʊə/</td></tr>
+        </tbody>
+      </table>
+    </section>
+  </div>
+
+  <section class="consonants">
+    <h2>Consonants</h2>
+    <div class="columns">
+      <table>
+        <thead>
+          <tr>
+            <th>Sound</th>
+            <th>Example</th>
+            <th>Phonetics</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="sound">/p/</td><td>pen</td><td>/pen/</td></tr>
+          <tr><td class="sound">/b/</td><td>bag</td><td>/bæg/</td></tr>
+          <tr><td class="sound">/t/</td><td>tea</td><td>/tiː/</td></tr>
+          <tr><td class="sound">/d/</td><td>dog</td><td>/dɒg/</td></tr>
+          <tr><td class="sound">/k/</td><td>key</td><td>/kiː/</td></tr>
+          <tr><td class="sound">/g/</td><td>get</td><td>/get/</td></tr>
+          <tr><td class="sound">/tʃ/</td><td>cheese</td><td>/tʃiːz/</td></tr>
+          <tr><td class="sound">/dʒ/</td><td>job</td><td>/dʒɒb/</td></tr>
+        </tbody>
+      </table>
+      <table>
+        <thead>
+          <tr>
+            <th>Sound</th>
+            <th>Example</th>
+            <th>Phonetics</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="sound">/f/</td><td>fish</td><td>/fɪʃ/</td></tr>
+          <tr><td class="sound">/v/</td><td>very</td><td>/ˈveri/</td></tr>
+          <tr><td class="sound">/θ/</td><td>think</td><td>/θɪŋk/</td></tr>
+          <tr><td class="sound">/ð/</td><td>this</td><td>/ðɪs/</td></tr>
+          <tr><td class="sound">/s/</td><td>see</td><td>/siː/</td></tr>
+          <tr><td class="sound">/z/</td><td>zoo</td><td>/zuː/</td></tr>
+          <tr><td class="sound">/ʃ/</td><td>she</td><td>/ʃiː/</td></tr>
+          <tr><td class="sound">/ʒ/</td><td>vision</td><td>/ˈvɪʒən/</td></tr>
+        </tbody>
+      </table>
+      <table>
+        <thead>
+          <tr>
+            <th>Sound</th>
+            <th>Example</th>
+            <th>Phonetics</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="sound">/h/</td><td>house</td><td>/haʊs/</td></tr>
+          <tr><td class="sound">/m/</td><td>man</td><td>/mæn/</td></tr>
+          <tr><td class="sound">/n/</td><td>no</td><td>/nəʊ/</td></tr>
+          <tr><td class="sound">/ŋ/</td><td>sing</td><td>/sɪŋ/</td></tr>
+          <tr><td class="sound">/l/</td><td>leg</td><td>/leg/</td></tr>
+          <tr><td class="sound">/ɹ/</td><td>red</td><td>/ɹed/</td></tr>
+          <tr><td class="sound">/w/</td><td>wet</td><td>/wet/</td></tr>
+          <tr><td class="sound">/j/</td><td>yes</td><td>/jes/</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>

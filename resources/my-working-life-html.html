@@ -1,0 +1,749 @@
+<!-- My working life (A2 Business English)
+     Listening file: public/listening-audio/my-working-life/claire-bennett.mp3
+     The transcript below is the recording script. -->
+<style>
+  .mwl {
+    max-width: 860px;
+    margin: 0 auto;
+    color: #1f2937;
+    font-family: Arial, sans-serif;
+    line-height: 1.5;
+  }
+
+  .mwl h1,
+  .mwl h2,
+  .mwl h3,
+  .mwl p {
+    margin-top: 0;
+  }
+
+  .mwl-header {
+    text-align: center;
+    border: 1px solid #cfd6df;
+    background: linear-gradient(to bottom, #ffffff, #f6f8fb);
+    border-radius: 8px;
+    padding: 14px 16px;
+    margin-bottom: 16px;
+  }
+
+  .mwl-header h1 {
+    font-size: 30px;
+    line-height: 1.2;
+    margin: 0;
+    color: #0f172a;
+  }
+
+  .mwl-section {
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    background: #fbfcfe;
+    padding: 14px 16px;
+    margin-bottom: 16px;
+  }
+
+  .mwl h2 {
+    font-size: 22px;
+    color: #1e3a8a;
+    margin: 0 0 8px;
+  }
+
+  .mwl h3 {
+    font-size: 18px;
+    color: #0f172a;
+    margin: 14px 0 8px;
+  }
+
+  .mwl p,
+  .mwl li {
+    font-size: 17px;
+  }
+
+  .mwl ol,
+  .mwl ul {
+    margin: 0;
+    padding-left: 1.3em;
+  }
+
+  .mwl ol {
+    list-style-type: decimal !important;
+    list-style-position: outside !important;
+  }
+
+  .mwl ul {
+    list-style-type: disc !important;
+    list-style-position: outside !important;
+  }
+
+  .mwl li {
+    display: list-item !important;
+    margin-bottom: 8px;
+  }
+
+  .mwl-note {
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    border-radius: 8px;
+    padding: 10px 12px;
+    margin: 0 0 12px;
+  }
+
+  .mwl-transcript summary,
+  .mwl-answers summary,
+  .mwl-help summary {
+    cursor: pointer;
+    font-weight: 700;
+    color: #1e3a8a;
+    font-size: 16px;
+  }
+
+  .mwl-help {
+    border: 1px solid #c7d2fe;
+    border-radius: 8px;
+    background: #eef2ff;
+    padding: 8px 12px;
+    margin: 0 0 14px;
+  }
+
+  .mwl-help h3 {
+    margin: 12px 0 4px;
+    font-size: 16px;
+  }
+
+  .mwl-tense-list li {
+    margin-bottom: 10px;
+  }
+
+  .mwl-tense-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .mwl-tense-sentence {
+    flex: 1 1 240px;
+  }
+
+  .cv {
+    background: #fff;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 18px 18px 8px;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  }
+
+  .cv-name {
+    font-size: 28px;
+    font-weight: 700;
+    color: #0f172a;
+    margin: 0;
+  }
+
+  .cv-role {
+    margin: 2px 0 4px;
+    font-size: 18px;
+    font-weight: 700;
+    color: #1e3a8a;
+  }
+
+  .cv-contact {
+    margin: 0 0 12px;
+    font-size: 15px;
+    color: #475569;
+  }
+
+  .cv h3 {
+    font-size: 13px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #1e3a8a;
+    border-bottom: 2px solid #1e3a8a;
+    padding-bottom: 3px;
+    margin: 12px 0 8px;
+  }
+
+  .cv-job {
+    display: grid;
+    grid-template-columns: 118px 1fr;
+    gap: 2px 14px;
+    margin-bottom: 10px;
+  }
+
+  .cv-when {
+    font-size: 15px;
+    font-weight: 700;
+    color: #334155;
+  }
+
+  .cv-role-line {
+    margin: 0 0 4px;
+    font-size: 16px;
+  }
+
+  .cv ul {
+    margin: 0;
+  }
+
+  .cv li {
+    font-size: 16px;
+    margin-bottom: 3px;
+  }
+
+  .mwl-q {
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-left: 4px solid #1e3a8a;
+    border-radius: 8px;
+    padding: 10px 12px;
+    margin-bottom: 10px;
+  }
+
+  .mwl-q p {
+    margin: 0 0 8px;
+  }
+
+  .mwl-fr {
+    display: inline-block;
+    min-width: 9.5em;
+    font-weight: 700;
+    color: #1e3a8a;
+  }
+
+  .mwl-player {
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    border-radius: 10px;
+    padding: 12px;
+    margin: 0 0 14px;
+  }
+
+  .mwl-player-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+
+  .mwl-player button {
+    appearance: none;
+    border: 1px solid #1e3a8a;
+    background: #fff;
+    color: #1e3a8a;
+    border-radius: 999px;
+    padding: 8px 14px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    line-height: 1.2;
+  }
+
+  .mwl-player button:hover {
+    background: #dbeafe;
+  }
+
+  .mwl-player button[aria-pressed="true"] {
+    background: #1e3a8a;
+    color: #fff;
+  }
+
+  .mwl-player button:focus-visible {
+    outline: 3px solid #93c5fd;
+    outline-offset: 2px;
+  }
+
+  .mwl-seek {
+    width: 100%;
+    margin: 4px 0;
+    accent-color: #1e3a8a;
+  }
+
+  .mwl-time {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 700;
+    color: #1e3a8a;
+  }
+
+  .mwl-player-status {
+    margin: 8px 0 0;
+    font-size: 14px;
+    color: #9a3412;
+  }
+
+  .mwl-player-status:empty {
+    display: none;
+  }
+
+  .mwl-words {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    margin-bottom: 12px;
+  }
+
+  .mwl-words td {
+    border: 1px solid #dbe3ee;
+    padding: 6px 10px;
+    font-size: 16px;
+  }
+
+  .mwl-words td:first-child {
+    font-weight: 700;
+    width: 42%;
+  }
+
+  .mwl-transcript,
+  .mwl-answers {
+    border: 1px solid #c7d2fe;
+    border-radius: 8px;
+    background: #eef2ff;
+    padding: 8px 12px;
+    margin-top: 12px;
+  }
+
+  .mwl-script p {
+    margin: 0 0 8px;
+    font-size: 16px;
+  }
+
+  .mwl-model {
+    background: #fff;
+    border: 1px solid #dbe3ee;
+    border-radius: 8px;
+    padding: 12px;
+    margin-bottom: 12px;
+  }
+
+  .mwl-frames p {
+    margin: 0 0 6px;
+  }
+
+  .mwl-optional {
+    background: #fffbeb;
+    border-color: #fcd34d;
+  }
+
+  .mwl-print-script {
+    display: none;
+  }
+
+  @media (max-width: 700px) {
+    .cv-job {
+      grid-template-columns: 1fr;
+    }
+
+    .mwl-fr {
+      display: block;
+      margin-bottom: 4px;
+    }
+  }
+
+  @media print {
+    .mwl-player,
+    .screen-only {
+      display: none !important;
+    }
+
+    .mwl-section,
+    .cv,
+    .mwl-q {
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .mwl-transcript {
+      display: none !important;
+    }
+
+    .mwl-print-script {
+      display: block;
+    }
+  }
+</style>
+
+<div class="mwl not-prose">
+  <div class="mwl-header">
+    <img src="/brizzle-logo.png" alt="Brizzle" style="width: 46px; height: 46px; object-fit: contain;" />
+    <h1>My working life</h1>
+  </div>
+
+  <section class="mwl-section" data-grammar-per-section-check="true">
+    <h2>1. Useful language</h2>
+    <p>Read each sentence. Choose the tense.</p>
+
+    <details class="mwl-help">
+      <summary>Tense help</summary>
+      <div>
+        <h3>Present simple</h3>
+        <p>A habit, a routine, or a fact. <em>I work. She teaches.</em></p>
+        <p>Often with: every day, usually, always.</p>
+        <h3>Present continuous</h3>
+        <p>Something happening now. <em>I am working. He is teaching.</em></p>
+        <p>Often with: now, at the moment, today.</p>
+        <h3>Past simple</h3>
+        <p>A finished time. <em>I studied. She worked.</em></p>
+        <p>Often with: yesterday, in 2014, last year.</p>
+        <h3>Present perfect</h3>
+        <p>From the past until now. <em>I have worked here since 2018. She has lived here for six years.</em></p>
+        <p>Often with: since, for.</p>
+        <h3>Future (going to)</h3>
+        <p>A plan. <em>I am going to start. He is going to teach.</em></p>
+      </div>
+    </details>
+
+    <ol class="mwl-tense-list">
+      <li><div class="mwl-tense-row"><span class="mwl-tense-sentence">I work in a hospital every day.</span> <span data-grammar-input="mwl-tense-1" data-grammar-input-type="select" data-grammar-input-options="Present simple|Present continuous|Past simple|Present perfect|Future (going to)" data-correct="Present simple" style="display: inline-block; min-width: 220px;"></span></div></li>
+      <li><div class="mwl-tense-row"><span class="mwl-tense-sentence">She worked in Cardiff in 2014.</span> <span data-grammar-input="mwl-tense-2" data-grammar-input-type="select" data-grammar-input-options="Present simple|Present continuous|Past simple|Present perfect|Future (going to)" data-correct="Past simple" style="display: inline-block; min-width: 220px;"></span></div></li>
+      <li><div class="mwl-tense-row"><span class="mwl-tense-sentence">I am going to start a new job in September.</span> <span data-grammar-input="mwl-tense-3" data-grammar-input-type="select" data-grammar-input-options="Present simple|Present continuous|Past simple|Present perfect|Future (going to)" data-correct="Future (going to)" style="display: inline-block; min-width: 220px;"></span></div></li>
+      <li><div class="mwl-tense-row"><span class="mwl-tense-sentence">He is teaching a class at the moment.</span> <span data-grammar-input="mwl-tense-4" data-grammar-input-type="select" data-grammar-input-options="Present simple|Present continuous|Past simple|Present perfect|Future (going to)" data-correct="Present continuous" style="display: inline-block; min-width: 220px;"></span></div></li>
+      <li><div class="mwl-tense-row"><span class="mwl-tense-sentence">I have worked here since 2018.</span> <span data-grammar-input="mwl-tense-5" data-grammar-input-type="select" data-grammar-input-options="Present simple|Present continuous|Past simple|Present perfect|Future (going to)" data-correct="Present perfect" style="display: inline-block; min-width: 220px;"></span></div></li>
+      <li><div class="mwl-tense-row"><span class="mwl-tense-sentence">She teaches English to adults.</span> <span data-grammar-input="mwl-tense-6" data-grammar-input-type="select" data-grammar-input-options="Present simple|Present continuous|Past simple|Present perfect|Future (going to)" data-correct="Present simple" style="display: inline-block; min-width: 220px;"></span></div></li>
+      <li><div class="mwl-tense-row"><span class="mwl-tense-sentence">I studied history at university.</span> <span data-grammar-input="mwl-tense-7" data-grammar-input-type="select" data-grammar-input-options="Present simple|Present continuous|Past simple|Present perfect|Future (going to)" data-correct="Past simple" style="display: inline-block; min-width: 220px;"></span></div></li>
+      <li><div class="mwl-tense-row"><span class="mwl-tense-sentence">She has lived in Bristol for six years.</span> <span data-grammar-input="mwl-tense-8" data-grammar-input-type="select" data-grammar-input-options="Present simple|Present continuous|Past simple|Present perfect|Future (going to)" data-correct="Present perfect" style="display: inline-block; min-width: 220px;"></span></div></li>
+      <li><div class="mwl-tense-row"><span class="mwl-tense-sentence">I am working from home today.</span> <span data-grammar-input="mwl-tense-9" data-grammar-input-type="select" data-grammar-input-options="Present simple|Present continuous|Past simple|Present perfect|Future (going to)" data-correct="Present continuous" style="display: inline-block; min-width: 220px;"></span></div></li>
+      <li><div class="mwl-tense-row"><span class="mwl-tense-sentence">He is going to teach young doctors.</span> <span data-grammar-input="mwl-tense-10" data-grammar-input-type="select" data-grammar-input-options="Present simple|Present continuous|Past simple|Present perfect|Future (going to)" data-correct="Future (going to)" style="display: inline-block; min-width: 220px;"></span></div></li>
+    </ol>
+  </section>
+
+  <section class="mwl-section">
+    <h2>2. David’s CV</h2>
+    <p>Read about David Hughes. He is an English teacher. He lives in England.</p>
+
+    <article class="cv">
+      <h2 class="cv-name">David Hughes</h2>
+      <p class="cv-role">English teacher</p>
+      <p class="cv-contact">Bristol, United Kingdom · david.hughes@example.com · 07700 900 482</p>
+
+      <h3>Profile</h3>
+      <p style="font-size: 16px; margin: 0 0 8px;">I am an English teacher with twelve years of experience. I teach teenagers and adults. I am patient and organised, and I like helping people to speak with confidence.</p>
+
+      <h3>Work experience</h3>
+
+      <div class="cv-job">
+        <div class="cv-when">2018 – present</div>
+        <div>
+          <p class="cv-role-line"><strong>English teacher</strong>, Riverside College, Bristol</p>
+          <ul>
+            <li>I teach English to adults in the evening.</li>
+            <li>I plan lessons about work, travel and daily life.</li>
+            <li>I give homework and I check my students’ writing.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="cv-job">
+        <div class="cv-when">2014 – 2018</div>
+        <div>
+          <p class="cv-role-line"><strong>English teacher</strong>, St Mary’s School, Cardiff</p>
+          <ul>
+            <li>I taught students aged 11 to 16.</li>
+            <li>I prepared classes for their exams.</li>
+            <li>I met parents to talk about progress.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="cv-job">
+        <div class="cv-when">2012 – 2014</div>
+        <div>
+          <p class="cv-role-line"><strong>Teaching assistant</strong>, Hilltop Primary School, Cardiff</p>
+          <ul>
+            <li>I helped young children with reading.</li>
+            <li>I worked with the class teacher every day.</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>Education</h3>
+      <div class="cv-job">
+        <div class="cv-when">2011 – 2012</div>
+        <div>
+          <p class="cv-role-line"><strong>Teaching qualification (PGCE)</strong>, Cardiff University</p>
+        </div>
+      </div>
+      <div class="cv-job">
+        <div class="cv-when">2008 – 2011</div>
+        <div>
+          <p class="cv-role-line"><strong>History degree (BA)</strong>, University of Leeds</p>
+        </div>
+      </div>
+
+      <h3>Skills</h3>
+      <ul>
+        <li>Lesson planning</li>
+        <li>Microsoft Word and PowerPoint</li>
+        <li>French (beginner)</li>
+      </ul>
+
+      <h3>Interests</h3>
+      <p style="font-size: 16px; margin: 0 0 12px;">Football, gardening and travelling.</p>
+    </article>
+  </section>
+
+  <section class="mwl-section" data-grammar-per-section-check="true">
+    <h2>3. Questions about the CV</h2>
+
+    <h3>Exercise 1 — Find the word</h3>
+    <p>The word in blue is French. Find the same word in the CV and write it in English.</p>
+    <ol>
+      <li><span class="mwl-fr">enseignant</span> <span data-grammar-input="mwl-vocab-1" data-correct="teacher|a teacher|an english teacher|english teacher" style="display: inline-block; min-width: 190px;"></span></li>
+      <li><span class="mwl-fr">expérience</span> <span data-grammar-input="mwl-vocab-2" data-correct="experience" style="display: inline-block; min-width: 190px;"></span></li>
+      <li><span class="mwl-fr">adultes</span> <span data-grammar-input="mwl-vocab-3" data-correct="adults" style="display: inline-block; min-width: 190px;"></span></li>
+      <li><span class="mwl-fr">le soir</span> <span data-grammar-input="mwl-vocab-4" data-correct="evening|the evening|in the evening" style="display: inline-block; min-width: 190px;"></span></li>
+      <li><span class="mwl-fr">devoirs</span> <span data-grammar-input="mwl-vocab-5" data-correct="homework" style="display: inline-block; min-width: 190px;"></span></li>
+      <li><span class="mwl-fr">examens</span> <span data-grammar-input="mwl-vocab-6" data-correct="exams|exam|examinations" style="display: inline-block; min-width: 190px;"></span></li>
+      <li><span class="mwl-fr">université</span> <span data-grammar-input="mwl-vocab-7" data-correct="university" style="display: inline-block; min-width: 190px;"></span></li>
+      <li><span class="mwl-fr">jardinage</span> <span data-grammar-input="mwl-vocab-8" data-correct="gardening" style="display: inline-block; min-width: 190px;"></span></li>
+    </ol>
+  </section>
+
+  <section class="mwl-section" data-grammar-per-section-check="true">
+    <h3>Exercise 2 — Choose the correct answer</h3>
+    <p>Look at the CV again. Choose one answer.</p>
+
+    <div class="mwl-q">
+      <p><strong>1.</strong> Where does David work now?</p>
+      <div data-grammar-input="mwl-mc-1" data-grammar-input-type="radio" data-grammar-input-options="Hilltop Primary School|Riverside College|St Mary's School" data-correct="Riverside College"></div>
+    </div>
+    <div class="mwl-q">
+      <p><strong>2.</strong> When did he start at Riverside College?</p>
+      <div data-grammar-input="mwl-mc-2" data-grammar-input-type="radio" data-grammar-input-options="in 2012|in 2014|in 2018" data-correct="in 2018"></div>
+    </div>
+    <div class="mwl-q">
+      <p><strong>3.</strong> How old were his students at St Mary’s School?</p>
+      <div data-grammar-input="mwl-mc-3" data-grammar-input-type="radio" data-grammar-input-options="under 5|11 to 16|over 40" data-correct="11 to 16"></div>
+    </div>
+    <div class="mwl-q">
+      <p><strong>4.</strong> What did he study first at university?</p>
+      <div data-grammar-input="mwl-mc-4" data-grammar-input-type="radio" data-grammar-input-options="History|English|French" data-correct="History"></div>
+    </div>
+    <div class="mwl-q">
+      <p><strong>5.</strong> What does he do in his free time?</p>
+      <div data-grammar-input="mwl-mc-5" data-grammar-input-type="radio" data-grammar-input-options="He cooks and he reads.|He plays football and he gardens.|He swims and he plays music." data-correct="He plays football and he gardens."></div>
+    </div>
+  </section>
+
+  <section class="mwl-section" data-grammar-per-section-check="true">
+    <h3>Exercise 3 — Complete the sentences</h3>
+    <p>Write one word, or a number, from the CV.</p>
+    <ol>
+      <li style="margin-bottom: 12px;">David teaches adults in the <span data-grammar-input="mwl-gap-1" data-correct="evening" style="display: inline-block; min-width: 150px;"></span>.</li>
+      <li style="margin-bottom: 12px;">He started work at Riverside College in <span data-grammar-input="mwl-gap-2" data-correct="2018" style="display: inline-block; min-width: 120px;"></span>.</li>
+      <li style="margin-bottom: 12px;">Before Bristol, he worked in <span data-grammar-input="mwl-gap-3" data-correct="Cardiff" style="display: inline-block; min-width: 150px;"></span>.</li>
+      <li style="margin-bottom: 12px;">He studied <span data-grammar-input="mwl-gap-4" data-correct="history|History" style="display: inline-block; min-width: 150px;"></span> at the University of Leeds.</li>
+      <li>He can use Word and <span data-grammar-input="mwl-gap-5" data-correct="PowerPoint|powerpoint" style="display: inline-block; min-width: 160px;"></span>.</li>
+    </ol>
+
+    <h3>Talk about David</h3>
+    <p>Answer in a sentence or two. Your teacher can help you.</p>
+    <ol>
+      <li>What does David do in his job?</li>
+      <li>Which of his jobs do you like the most? Why?</li>
+      <li>Is your job similar to David’s job?</li>
+    </ol>
+  </section>
+
+  <section class="mwl-section" data-grammar-per-section-check="true">
+    <h2>4. Listening — Claire’s job</h2>
+    <p>Claire Bennett is a doctor. Listen to her. She talks about her work in simple English.</p>
+
+    <h3>Words you will hear</h3>
+    <table class="mwl-words">
+      <tr><td>a doctor</td><td>un médecin</td></tr>
+      <tr><td>a hospital</td><td>un hôpital</td></tr>
+      <tr><td>a nurse</td><td>un infirmier / une infirmière</td></tr>
+      <tr><td>a patient</td><td>un patient / une patiente</td></tr>
+      <tr><td>a vet</td><td>un vétérinaire</td></tr>
+      <tr><td>stressful</td><td>stressant</td></tr>
+    </table>
+
+    <div
+      class="mwl-player"
+      data-lesson-audio
+      data-audio-src="/listening-audio/my-working-life/claire-bennett.mp3"
+    >
+      <audio preload="metadata"></audio>
+      <div class="mwl-player-row">
+        <button type="button" data-audio-action="back">Back 10 seconds</button>
+        <button type="button" data-audio-action="play">Play</button>
+        <button type="button" data-audio-action="forward">Forward 10 seconds</button>
+      </div>
+      <div class="mwl-player-row">
+        <button type="button" data-audio-action="speed" data-speed="0.75">0.75× speed</button>
+        <button type="button" data-audio-action="speed" data-speed="1" aria-pressed="true">Normal speed</button>
+      </div>
+      <input class="mwl-seek" data-audio-seek type="range" min="0" max="100" value="0" step="0.1" aria-label="Position in the recording" />
+      <p class="mwl-time" data-audio-time>0:00 / –:––</p>
+      <p class="mwl-player-status" data-audio-status></p>
+    </div>
+
+    <div class="mwl-note">
+      <p style="margin: 0;">Listen once. Then listen again and answer. You can pause, go back, or use 0.75× speed.</p>
+    </div>
+
+    <div class="mwl-q">
+      <p><strong>1.</strong> What is Claire’s job?</p>
+      <div data-grammar-input="mwl-listen-1" data-grammar-input-type="radio" data-grammar-input-options="She is a nurse.|She is a doctor.|She is a vet." data-correct="She is a doctor."></div>
+    </div>
+    <div class="mwl-q">
+      <p><strong>2.</strong> Where does she work?</p>
+      <div data-grammar-input="mwl-listen-2" data-grammar-input-type="radio" data-grammar-input-options="in a school in Paris|in a hospital in Lille|in a clinic in Lyon" data-correct="in a hospital in Lille"></div>
+    </div>
+    <div class="mwl-q">
+      <p><strong>3.</strong> What time does she usually start work?</p>
+      <div data-grammar-input="mwl-listen-3" data-grammar-input-type="radio" data-grammar-input-options="at 7 in the morning|at 9 in the morning|at 8 in the evening" data-correct="at 7 in the morning"></div>
+    </div>
+    <div class="mwl-q">
+      <p><strong>4.</strong> What did she want to be when she was at school?</p>
+      <div data-grammar-input="mwl-listen-4" data-grammar-input-type="radio" data-grammar-input-options="a teacher|a vet|a cook" data-correct="a vet"></div>
+    </div>
+    <div class="mwl-q">
+      <p><strong>5.</strong> Why did she decide to become a doctor?</p>
+      <div data-grammar-input="mwl-listen-5" data-grammar-input-type="radio" data-grammar-input-options="She does not like animals.|Her grandmother was ill, and the doctors were kind.|Her parents are doctors." data-correct="Her grandmother was ill, and the doctors were kind."></div>
+    </div>
+    <div class="mwl-q">
+      <p><strong>6.</strong> What does she do at the weekend?</p>
+      <div data-grammar-input="mwl-listen-6" data-grammar-input-type="radio" data-grammar-input-options="She plays tennis.|She walks her dog and she cooks.|She teaches young doctors." data-correct="She walks her dog and she cooks."></div>
+    </div>
+
+    <details class="mwl-transcript">
+      <summary>Transcript</summary>
+      <div class="mwl-script">
+        <p>Hello. My name is Claire Bennett. I am a doctor.</p>
+        <p>I work in a big hospital in Lille, in the north of France. People come to the hospital when they are ill or hurt. I help them. I listen, I ask questions, and I decide what they need.</p>
+        <p>I usually start work at seven o’clock in the morning. I sometimes finish at eight o’clock in the evening. The days are long. I work with nurses and other doctors. We are a team.</p>
+        <p>I did not always want to be a doctor. When I was at school, I wanted to be a vet, because I love animals. Then my grandmother was very ill. I visited her in hospital many times. The doctors were kind and calm. I thought, I want to help people like that.</p>
+        <p>I studied for six years at university in Lille. It was difficult, but I enjoyed it. I finished in 2016. After that, I worked in a small clinic for three years. In 2019, I started work at the hospital.</p>
+        <p>I like my job. Every day is different, and I meet a lot of people. Sometimes I am very tired, and the job is stressful. But when a patient gets better, I am happy.</p>
+        <p>At the weekend, I walk my dog, Max, and I cook dinner for my family. In the future, I would like to teach young doctors. I would also like a little more free time.</p>
+      </div>
+    </details>
+
+    <div class="mwl-print-script">
+      <h3>Transcript</h3>
+      <div class="mwl-script">
+        <p>Hello. My name is Claire Bennett. I am a doctor.</p>
+        <p>I work in a big hospital in Lille, in the north of France. People come to the hospital when they are ill or hurt. I help them. I listen, I ask questions, and I decide what they need.</p>
+        <p>I usually start work at seven o’clock in the morning. I sometimes finish at eight o’clock in the evening. The days are long. I work with nurses and other doctors. We are a team.</p>
+        <p>I did not always want to be a doctor. When I was at school, I wanted to be a vet, because I love animals. Then my grandmother was very ill. I visited her in hospital many times. The doctors were kind and calm. I thought, I want to help people like that.</p>
+        <p>I studied for six years at university in Lille. It was difficult, but I enjoyed it. I finished in 2016. After that, I worked in a small clinic for three years. In 2019, I started work at the hospital.</p>
+        <p>I like my job. Every day is different, and I meet a lot of people. Sometimes I am very tired, and the job is stressful. But when a patient gets better, I am happy.</p>
+        <p>At the weekend, I walk my dog, Max, and I cook dinner for my family. In the future, I would like to teach young doctors. I would also like a little more free time.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="mwl-section keep-together" data-grammar-check-disabled="true">
+    <h2>5. Your working life</h2>
+    <p>Now talk about your job. If you do not have a job at the moment, talk about your last job, or the job you want.</p>
+
+    <div class="mwl-model">
+      <p style="margin: 0 0 6px;"><strong>Example — your teacher can read this first</strong></p>
+      <p style="margin: 0;">David works as an English teacher. He works at Riverside College in Bristol. He teaches adults in the evening. He has worked there since 2018. Before that, he worked in a school in Cardiff. He studied history at university. He likes his job because he helps people. In the future, he would like to keep teaching.</p>
+    </div>
+
+    <p><strong>Prepare.</strong> Take one minute. You can write a few words here.</p>
+    <div data-grammar-input="mwl-speak-notes" data-grammar-input-type="textarea" data-grammar-textarea-rows="5" style="display: block; min-height: 120px;"></div>
+
+    <h3>Speak for one or two minutes</h3>
+    <p>You can use these sentences.</p>
+    <div class="mwl-frames">
+      <p>I work as a …</p>
+      <p>I work for / in …</p>
+      <p>I am responsible for …</p>
+      <p>I usually start work at …</p>
+      <p>I have worked here for … / since …</p>
+      <p>Before that, I …</p>
+      <p>I studied … at …</p>
+      <p>I like my job because …</p>
+      <p>Sometimes my job is difficult because …</p>
+      <p>In the future, I would like to …</p>
+    </div>
+
+    <h3>Then answer your teacher’s questions</h3>
+    <p>Your teacher will ask you about what you said. For example:</p>
+    <ol>
+      <li>How long have you worked there?</li>
+      <li>What do you do on a typical day?</li>
+      <li>Do you work in an office, at home, or somewhere else?</li>
+      <li>Who do you work with?</li>
+      <li>What did you study?</li>
+      <li>What did you do before this job?</li>
+      <li>What do you like best about your work?</li>
+      <li>Would you like to change anything about your job?</li>
+      <li>What are your plans for the future?</li>
+    </ol>
+  </section>
+
+  <section class="mwl-section mwl-optional keep-together" data-grammar-check-disabled="true">
+    <h2>6. Homework — your CV (optional)</h2>
+    <p>Write a short CV in English. Use David’s CV as a model. Include:</p>
+    <ul>
+      <li>your name and your job</li>
+      <li>a profile of two or three sentences</li>
+      <li>your work experience</li>
+      <li>your education</li>
+      <li>two skills</li>
+      <li>one or two interests</li>
+    </ul>
+    <p>You can write it here, or on paper.</p>
+    <div data-grammar-input="mwl-homework-cv" data-grammar-input-type="textarea" data-grammar-textarea-rows="12" style="display: block; min-height: 220px;"></div>
+  </section>
+
+  <details class="mwl-answers">
+    <summary>Suggested answers</summary>
+    <div>
+      <h3>Useful language</h3>
+      <ol>
+        <li>Present simple</li>
+        <li>Past simple</li>
+        <li>Future (going to)</li>
+        <li>Present continuous</li>
+        <li>Present perfect</li>
+        <li>Present simple</li>
+        <li>Past simple</li>
+        <li>Present perfect</li>
+        <li>Present continuous</li>
+        <li>Future (going to)</li>
+      </ol>
+      <h3>Exercise 1</h3>
+      <ol>
+        <li>teacher</li>
+        <li>experience</li>
+        <li>adults</li>
+        <li>evening</li>
+        <li>homework</li>
+        <li>exams</li>
+        <li>university</li>
+        <li>gardening</li>
+      </ol>
+      <h3>Exercise 2</h3>
+      <ol>
+        <li>Riverside College</li>
+        <li>in 2018</li>
+        <li>11 to 16</li>
+        <li>History</li>
+        <li>He plays football and he gardens.</li>
+      </ol>
+      <h3>Exercise 3</h3>
+      <ol>
+        <li>evening</li>
+        <li>2018</li>
+        <li>Cardiff</li>
+        <li>history</li>
+        <li>PowerPoint</li>
+      </ol>
+      <p style="font-size: 16px;">Talk about David: he teaches adults, plans lessons, and checks writing. The other two answers are the student’s ideas.</p>
+      <h3>Listening</h3>
+      <ol>
+        <li>She is a doctor.</li>
+        <li>in a hospital in Lille</li>
+        <li>at 7 in the morning</li>
+        <li>a vet</li>
+        <li>Her grandmother was ill, and the doctors were kind.</li>
+        <li>She walks her dog and she cooks.</li>
+      </ol>
+    </div>
+  </details>
+</div>

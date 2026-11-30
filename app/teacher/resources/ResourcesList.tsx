@@ -118,7 +118,10 @@ export default function ResourcesList({ resources }: Props) {
 
   // Filter resources
   const filteredResources = resources.filter(resource => {
-    const levelMatch = selectedLevel === 'All' || resource.level === selectedLevel
+    const levelMatch =
+      selectedLevel === 'All' ||
+      resource.level === selectedLevel ||
+      (resource.level || '').toLowerCase() === 'all'
     const skillMatch = selectedSkill === 'All' || resource.skill === selectedSkill
     return levelMatch && skillMatch && matchesSearch(resource, searchQuery)
   })
@@ -129,7 +132,7 @@ export default function ResourcesList({ resources }: Props) {
       case 'level': {
         // Sort by level: A1, A2, B1, B2, C1, C2
         const levelOrder: { [key: string]: number } = {
-          'A1': 1, 'A2': 2, 'B1': 3, 'B2': 4, 'C1': 5, 'C2': 6
+          'All': 0, 'A1': 1, 'A2': 2, 'B1': 3, 'B2': 4, 'C1': 5, 'C2': 6
         }
         const aLevel = levelOrder[a.level] || 999
         const bLevel = levelOrder[b.level] || 999
