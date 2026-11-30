@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useMemo, useRef, type ReactNode } from 'react'
+import { useMemo, type ReactNode } from 'react'
 import Link from 'next/link'
 import { isStudentUploadedResource } from '@/lib/student-uploaded-resource'
 import { useSessionState } from '@/lib/use-session-state'
@@ -106,13 +106,8 @@ function ReferenceDocumentsFolder({
   count: number
   children: ReactNode
 }) {
-  const detailsRef = useRef<HTMLDetailsElement>(null)
-  useEffect(() => {
-    if (detailsRef.current) detailsRef.current.open = true
-  }, [])
-
   return (
-    <details ref={detailsRef} className="rounded-lg border border-[#c5c9e4] bg-[#f4f6fb]">
+    <details className="rounded-lg border border-[#c5c9e4] bg-[#f4f6fb]">
       <summary className="cursor-pointer px-3 py-3 font-medium text-gray-900">
         Reference documents
         <span className="ml-2 text-sm font-normal text-gray-500">{count}</span>
