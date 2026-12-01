@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>International Phonetic Alphabet — Brizzle English School</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      @page {
+        size: A4;
+        margin: 12mm 14mm;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: "Noto Sans", sans-serif;
+        color: #1c2430;
+      }
+
+      @media screen {
+        body {
+          background: #e7e9f0;
+        }
+
+        .sheet {
+          width: 210mm;
+          min-height: 297mm;
+          margin: 16px auto;
+          background: #fff;
+          padding: 12mm 14mm 10mm;
+          box-shadow: 0 8px 30px rgba(26, 29, 54, 0.12);
+        }
+      }
+
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding-bottom: 10px;
+        border-bottom: 2.5px solid #38438f;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .brand img {
+        width: 36px;
+        height: 36px;
+      }
+
+      .school {
+        margin: 0;
+        color: #38438f;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+
+      h1 {
+        margin: 2px 0 0;
+        color: #1c2430;
+        font-size: 22px;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+      }
+
+      .accent {
+        margin: 0;
+        color: #38438f;
+        font-size: 12px;
+        font-weight: 600;
+      }
+
+      h2 {
+        margin: 0 0 8px;
+        color: #38438f;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+      }
+
+      .pair {
+        display: grid;
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 22px;
+        margin-top: 16px;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+
+      th {
+        padding: 0 8px 5px 0;
+        color: #6b7280;
+        font-size: 9px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-align: left;
+        text-transform: uppercase;
+      }
+
+      td {
+        padding: 4px 8px 4px 0;
+        font-size: 13px;
+        line-height: 1.3;
+        vertical-align: baseline;
+      }
+
+      tbody tr:nth-child(even) td {
+        background: #f4f6fb;
+      }
+
+      td.sound {
+        width: 22%;
+        color: #38438f;
+        font-weight: 700;
+      }
+
+      td.word {
+        width: 34%;
+      }
+
+      .consonants {
+        margin-top: 16px;
+      }
+
+      .columns {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr;
+        gap: 16px;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="sheet">
+      <header>
+        <div class="brand">
+          <img src="../brizzle-logo.png" alt="" />
+          <div>
+            <p class="school">Brizzle English School</p>
+            <h1>International Phonetic Alphabet</h1>
+          </div>
+        </div>
+        <p class="accent">British English</p>
+      </header>
+
+      <div class="pair">
+        <section>
+          <h2>Vowels</h2>
+          <table>
+            <thead>
+              <tr>
+                <th>Sound</th>
+                <th>Example</th>
+                <th>Phonetics</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td class="sound">/iː/</td><td class="word">eat</td><td>/iːt/</td></tr>
+              <tr><td class="sound">/ɪ/</td><td class="word">sit</td><td>/sɪt/</td></tr>
+              <tr><td class="sound">/e/</td><td class="word">bed</td><td>/bed/</td></tr>
+              <tr><td class="sound">/æ/</td><td class="word">cat</td><td>/kæt/</td></tr>
+              <tr><td class="sound">/ɑː/</td><td class="word">car</td><td>/kɑː/</td></tr>
+              <tr><td class="sound">/ɒ/</td><td class="word">hot</td><td>/hɒt/</td></tr>
+              <tr><td class="sound">/ɔː/</td><td class="word">saw</td><td>/sɔː/</td></tr>
+              <tr><td class="sound">/ʊ/</td><td class="word">put</td><td>/pʊt/</td></tr>
+              <tr><td class="sound">/uː/</td><td class="word">food</td><td>/fuːd/</td></tr>
+              <tr><td class="sound">/ʌ/</td><td class="word">cup</td><td>/kʌp/</td></tr>
+              <tr><td class="sound">/ɜː/</td><td class="word">bird</td><td>/bɜːd/</td></tr>
+              <tr><td class="sound">/ə/</td><td class="word">about</td><td>/əˈbaʊt/</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section>
+          <h2>Diphthongs</h2>
+          <table>
+            <thead>
+              <tr>
+                <th>Sound</th>
+                <th>Example</th>
+                <th>Phonetics</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td class="sound">/eɪ/</td><td class="word">day</td><td>/deɪ/</td></tr>
+              <tr><td class="sound">/aɪ/</td><td class="word">time</td><td>/taɪm/</td></tr>
+              <tr><td class="sound">/ɔɪ/</td><td class="word">boy</td><td>/bɔɪ/</td></tr>
+              <tr><td class="sound">/əʊ/</td><td class="word">go</td><td>/gəʊ/</td></tr>
+              <tr><td class="sound">/aʊ/</td><td class="word">now</td><td>/naʊ/</td></tr>
+              <tr><td class="sound">/ɪə/</td><td class="word">near</td><td>/nɪə/</td></tr>
+              <tr><td class="sound">/eə/</td><td class="word">hair</td><td>/heə/</td></tr>
+              <tr><td class="sound">/ʊə/</td><td class="word">pure</td><td>/pjʊə/</td></tr>
+            </tbody>
+          </table>
+        </section>
+      </div>
+
+      <section class="consonants">
+        <h2>Consonants</h2>
+        <div class="columns">
+          <table>
+            <thead>
+              <tr>
+                <th>Sound</th>
+                <th>Example</th>
+                <th>Phonetics</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td class="sound">/p/</td><td class="word">pen</td><td>/pen/</td></tr>
+              <tr><td class="sound">/b/</td><td class="word">bag</td><td>/bæg/</td></tr>
+              <tr><td class="sound">/t/</td><td class="word">tea</td><td>/tiː/</td></tr>
+              <tr><td class="sound">/d/</td><td class="word">dog</td><td>/dɒg/</td></tr>
+              <tr><td class="sound">/k/</td><td class="word">key</td><td>/kiː/</td></tr>
+              <tr><td class="sound">/g/</td><td class="word">get</td><td>/get/</td></tr>
+              <tr><td class="sound">/tʃ/</td><td class="word">cheese</td><td>/tʃiːz/</td></tr>
+              <tr><td class="sound">/dʒ/</td><td class="word">job</td><td>/dʒɒb/</td></tr>
+            </tbody>
+          </table>
+          <table>
+            <thead>
+              <tr>
+                <th>Sound</th>
+                <th>Example</th>
+                <th>Phonetics</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td class="sound">/f/</td><td class="word">fish</td><td>/fɪʃ/</td></tr>
+              <tr><td class="sound">/v/</td><td class="word">very</td><td>/ˈveri/</td></tr>
+              <tr><td class="sound">/θ/</td><td class="word">think</td><td>/θɪŋk/</td></tr>
+              <tr><td class="sound">/ð/</td><td class="word">this</td><td>/ðɪs/</td></tr>
+              <tr><td class="sound">/s/</td><td class="word">see</td><td>/siː/</td></tr>
+              <tr><td class="sound">/z/</td><td class="word">zoo</td><td>/zuː/</td></tr>
+              <tr><td class="sound">/ʃ/</td><td class="word">she</td><td>/ʃiː/</td></tr>
+              <tr><td class="sound">/ʒ/</td><td class="word">vision</td><td>/ˈvɪʒən/</td></tr>
+            </tbody>
+          </table>
+          <table>
+            <thead>
+              <tr>
+                <th>Sound</th>
+                <th>Example</th>
+                <th>Phonetics</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td class="sound">/h/</td><td class="word">house</td><td>/haʊs/</td></tr>
+              <tr><td class="sound">/m/</td><td class="word">man</td><td>/mæn/</td></tr>
+              <tr><td class="sound">/n/</td><td class="word">no</td><td>/nəʊ/</td></tr>
+              <tr><td class="sound">/ŋ/</td><td class="word">sing</td><td>/sɪŋ/</td></tr>
+              <tr><td class="sound">/l/</td><td class="word">leg</td><td>/leg/</td></tr>
+              <tr><td class="sound">/ɹ/</td><td class="word">red</td><td>/ɹed/</td></tr>
+              <tr><td class="sound">/w/</td><td class="word">wet</td><td>/wet/</td></tr>
+              <tr><td class="sound">/j/</td><td class="word">yes</td><td>/jes/</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

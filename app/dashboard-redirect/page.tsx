@@ -23,6 +23,8 @@ export default function DashboardRedirect() {
         router.push('/student/dashboard')
       } else if (session.user.role === 'GUARDIAN') {
         router.push('/family')
+      } else if (session.user.role === 'LEARNER') {
+        router.push('/pronunciation')
       } else {
         router.push('/login')
       }

@@ -49,6 +49,8 @@ export default function LoginPage() {
                 window.location.href = '/student/dashboard'
               } else if (data?.user?.role === 'GUARDIAN') {
                 window.location.href = '/family'
+              } else if (data?.user?.role === 'LEARNER') {
+                window.location.href = '/pronunciation'
               } else {
                 window.location.href = '/dashboard-redirect'
               }

@@ -40,6 +40,21 @@ export type AdminSection = {
 
 export const ADMIN_SECTIONS: AdminSection[] = [
   {
+    title: 'Pronunciation course',
+    description: 'Self-study course, kept separate from the student portal.',
+    cardClassName: 'bg-white border-gray-200',
+    headingClassName: 'text-gray-900',
+    items: [
+      {
+        description: 'Give free pronunciation-course access to former students and friends.',
+        inlineLinks: [
+          { phrase: 'free access', href: '/teacher/pronunciation' },
+        ],
+        icon: 'pronunciation',
+      },
+    ],
+  },
+  {
     title: 'Marketing',
     description: 'Links and tools for campaigns, social media, and outreach.',
     cardClassName: 'bg-pink-50 border-pink-200',

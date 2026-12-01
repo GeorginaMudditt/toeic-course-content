@@ -7,15 +7,25 @@ export default withAuth(
     const isTeacher = token?.role === 'TEACHER'
     const isStudent = token?.role === 'STUDENT'
     const isGuardian = token?.role === 'GUARDIAN'
+    const isLearner = token?.role === 'LEARNER'
     const path = req.nextUrl.pathname
     const viewAs = req.nextUrl.searchParams.get('viewAs')
     const activeChildId = token?.activeChildId as string | null | undefined
 
+    if (path.startsWith('/pronunciation')) {
+      if (isLearner || isTeacher) return NextResponse.next()
+      if (isStudent) return NextResponse.redirect(new URL('/student/dashboard', req.url))
+      if (isGuardian) return NextResponse.redirect(new URL('/family', req.url))
+      return NextResponse.redirect(new URL('/login', req.url))
+    }
+
     if (path.startsWith('/teacher') && !isTeacher) {
+      if (isLearner) return NextResponse.redirect(new URL('/pronunciation', req.url))
       return NextResponse.redirect(new URL('/login', req.url))
     }
 
     if (path.startsWith('/family')) {
+      if (isLearner) return NextResponse.redirect(new URL('/pronunciation', req.url))
       if (!isGuardian) {
         return NextResponse.redirect(new URL('/login', req.url))
       }
@@ -23,6 +33,8 @@ export default withAuth(
     }
 
     if (path.startsWith('/student')) {
+      if (isLearner) return NextResponse.redirect(new URL('/pronunciation', req.url))
+
       if (isTeacher && (viewAs || path.startsWith('/student/english-outside-class'))) {
         return NextResponse.next()
       }
@@ -55,5 +67,5 @@ export default withAuth(
 )
 
 export const config = {
-  matcher: ['/teacher/:path*', '/student/:path*', '/family', '/family/:path*'],
+  matcher: ['/teacher/:path*', '/student/:path*', '/family', '/family/:path*', '/pronunciation', '/pronunciation/:path*'],
 }
