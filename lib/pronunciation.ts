@@ -241,6 +241,8 @@ export async function recordPronunciationProgress(
   if (input.kind === 'lesson' && !knownLesson) return { error: 'Lesson not found', status: 400 as const }
   if (input.kind === 'clip' && !knownClip) return { error: 'Practice clip not found', status: 400 as const }
 
+  const now = new Date().toISOString()
+
   if (input.markComplete && input.lessonId) {
     const quizLesson = lessonContent().find((lesson) => lesson.id === input.lessonId && lesson.quiz.length > 0)
     if (!quizLesson) return { error: 'Lesson not found', status: 400 as const }
@@ -256,7 +258,6 @@ export async function recordPronunciationProgress(
     ? Math.min(Math.max(input.durationSeconds, 0), MAX_MEDIA_SECONDS)
     : 0
   const position = Number.isFinite(input.positionSeconds) ? Math.max(input.positionSeconds, 0) : 0
-  const now = new Date().toISOString()
   let itemCompleted = false
 
   if (input.kind === 'lesson' && input.lessonId) {
