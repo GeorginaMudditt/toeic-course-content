@@ -70,20 +70,15 @@ export default async function PronunciationHomePage() {
                   </span>
                   {moduleIsFinished(module) ? <FinishedMark label="Module finished" /> : null}
                 </h2>
-                {module.summary ? <p className="mt-1 text-sm text-gray-600">{module.summary}</p> : null}
+                {module.summary ? (
+                  <p className="mt-2 inline-block rounded-md bg-[#e8eaf6] px-2.5 py-1 text-sm font-semibold text-[#38438f]">
+                    {module.summary}
+                  </p>
+                ) : null}
                 <ul className="mt-3 divide-y divide-gray-200 rounded-lg border border-gray-200 bg-white">
                   {module.lessons.map((lesson) => (
                     <li key={lesson.id} className="flex items-center justify-between gap-3 px-4 py-3">
-                      <div>
-                        <p className="flex items-center gap-2 font-medium text-gray-900">
-                          {lessonIsFinished(lesson) ? <FinishedMark label="Lesson finished" /> : null}
-                          <span>{lesson.title}</span>
-                        </p>
-                        <p className="text-sm text-gray-500">
-                          {lesson.completed ? 'Video watched' : lesson.hasVideo ? 'Video ready' : 'Video to be added'}
-                          {lessonClipSummary(lesson, preview)}
-                        </p>
-                      </div>
+                      <p className="font-medium text-gray-900">{lesson.title}</p>
                       <Link
                         href={`/pronunciation/lessons/${lesson.id}`}
                         className="shrink-0 text-sm font-medium text-[#38438f] hover:underline"
@@ -103,17 +98,6 @@ export default async function PronunciationHomePage() {
       </main>
     </div>
   )
-}
-
-function lessonClipSummary(lesson: PronunciationLessonView, preview: boolean): string {
-  if (lesson.clips.length === 0) return ''
-  const ready = lesson.clips.filter((clip) => clip.hasAudio)
-  if (ready.length === 0) return ` · ${lesson.clips.length} practice recordings`
-  if (preview) {
-    return ` · ${ready.length} recordings ready`
-  }
-  const heard = ready.filter((clip) => clip.completed).length
-  return ` · ${heard} of ${ready.length} recordings`
 }
 
 function lessonIsFinished(lesson: PronunciationLessonView): boolean {

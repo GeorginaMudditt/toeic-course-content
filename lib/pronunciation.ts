@@ -5,6 +5,7 @@ import bcrypt from 'bcryptjs'
 import { supabaseServer } from '@/lib/supabase'
 import { sendPronunciationAccessEmail } from '@/lib/email'
 import { pronunciationCourse } from '@/lib/pronunciation-content'
+import { PRONUNCIATION_RECORDING_FILES } from '@/lib/pronunciation-recordings'
 import type {
   GiftedLearner,
   PronunciationCourseView,
@@ -15,6 +16,8 @@ const COMPLETION_RATIO = 0.9
 const MAX_DELTA_SECONDS = 15
 const MAX_MEDIA_SECONDS = 60 * 60
 const MEDIA_ROOT = path.join(process.cwd(), 'pronunciation-media')
+const MEDIA_BUCKET = 'pronunciation-media'
+const MEDIA_LINK_SECONDS = 60 * 60 * 6
 
 export const PRONUNCIATION_NOT_READY = 'PRONUNCIATION_NOT_READY'
 
@@ -39,21 +42,42 @@ function lessonContent() {
   return pronunciationCourse.modules.flatMap((module) => module.lessons)
 }
 
-export function findPronunciationMedia(input: { lessonId?: string; clipId?: string }): string | null {
+export function pronunciationMediaFileName(input: { lessonId?: string; clipId?: string }): string | null {
   if (input.lessonId) {
     const lesson = lessonContent().find((item) => item.id === input.lessonId)
-    return lesson?.videoFile ? safeMediaPath(lesson.videoFile) : null
+    return lesson?.videoFile || null
   }
   if (input.clipId) {
     const clip = lessonContent().flatMap((lesson) => lesson.clips).find((item) => item.id === input.clipId)
     if (!clip) return null
     if (clip.audioFile) {
-      const explicit = safeMediaPath(clip.audioFile)
-      if (explicit && existsSync(explicit)) return explicit
+      const explicit = knownMediaFile(clip.audioFile)
+      if (explicit) return explicit
     }
-    return findNamedMp3(clip.label) || (clip.spoken ? findNamedMp3(clip.spoken) : null)
+    return (
+      findNamedMp3File(clip.label) ||
+      (clip.spoken ? findNamedMp3File(clip.spoken) : null) ||
+      knownMediaFile(recordingFileName(clip.spoken || clip.label))
+    )
   }
   return null
+}
+
+export function findPronunciationMedia(input: { lessonId?: string; clipId?: string }): string | null {
+  const fileName = pronunciationMediaFileName(input)
+  if (!fileName) return null
+  const full = safeMediaPath(fileName)
+  return full && existsSync(full) ? full : null
+}
+
+export async function pronunciationMediaUrl(fileName: string): Promise<string | null> {
+  const safe = safeMediaPath(fileName)
+  if (!safe) return null
+  const { data, error } = await supabaseServer.storage
+    .from(MEDIA_BUCKET)
+    .createSignedUrl(fileName, MEDIA_LINK_SECONDS)
+  if (error || !data?.signedUrl) return null
+  return data.signedUrl
 }
 
 export function pronunciationAudioForWord(word: string): string | null {
@@ -61,15 +85,37 @@ export function pronunciationAudioForWord(word: string): string | null {
   return findNamedMp3(word)
 }
 
-function findNamedMp3(name: string): string | null {
-  const wanted = `${name}.mp3`.toLowerCase()
-  let files: string[] = []
+function mediaFileNames(): string[] {
   try {
-    files = readdirSync(MEDIA_ROOT)
+    const files = readdirSync(MEDIA_ROOT).filter((file) => !file.startsWith('.'))
+    if (files.length > 0) return files
   } catch {
-    return null
+    // The live site has no local recordings folder.
   }
-  const found = files.find((file) => file.toLowerCase() === wanted)
+  return [...PRONUNCIATION_RECORDING_FILES]
+}
+
+function knownMediaFile(fileName: string): string | null {
+  return mediaFileNames().find((file) => file.toLowerCase() === fileName.toLowerCase()) || null
+}
+
+function findNamedMp3File(name: string): string | null {
+  return knownMediaFile(`${name}.mp3`)
+}
+
+function recordingFileName(text: string): string {
+  const slug = text
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase()
+    .replace(/['’]/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+  return slug ? `${slug}.mp3` : ''
+}
+
+function findNamedMp3(name: string): string | null {
+  const found = findNamedMp3File(name)
   if (!found) return null
   const full = safeMediaPath(found)
   return full && existsSync(full) ? full : null
@@ -83,15 +129,11 @@ function safeMediaPath(fileName: string): string | null {
 }
 
 function wordRecordingNames(): Set<string> {
-  try {
-    return new Set(
-      readdirSync(MEDIA_ROOT)
-        .filter((file) => file.toLowerCase().endsWith('.mp3'))
-        .map((file) => file.slice(0, -4).toLowerCase())
-    )
-  } catch {
-    return new Set()
-  }
+  return new Set(
+    mediaFileNames()
+      .filter((file) => file.toLowerCase().endsWith('.mp3'))
+      .map((file) => file.slice(0, -4).toLowerCase())
+  )
 }
 
 function clipReady(
@@ -100,6 +142,8 @@ function clipReady(
 ): boolean {
   const word = (clip.spoken || clip.label).trim().toLowerCase()
   if (word.length > 0 && names.has(word)) return true
+  const slug = recordingFileName(clip.spoken || clip.label).replace(/\.mp3$/i, '')
+  if (slug && names.has(slug)) return true
   if (!clip.audioFile) return false
   const stem = clip.audioFile.replace(/\.mp3$/i, '').toLowerCase()
   if (names.has(stem)) return true

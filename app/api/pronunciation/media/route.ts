@@ -3,7 +3,7 @@ import { stat } from 'fs/promises'
 import { Readable } from 'stream'
 import { NextRequest, NextResponse } from 'next/server'
 import { pronunciationSession } from '@/lib/pronunciation-api'
-import { findPronunciationMedia, learnerHasAccess } from '@/lib/pronunciation'
+import { findPronunciationMedia, learnerHasAccess, pronunciationMediaFileName, pronunciationMediaUrl } from '@/lib/pronunciation'
 
 const TYPES: Record<string, string> = {
   '.mp4': 'video/mp4',
@@ -26,8 +26,14 @@ export async function GET(request: NextRequest) {
 
   const lessonId = request.nextUrl.searchParams.get('lessonId') || undefined
   const clipId = request.nextUrl.searchParams.get('clipId') || undefined
-  const filePath = findPronunciationMedia({ lessonId, clipId })
-  if (!filePath) return NextResponse.json({ error: 'This recording is not ready yet' }, { status: 404 })
+  const requested = { lessonId, clipId }
+  const filePath = findPronunciationMedia(requested)
+  if (!filePath) {
+    const fileName = pronunciationMediaFileName(requested)
+    const url = fileName ? await pronunciationMediaUrl(fileName) : null
+    if (!url) return NextResponse.json({ error: 'This recording is not ready yet' }, { status: 404 })
+    return NextResponse.redirect(url, { status: 302, headers: { 'Cache-Control': 'private, no-store' } })
+  }
 
   let size = 0
   try {
