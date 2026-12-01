@@ -44,7 +44,7 @@ enum ResourceSkill {
 
 model User {
   id                String    @id @default(cuid())
-  email             String    @unique
+  email             String
   name              String
   password          String
   role              UserRole
@@ -81,6 +81,8 @@ model User {
   englishOutsideSuggestions EnglishOutsideSuggestion[]
   englishOutsideRatings     EnglishOutsideRating[]
   englishOutsideComments    EnglishOutsideComment[]
+
+  @@unique([email, role], map: "User_email_role_key")
 }
 
 model Resource {

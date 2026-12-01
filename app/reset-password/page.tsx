@@ -17,15 +17,34 @@ export default function ResetPasswordPage() {
   const [showNewPassword, setShowNewPassword] = useState(false)
   const [showConfirmPassword, setShowConfirmPassword] = useState(false)
   const [token, setToken] = useState<string | null>(null)
+  const [checkingLink, setCheckingLink] = useState(true)
 
   useEffect(() => {
     const tokenParam = searchParams.get('token')
     if (!tokenParam) {
       setError('Invalid reset link. Please request a new password reset.')
-    } else {
-      setToken(tokenParam)
+      setCheckingLink(false)
+      return
     }
-  }, [searchParams])
+    setToken(tokenParam)
+    let cancelled = false
+    fetch(`/api/auth/reset-password?token=${encodeURIComponent(tokenParam)}`)
+      .then((response) => response.json())
+      .then((data) => {
+        if (cancelled) return
+        if (data?.product === 'pronunciation') {
+          router.replace(`/pronunciation/start?token=${encodeURIComponent(tokenParam)}`)
+          return
+        }
+        setCheckingLink(false)
+      })
+      .catch(() => {
+        if (!cancelled) setCheckingLink(false)
+      })
+    return () => {
+      cancelled = true
+    }
+  }, [searchParams, router])
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -88,6 +107,14 @@ export default function ResetPasswordPage() {
       setError(err.message || 'An error occurred. Please try again.')
       setLoading(false)
     }
+  }
+
+  if (checkingLink) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-gray-50">
+        <p className="text-sm text-gray-600">Opening your link…</p>
+      </div>
+    )
   }
 
   if (!token) {

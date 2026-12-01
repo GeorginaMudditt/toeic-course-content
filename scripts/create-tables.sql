@@ -85,7 +85,8 @@ CREATE TABLE IF NOT EXISTS "Progress" (
 );
 
 -- Create unique constraints
-CREATE UNIQUE INDEX IF NOT EXISTS "User_email_key" ON "User"("email");
+DROP INDEX IF EXISTS "User_email_key";
+CREATE UNIQUE INDEX IF NOT EXISTS "User_email_role_key" ON "User"("email", "role");
 CREATE UNIQUE INDEX IF NOT EXISTS "Enrollment_studentId_courseId_key" ON "Enrollment"("studentId", "courseId");
 CREATE UNIQUE INDEX IF NOT EXISTS "Assignment_enrollmentId_resourceId_key" ON "Assignment"("enrollmentId", "resourceId");
 CREATE UNIQUE INDEX IF NOT EXISTS "Progress_assignmentId_studentId_key" ON "Progress"("assignmentId", "studentId");

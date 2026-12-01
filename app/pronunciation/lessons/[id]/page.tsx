@@ -7,13 +7,13 @@ import { learnerHasAccess, loadPronunciationCourse, PRONUNCIATION_NOT_READY } fr
 
 export default async function PronunciationLessonPage({ params }: { params: { id: string } }) {
   const session = await getServerSession(authOptions)
-  if (!session?.user) redirect('/login')
+  if (!session?.user) redirect('/pronunciation/login')
 
   const preview = session.user.role === 'TEACHER'
   if (!preview && session.user.role !== 'LEARNER') redirect('/dashboard-redirect')
   let course
   try {
-    if (!preview && !(await learnerHasAccess(session.user.id))) redirect('/login')
+    if (!preview && !(await learnerHasAccess(session.user.id))) redirect('/pronunciation/login')
     course = await loadPronunciationCourse(preview ? null : session.user.id)
   } catch (error) {
     if (error instanceof Error && error.message === PRONUNCIATION_NOT_READY) redirect('/pronunciation')

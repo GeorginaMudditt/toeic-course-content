@@ -152,6 +152,7 @@ export async function PUT(
           .from('User')
           .select('id')
           .eq('email', normalizedEmail)
+          .eq('role', 'STUDENT')
           .neq('id', params.id)
           .maybeSingle()
 

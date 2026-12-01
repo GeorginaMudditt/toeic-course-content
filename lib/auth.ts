@@ -9,7 +9,8 @@ export const authOptions: NextAuthOptions = {
       name: 'Credentials',
       credentials: {
         email: { label: 'Email', type: 'email' },
-        password: { label: 'Password', type: 'password' }
+        password: { label: 'Password', type: 'password' },
+        product: { label: 'Product', type: 'text' },
       },
       async authorize(credentials) {
         try {
@@ -19,14 +20,28 @@ export const authOptions: NextAuthOptions = {
           }
 
           console.log('Authorize: Attempting to find user:', credentials.email)
-          
-          // Use Supabase REST API instead of Prisma for serverless compatibility
-          // Use server client which bypasses RLS (if using service_role key) or has proper RLS policies
-          const { data: users, error } = await supabaseServer
-            .from('User')
-            .select('id, email, password, name, role, avatar')
-            .eq('email', credentials.email)
-            .limit(1)
+
+          const typedEmail = credentials.email.trim()
+          const loweredEmail = typedEmail.toLowerCase()
+          const emails = typedEmail === loweredEmail ? [typedEmail] : [typedEmail, loweredEmail]
+          let users: Array<{
+            id: string
+            email: string
+            password: string
+            name: string
+            role: string
+            avatar: string | null
+          }> | null = null
+          let error: { message?: string } | null = null
+          for (const email of emails) {
+            const result = await supabaseServer
+              .from('User')
+              .select('id, email, password, name, role, avatar')
+              .eq('email', email)
+            users = result.data
+            error = result.error
+            if (error || (users && users.length > 0)) break
+          }
 
           if (error) {
             console.error('Authorize: Supabase error:', error)
@@ -38,7 +53,15 @@ export const authOptions: NextAuthOptions = {
             return null
           }
 
-          const user = users[0]
+          const pronunciation = credentials.product === 'pronunciation'
+          const user = pronunciation
+            ? users.find((item) => item.role === 'LEARNER')
+            : users.find((item) => item.role !== 'LEARNER') || users[0]
+
+          if (!user) {
+            console.log('Authorize: No account for this sign-in page')
+            return null
+          }
           console.log('Authorize: User found, checking password')
           
           const isPasswordValid = await bcrypt.compare(

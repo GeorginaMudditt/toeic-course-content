@@ -1,12 +1,13 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { supabaseServer } from '@/lib/supabase'
-import { sendPasswordResetEmail } from '@/lib/email'
+import { sendPasswordResetEmail, sendPronunciationAccessEmail } from '@/lib/email'
 import crypto from 'crypto'
 
 export async function POST(request: NextRequest) {
   try {
     const body = await request.json()
     const { email } = body
+    const product = body?.product === 'pronunciation' ? 'pronunciation' : 'portal'
 
     if (!email) {
       return NextResponse.json(
@@ -15,12 +16,11 @@ export async function POST(request: NextRequest) {
       )
     }
 
-    // Find user by email
+    // Find user by email. A pronunciation login is a separate account from the student portal.
     const { data: users, error: fetchError } = await supabaseServer
       .from('User')
-      .select('id, email, name')
+      .select('id, email, name, role')
       .eq('email', email.toLowerCase().trim())
-      .limit(1)
 
     if (fetchError) {
       console.error('Error fetching user:', fetchError)
@@ -32,8 +32,11 @@ export async function POST(request: NextRequest) {
 
     // Always return success to prevent email enumeration
     // But only generate token if user exists
-    if (users && users.length > 0) {
-      const user = users[0]
+    const user = product === 'pronunciation'
+      ? users?.find((item) => item.role === 'LEARNER')
+      : users?.find((item) => item.role !== 'LEARNER')
+
+    if (user) {
       console.log('📧 User found, preparing to send password reset email to:', user.email)
       
       // Generate secure reset token
@@ -55,20 +58,28 @@ export async function POST(request: NextRequest) {
         // Still return success to prevent email enumeration
       } else {
         // Send password reset email
-        const emailResult = await sendPasswordResetEmail({
-          userEmail: user.email,
-          userName: user.name,
-          resetToken
-        })
+        const emailResult = product === 'pronunciation'
+          ? await sendPronunciationAccessEmail({
+              userEmail: user.email,
+              userName: user.name,
+              kind: 'reset',
+              resetToken,
+            })
+          : await sendPasswordResetEmail({
+              userEmail: user.email,
+              userName: user.name,
+              resetToken,
+            })
 
         if (emailResult.error) {
           console.error('❌ Error sending password reset email:', emailResult.error)
-          console.error('Error details:', emailResult.details)
+          console.error('Error details:', 'details' in emailResult ? emailResult.details : undefined)
           // Still return success to prevent email enumeration
           // Log the token for manual recovery if needed (development only)
           if (process.env.NODE_ENV === 'development') {
             console.log('🔑 Password reset token for', email, ':', resetToken)
-            console.log('🔗 Reset URL:', `${process.env.NEXTAUTH_URL || 'http://localhost:3000'}/reset-password?token=${resetToken}`)
+            const resetPath = product === 'pronunciation' ? '/pronunciation/start' : '/reset-password'
+            console.log('🔗 Reset URL:', `${process.env.NEXTAUTH_URL || 'http://localhost:3000'}${resetPath}?token=${resetToken}`)
           }
         } else {
           console.log('✅ Password reset email sent successfully to:', user.email)
@@ -77,7 +88,7 @@ export async function POST(request: NextRequest) {
     }
 
     // Always return success to prevent email enumeration
-    if (users && users.length === 0) {
+    if (!user) {
       console.log('ℹ️  User not found for email:', email, '- returning success message anyway')
     }
     return NextResponse.json({

@@ -496,15 +496,23 @@ export async function giftPronunciationAccess(input: {
 
   const { data: existing, error: existingError } = await supabaseServer
     .from('User')
-    .select('id, role')
+    .select('id, role, name')
     .eq('email', email)
-    .limit(1)
   throwIfMissing(existingError)
-  if (existing && existing.length > 0) {
+
+  const learner = (existing || []).find((user) => user.role === 'LEARNER')
+  if (learner) {
+    await ensurePronunciationEnrolment(learner.id, input.teacherId, input.source ?? 'GIFT')
+    const emailResult = await sendPronunciationAccessEmail({
+      userEmail: email,
+      userName: learner.name || name,
+      kind: 'signin',
+    })
     return {
-      error:
-        'This email already has a Brizzle login. Use a different email address so the pronunciation course stays separate from the student portal.',
-      status: 409 as const,
+      alreadyHadAccess: true,
+      emailWarning: emailResult.error
+        ? 'This course login already exists, but the email could not be sent. Ask them to open the pronunciation sign-in page.'
+        : null,
     }
   }
 
@@ -522,22 +530,46 @@ export async function giftPronunciationAccess(input: {
     createdAt: now,
     updatedAt: now,
   })
+  if (userError?.code === '23505') {
+    return {
+      error:
+        'This email already has a login. A separate pronunciation password needs the latest database change before it can be created.',
+      status: 409 as const,
+    }
+  }
   throwIfMissing(userError)
 
-  const { error: enrolmentError } = await supabaseServer.from('PronunciationEnrolment').insert({
+  await ensurePronunciationEnrolment(userId, input.teacherId, input.source ?? 'GIFT')
+
+  const emailResult = await sendPronunciationAccessEmail({
+    userEmail: email,
+    userName: name,
+    kind: 'welcome',
+    resetToken,
+  })
+  return {
+    alreadyHadAccess: false,
+    emailWarning: emailResult.error
+      ? 'The account was created, but the email could not be sent. Ask them to use Forgotten password on the pronunciation sign-in page.'
+      : null,
+  }
+}
+
+async function ensurePronunciationEnrolment(
+  userId: string,
+  teacherId: string | null,
+  source: 'GIFT' | 'TEST'
+) {
+  const existing = await enrolmentForUser(userId)
+  if (existing) return
+  const { error } = await supabaseServer.from('PronunciationEnrolment').insert({
     id: createPronunciationId(),
     userId,
     courseId: pronunciationCourse.id,
-    source: input.source ?? 'GIFT',
-    giftedById: input.teacherId,
-    createdAt: now,
+    source,
+    giftedById: teacherId,
+    createdAt: new Date().toISOString(),
   })
-  throwIfMissing(enrolmentError)
-
-  const emailResult = await sendPronunciationAccessEmail({ userEmail: email, userName: name, resetToken })
-  return {
-    emailWarning: emailResult.error
-      ? 'The account was created, but the email could not be sent. Ask them to use Forgot password on the login page.'
-      : null,
-  }
+  if (error?.code === '23505') return
+  throwIfMissing(error)
 }

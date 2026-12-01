@@ -51,6 +51,7 @@ export async function POST(request: NextRequest) {
       .from('User')
       .select('id')
       .eq('email', normalizedEmail)
+      .eq('role', data.role || 'STUDENT')
       .limit(1)
 
     if (checkError) {

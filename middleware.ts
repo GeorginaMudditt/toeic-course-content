@@ -13,10 +13,18 @@ export default withAuth(
     const activeChildId = token?.activeChildId as string | null | undefined
 
     if (path.startsWith('/pronunciation')) {
+      if (
+        path === '/pronunciation/login' ||
+        path === '/pronunciation/start' ||
+        path === '/pronunciation/forgot-password'
+      ) {
+        return NextResponse.next()
+      }
+      if (!token) return NextResponse.redirect(new URL('/pronunciation/login', req.url))
       if (isLearner || isTeacher) return NextResponse.next()
       if (isStudent) return NextResponse.redirect(new URL('/student/dashboard', req.url))
       if (isGuardian) return NextResponse.redirect(new URL('/family', req.url))
-      return NextResponse.redirect(new URL('/login', req.url))
+      return NextResponse.redirect(new URL('/pronunciation/login', req.url))
     }
 
     if (path.startsWith('/teacher') && !isTeacher) {
@@ -61,7 +69,10 @@ export default withAuth(
   },
   {
     callbacks: {
-      authorized: ({ token }) => !!token,
+      authorized: ({ token, req }) => {
+        if (req.nextUrl.pathname.startsWith('/pronunciation')) return true
+        return !!token
+      },
     },
   }
 )

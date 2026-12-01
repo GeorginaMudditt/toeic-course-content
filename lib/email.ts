@@ -405,7 +405,8 @@ export async function sendWritingMarkedEmail(data: {
 export async function sendPronunciationAccessEmail(data: {
   userEmail: string
   userName: string
-  resetToken: string
+  kind: 'welcome' | 'signin' | 'reset'
+  resetToken?: string
 }) {
   const resend = getResendClient()
   if (!resend) {
@@ -413,29 +414,53 @@ export async function sendPronunciationAccessEmail(data: {
     return { error: 'Email service not configured' }
   }
 
-  const setupUrl = `${getSiteUrl()}/reset-password?token=${data.resetToken}`
+  const courseTitle = 'English Pronunciation for French Speakers'
+  const loginUrl = `${getSiteUrl()}/pronunciation/login`
+  const actionUrl = data.resetToken
+    ? `${getSiteUrl()}/pronunciation/start?token=${data.resetToken}`
+    : loginUrl
   const fromEmail = 'Brizzle English <noreply@brizzle-english.com>'
+  const subject =
+    data.kind === 'reset'
+      ? `Choose a new password for ${courseTitle}`
+      : data.kind === 'signin'
+        ? `Sign in to ${courseTitle}`
+        : courseTitle
+  const intro =
+    data.kind === 'reset'
+      ? `Choose a new password for ${courseTitle}.`
+      : data.kind === 'signin'
+        ? `You already have access to ${courseTitle}. Sign in with this email address and the password you chose for this course.`
+        : `Your course, ${courseTitle}, is ready. Choose a password, then sign in. The course is in English. Under each video you can open the transcript in English or in French.`
+  const button = data.kind === 'signin' ? 'Sign in' : 'Choose your password'
+  const expiry =
+    data.kind === 'welcome'
+      ? 'This link expires in 7 days. If it expires, use Forgotten password on the sign-in page.'
+      : data.kind === 'reset'
+        ? 'This link expires in 1 hour.'
+        : 'Bookmark the sign-in page so you can come back to the course.'
 
   try {
     await resend.emails.send({
       from: fromEmail,
       to: data.userEmail,
-      subject: 'Your Brizzle English pronunciation course',
+      subject,
       html: `
         <!DOCTYPE html>
         <html>
           <head><meta charset="utf-8" /></head>
           <body style="font-family: Arial, sans-serif; line-height: 1.6; color: #333;">
             <p>Hello ${escapeHtml(data.userName)},</p>
-            <p>You have been given access to the Brizzle English pronunciation course.</p>
-            <p>Set your password, then sign in. The course is in English. Under each video you can open the transcript in English or in French.</p>
+            <p>${escapeHtml(intro)}</p>
             <p style="margin: 24px 0;">
-              <a href="${setupUrl}" style="display:inline-block;padding:12px 24px;background:#38438f;color:#ffffff !important;text-decoration:none;border-radius:5px;font-weight:600;">
-                Set your password
+              <a href="${actionUrl}" style="display:inline-block;padding:12px 24px;background:#38438f;color:#ffffff !important;text-decoration:none;border-radius:5px;font-weight:600;">
+                ${button}
               </a>
             </p>
-            <p style="word-break:break-all;color:#666;font-size:12px;">${setupUrl}</p>
-            <p>This link expires in 7 days. If it expires, use Forgot password on the login page.</p>
+            <p style="word-break:break-all;color:#666;font-size:12px;">${actionUrl}</p>
+            <p>${expiry}</p>
+            <p>The sign-in page to bookmark is:<br>${loginUrl}</p>
+            <p>If you have a question, email pron@brizzle-english.com.</p>
             <p>Best regards,<br>Georgina</p>
           </body>
         </html>

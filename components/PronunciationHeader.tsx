@@ -108,7 +108,7 @@ export default function PronunciationHeader({
           )}
           <button
             type="button"
-            onClick={() => signOut({ callbackUrl: '/login' })}
+            onClick={() => signOut({ callbackUrl: preview ? '/login' : '/pronunciation/login' })}
             className="whitespace-nowrap text-gray-600 hover:text-[#38438f]"
           >
             Sign out

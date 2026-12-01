@@ -2,6 +2,33 @@ import { NextRequest, NextResponse } from 'next/server'
 import { supabaseServer } from '@/lib/supabase'
 import bcrypt from 'bcryptjs'
 
+export async function GET(request: NextRequest) {
+  const token = request.nextUrl.searchParams.get('token')
+  if (!token) {
+    return NextResponse.json({ valid: false })
+  }
+
+  const { data: users, error } = await supabaseServer
+    .from('User')
+    .select('role, resetTokenExpiry')
+    .eq('resetToken', token)
+    .order('updatedAt', { ascending: false })
+    .limit(1)
+
+  if (error || !users || users.length === 0 || !users[0].resetTokenExpiry) {
+    return NextResponse.json({ valid: false })
+  }
+
+  if (new Date(users[0].resetTokenExpiry) < new Date()) {
+    return NextResponse.json({ valid: false })
+  }
+
+  return NextResponse.json({
+    valid: true,
+    product: users[0].role === 'LEARNER' ? 'pronunciation' : 'portal',
+  })
+}
+
 export async function POST(request: NextRequest) {
   try {
     const body = await request.json()
