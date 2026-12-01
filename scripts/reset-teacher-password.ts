@@ -10,7 +10,7 @@ async function main() {
   console.log('Resetting teacher password...')
   
   const teacher = await prisma.user.findUnique({
-    where: { email: teacherEmail }
+    where: { email_role: { email: teacherEmail, role: 'TEACHER' } }
   })
 
   if (!teacher) {
@@ -29,7 +29,7 @@ async function main() {
     console.log('✓ Found teacher account, updating password...')
     const hashedPassword = await bcrypt.hash(newPassword, 10)
     await prisma.user.update({
-      where: { email: teacherEmail },
+      where: { email_role: { email: teacherEmail, role: 'TEACHER' } },
       data: { password: hashedPassword }
     })
     console.log('✓ Password updated')

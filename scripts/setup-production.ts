@@ -14,7 +14,7 @@ async function main() {
   const teacherPassword = 'X-press129'
   
   const existingTeacher = await prisma.user.findUnique({
-    where: { email: teacherEmail }
+    where: { email_role: { email: teacherEmail, role: 'TEACHER' } }
   })
 
   if (!existingTeacher) {
@@ -45,7 +45,7 @@ async function main() {
   ]
 
   const teacher = await prisma.user.findUnique({
-    where: { email: teacherEmail }
+    where: { email_role: { email: teacherEmail, role: 'TEACHER' } }
   })
 
   if (teacher) {
@@ -76,7 +76,7 @@ async function main() {
   const studentPassword = 'student123'
   
   const existingStudent = await prisma.user.findUnique({
-    where: { email: studentEmail }
+    where: { email_role: { email: studentEmail, role: 'STUDENT' } }
   })
 
   if (!existingStudent) {

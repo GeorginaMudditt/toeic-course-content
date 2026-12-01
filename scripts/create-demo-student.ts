@@ -10,7 +10,7 @@ async function main() {
   const studentPassword = 'student123'
   
   const existingStudent = await prisma.user.findUnique({
-    where: { email: studentEmail }
+    where: { email_role: { email: studentEmail, role: 'STUDENT' } }
   })
 
   if (!existingStudent) {
