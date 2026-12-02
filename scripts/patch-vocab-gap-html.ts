@@ -154,6 +154,11 @@ const PATCHES: Array<{
     jsonFile: 'publishing.json',
     audioDir: '/vocab-audio/publishing-vocab-audio/',
   },
+  {
+    htmlFile: 'airports-and-flying-vocabulary-html.html',
+    jsonFile: 'airports-and-flying.json',
+    audioDir: '/vocab-audio/airports-and-flying-vocab-audio/',
+  },
 ]
 
 function patchFile(htmlFile: string, jsonFile: string, audioDir: string) {

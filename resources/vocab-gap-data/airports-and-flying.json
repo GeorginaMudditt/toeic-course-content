@@ -1,0 +1,24 @@
+{
+  "sentences": [
+    { "number": 1, "parts": ["I asked to move to a ", { "slot": "gapfill-q1", "answers": ["window seat"] }, " because I feel ill if I cannot see outside."] },
+    { "number": 2, "parts": ["We were still in a café when our group was called ", { "slot": "gapfill-q2", "answers": ["to board"] }, "."] },
+    { "number": 3, "parts": ["After we collected our suitcases, we followed the signs through ", { "slot": "gapfill-q3", "answers": ["customs"] }, " and out of the airport."] },
+    { "number": 4, "parts": ["A bag fell out of the ", { "slot": "gapfill-q4", "answers": ["overhead locker"] }, " when the person in front opened it too quickly."] },
+    { "number": 5, "parts": ["I could not find my ", { "slot": "gapfill-q5", "answers": ["boarding pass"] }, ", so the staff sent a new one to my phone."] },
+    { "number": 6, "parts": ["The ", { "slot": "gapfill-q6", "answers": ["life jacket"] }, " is bright yellow, and it has a whistle so that rescue teams can find you in the sea."] },
+    { "number": 7, "parts": ["On the airline website, the ", { "slot": "gapfill-q7", "answers": ["baggage allowance"] }, " for this fare includes one bag in the hold and one small bag in the cabin."] },
+    { "number": 8, "parts": ["My ears hurt and the houses below got bigger as we began ", { "slot": "gapfill-q8", "answers": ["to land"] }, "."] },
+    { "number": 9, "parts": ["A ", { "slot": "gapfill-q9", "answers": ["flight attendant"] }, " with a red scarf served the meals and later collected the trays."] },
+    { "number": 10, "parts": ["The screen says our ", { "slot": "gapfill-q10", "answers": ["departure gate"] }, " is A22, and boarding starts in fifteen minutes."] },
+    { "number": 11, "parts": ["My ", { "slot": "gapfill-q11", "answers": ["seat belt"] }, " was twisted, so I had to undo it and put it on again."] },
+    { "number": 12, "parts": ["I had to take my scissors out of my ", { "slot": "gapfill-q12", "answers": ["hand luggage"] }, " at security, because sharp objects are not allowed in the cabin."] },
+    { "number": 13, "parts": ["The lights along the floor lead you to the nearest ", { "slot": "gapfill-q13", "answers": ["emergency exit"] }, " if the cabin is dark."] },
+    { "number": 14, "parts": ["You do not pay tax in the ", { "slot": "gapfill-q14", "answers": ["duty-free shop"] }, ", so the sunglasses were cheaper than in the shops in town."] },
+    { "number": 15, "parts": ["We had already been sitting on the plane for forty minutes when we were finally allowed ", { "slot": "gapfill-q15", "answers": ["to take off"] }, "."] },
+    { "number": 16, "parts": ["There was a long wait at the belt before my ", { "slot": "gapfill-q16", "answers": ["checked luggage"] }, " appeared, and one of the handles was broken."] },
+    { "number": 17, "parts": ["I booked an ", { "slot": "gapfill-q17", "answers": ["aisle seat"] }, " so I could stretch my legs into the space beside the seats."] },
+    { "number": 18, "parts": ["The ", { "slot": "gapfill-q18", "answers": ["cabin crew"] }, " speak several languages, and one of them made the safety announcement in French and English."] },
+    { "number": 19, "parts": ["I could not open my ", { "slot": "gapfill-q19", "answers": ["tray table"] }, " because the lock was stuck, so I ate my sandwich from my lap."] },
+    { "number": 20, "parts": ["Bag drop at the ", { "slot": "gapfill-q20", "answers": ["check-in desk"] }, " closes 45 minutes before the flight, so late passengers may not be accepted."] }
+  ]
+}
