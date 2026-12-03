@@ -18,6 +18,10 @@ import {
 import { loadLinkedChecklistDocuments } from '@/lib/load-student-onboarding-checklist'
 import { isMissingWorkflowStateColumn } from '@/lib/student-document-checklist'
 import { getOnboardingTemplateVariant } from '@/lib/onboarding-templates'
+import {
+  canonicalizeLessonBookingNote,
+  LESSON_BOOKING_CODE_ITEM_SLUG,
+} from '@/lib/lesson-booking-codes'
 
 async function deleteChecklistLinkedDocuments(studentId: string, itemSlug: string) {
   const { data: documents } = await supabaseServer
@@ -312,8 +316,22 @@ export async function PATCH(
       return NextResponse.json({ error: 'Failed to update checklist' }, { status: 500 })
     }
 
-    const noteValue =
+    let noteValue =
       status === 'COMPLETED' && typeof note === 'string' ? note.trim() || null : null
+
+    if (itemSlug === LESSON_BOOKING_CODE_ITEM_SLUG && status === 'COMPLETED') {
+      const canonical = canonicalizeLessonBookingNote(noteValue)
+      if (!canonical) {
+        return NextResponse.json(
+          {
+            error:
+              'Enter the 8-character booking code. That code is what appears on the student dashboard.',
+          },
+          { status: 400 }
+        )
+      }
+      noteValue = canonical
+    }
 
     const updatePayload: Record<string, unknown> = {
       status,

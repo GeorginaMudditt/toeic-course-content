@@ -1,4 +1,5 @@
 import { bpfNdaActivityLogHref } from '@/lib/bpf'
+import { LESSON_BOOKING_CODE_ITEM_SLUG } from '@/lib/lesson-booking-codes'
 import { qualiopiDocumentHref } from '@/lib/qualiopi-documents'
 
 export const ONBOARDING_CHECKLIST_STATUS_VALUES = [
@@ -258,7 +259,7 @@ export const STUDENT_ONBOARDING_CHECKLIST_ITEMS: OnboardingChecklistItemDefiniti
     completeNoteOnly: true,
   },
   {
-    slug: 'issue-lesson-booking-code',
+    slug: LESSON_BOOKING_CODE_ITEM_SLUG,
     label: 'Issue code to book lessons',
     type: 'complete-or-na',
     allowNotApplicable: false,

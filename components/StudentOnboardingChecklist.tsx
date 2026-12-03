@@ -6,6 +6,12 @@ import { useRouter } from 'next/navigation'
 import { supabase } from '@/lib/supabase'
 import { formatUKDate } from '@/lib/date-utils'
 import {
+  formatLessonBookingNote,
+  LESSON_BOOKING_CODE_ITEM_SLUG,
+  parseLessonBookingCode,
+  splitLessonBookingNote,
+} from '@/lib/lesson-booking-codes'
+import {
   resolveChecklistExternalLinks,
   type OnboardingChecklistItemView,
 } from '@/lib/student-onboarding-checklist'
@@ -72,6 +78,7 @@ export default function StudentOnboardingChecklist({
   const [expandedSlug, setExpandedSlug] = useState<string | null>(null)
   const [expandedMode, setExpandedMode] = useState<ExpandedMode | null>(null)
   const [noteDraft, setNoteDraft] = useState('')
+  const [bookingCodeDraft, setBookingCodeDraft] = useState('')
   const [fileDraft, setFileDraft] = useState<File | null>(null)
   const [savingSlug, setSavingSlug] = useState<string | null>(null)
   const [error, setError] = useState<string | null>(null)
@@ -91,6 +98,7 @@ export default function StudentOnboardingChecklist({
     setExpandedSlug(null)
     setExpandedMode(null)
     setNoteDraft('')
+    setBookingCodeDraft('')
     setFileDraft(null)
   }
 
@@ -98,7 +106,14 @@ export default function StudentOnboardingChecklist({
     setError(null)
     setExpandedSlug(item.slug)
     setExpandedMode('complete')
-    setNoteDraft(item.note ?? '')
+    if (item.slug === LESSON_BOOKING_CODE_ITEM_SLUG) {
+      const split = splitLessonBookingNote(item.note)
+      setBookingCodeDraft(split.code)
+      setNoteDraft(split.details)
+    } else {
+      setBookingCodeDraft('')
+      setNoteDraft(item.note ?? '')
+    }
     setFileDraft(null)
   }
 
@@ -164,6 +179,16 @@ export default function StudentOnboardingChecklist({
   }
 
   const handleSaveComplete = async (item: OnboardingChecklistItemView) => {
+    let noteToSave = noteDraft
+    if (item.slug === LESSON_BOOKING_CODE_ITEM_SLUG) {
+      const formatted = formatLessonBookingNote(bookingCodeDraft, noteDraft)
+      if (!formatted) {
+        setError('Enter the 8-character booking code')
+        return
+      }
+      noteToSave = formatted
+    }
+
     setSavingSlug(item.slug)
     setError(null)
 
@@ -226,7 +251,7 @@ export default function StudentOnboardingChecklist({
 
       const success = await updateItem(item.slug, {
         status: 'COMPLETED',
-        note: noteDraft,
+        note: noteToSave,
         ...filePayload,
       })
 
@@ -478,6 +503,8 @@ export default function StudentOnboardingChecklist({
           const isCompleteOrNa = item.type === 'complete-or-na'
           const showNotApplicable = isCompleteOrNa && item.allowNotApplicable !== false
           const isNoteOnlyComplete = isCompleteOrNa && item.completeNoteOnly === true
+          const isBookingCodeItem = item.slug === LESSON_BOOKING_CODE_ITEM_SLUG
+          const bookingNote = isBookingCodeItem ? splitLessonBookingNote(item.note) : null
           const showCompleteOrNaNotePanel =
             isExpanded && isCompleteOrNa && expandedMode === 'note'
           const showCompletePanel = isExpanded && isCompleteOrNa && expandedMode === 'complete'
@@ -554,10 +581,12 @@ export default function StudentOnboardingChecklist({
                 <>
                   <button
                     type="button"
-                    onClick={() => openNoteForm(item)}
+                    onClick={() =>
+                      isBookingCodeItem ? openCompleteForm(item) : openNoteForm(item)
+                    }
                     className="rounded-md border border-gray-300 bg-white px-3 py-1.5 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-50"
                   >
-                    {item.note ? 'Edit note' : 'Add note'}
+                    {isBookingCodeItem ? 'Edit code' : item.note ? 'Edit note' : 'Add note'}
                   </button>
                   {!isNoteOnlyComplete && (
                     <button
@@ -640,7 +669,29 @@ export default function StudentOnboardingChecklist({
                         <p className="mt-2 text-sm text-gray-600 whitespace-pre-wrap">{item.note}</p>
                       )}
 
-                      {isCompleteOrNa && isUploaded && item.note && (
+                      {isCompleteOrNa && isUploaded && isBookingCodeItem && (
+                        <>
+                          {bookingNote?.code ? (
+                            <p className="mt-2 text-sm text-gray-600">
+                              Code:{' '}
+                              <span className="font-mono font-bold tracking-wide text-[#38438f]">
+                                {bookingNote.code}
+                              </span>
+                            </p>
+                          ) : (
+                            <p className="mt-2 text-sm text-amber-800">
+                              Add the booking code so it appears on the student dashboard.
+                            </p>
+                          )}
+                          {bookingNote?.details ? (
+                            <p className="mt-1 text-sm text-gray-600 whitespace-pre-wrap">
+                              {bookingNote.details}
+                            </p>
+                          ) : null}
+                        </>
+                      )}
+
+                      {isCompleteOrNa && isUploaded && !isBookingCodeItem && item.note && (
                         <p className="mt-2 text-sm text-gray-600 whitespace-pre-wrap">{item.note}</p>
                       )}
 
@@ -804,19 +855,55 @@ export default function StudentOnboardingChecklist({
 
               {showCompletePanel && (
                 <div className="mt-4 border-t border-gray-100 pt-4">
-                  <label
-                    htmlFor={`note-${item.slug}`}
-                    className="mb-1 block text-sm font-medium text-gray-700"
-                  >
-                    Note (e.g. date completed or details)
-                  </label>
+                  {isBookingCodeItem ? (
+                    <>
+                      <label
+                        htmlFor={`booking-code-${item.slug}`}
+                        className="mb-1 block text-sm font-medium text-gray-700"
+                      >
+                        Booking code
+                      </label>
+                      <p className="mb-2 text-xs text-gray-500">
+                        Enter the 8-character code from the booking calendar. It appears on the
+                        student dashboard next to Book your next lesson. The student&apos;s name is
+                        not used.
+                      </p>
+                      <input
+                        id={`booking-code-${item.slug}`}
+                        value={bookingCodeDraft}
+                        onChange={(e) => setBookingCodeDraft(e.target.value.toUpperCase())}
+                        maxLength={8}
+                        autoComplete="off"
+                        spellCheck={false}
+                        className="w-full max-w-xs rounded-md border border-gray-300 px-3 py-2 font-mono text-sm uppercase tracking-wide shadow-sm focus:border-[#38438f] focus:outline-none focus:ring-1 focus:ring-[#38438f]"
+                        placeholder="GECGZWWA"
+                      />
+                      <label
+                        htmlFor={`note-${item.slug}`}
+                        className="mb-1 mt-3 block text-sm font-medium text-gray-700"
+                      >
+                        Note (optional)
+                      </label>
+                    </>
+                  ) : (
+                    <label
+                      htmlFor={`note-${item.slug}`}
+                      className="mb-1 block text-sm font-medium text-gray-700"
+                    >
+                      Note (e.g. date completed or details)
+                    </label>
+                  )}
                   <textarea
                     id={`note-${item.slug}`}
                     value={noteDraft}
                     onChange={(e) => setNoteDraft(e.target.value)}
                     rows={3}
                     className="w-full rounded-md border border-gray-300 px-3 py-2 text-sm shadow-sm focus:border-[#38438f] focus:outline-none focus:ring-1 focus:ring-[#38438f]"
-                    placeholder="Optional note about when this was done or any relevant details"
+                    placeholder={
+                      isBookingCodeItem
+                        ? 'Optional note, such as the date the code was sent'
+                        : 'Optional note about when this was done or any relevant details'
+                    }
                   />
 
                   {!isNoteOnlyComplete && (
@@ -846,7 +933,10 @@ export default function StudentOnboardingChecklist({
                     <button
                       type="button"
                       onClick={() => handleSaveComplete(item)}
-                      disabled={isSaving}
+                      disabled={
+                        isSaving ||
+                        (isBookingCodeItem && !parseLessonBookingCode(bookingCodeDraft))
+                      }
                       className="rounded-md px-3 py-1.5 text-sm font-medium text-white transition-colors hover:bg-[#2d3569] disabled:opacity-50"
                       style={{ backgroundColor: '#38438f' }}
                     >

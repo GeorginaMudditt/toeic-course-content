@@ -10,6 +10,8 @@ import { countBookedHours, loadUpcomingLessonsForStudent } from '@/lib/booked-le
 import CourseHoursProgress from '@/components/CourseHoursProgress'
 import UpcomingLessons from '@/components/UpcomingLessons'
 import DashboardCardStyleSamples from '@/components/DashboardCardStyleSamples'
+import LessonBookingHeader from '@/components/LessonBookingHeader'
+import { loadLessonBookingCode } from '@/lib/load-lesson-booking-code'
 
 export default async function StudentViewPage({ params }: { params: { id: string } }) {
   const session = await getServerSession(authOptions)
@@ -68,6 +70,7 @@ export default async function StudentViewPage({ params }: { params: { id: string
 
   // Get the first enrollment for the "My Course" card
   const firstEnrollment = enrollments[0]
+  const bookingCode = await loadLessonBookingCode(params.id, student?.name)
   const courseHourPanels = await loadCourseHourPanels(params.id)
   const upcomingLessons = await loadUpcomingLessonsForStudent(params.id)
 
@@ -108,7 +111,7 @@ export default async function StudentViewPage({ params }: { params: { id: string
             </div>
           </div>
 
-          <h1 className="text-3xl font-bold text-gray-900 mb-8">Dashboard</h1>
+          <LessonBookingHeader code={bookingCode} />
 
           <div
             className={`mb-8 grid grid-cols-1 gap-6 ${
