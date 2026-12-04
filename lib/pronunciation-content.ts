@@ -1833,6 +1833,7 @@ export const pronunciationCourse = {
           [
             { label: 'Facebook', href: 'https://www.facebook.com/brizzleenglish' },
             { label: 'Instagram', href: 'https://www.instagram.com/brizzleenglish/' },
+            { label: 'LinkedIn', href: 'https://www.linkedin.com/company/107009437/' },
             { label: 'Brizzle English School', href: 'https://www.brizzle-english.com' },
           ],
           null,
