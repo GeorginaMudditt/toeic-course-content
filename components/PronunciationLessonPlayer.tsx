@@ -6,6 +6,7 @@ import type { PronunciationClipView, PronunciationLessonView, PronunciationSpot 
 import { ipaChart, type IpaExample } from '@/lib/pronunciation-content'
 import FoodSoundSort from '@/components/FoodSoundSort'
 import PronunciationMouthDiagrams from '@/components/PronunciationMouthDiagrams'
+import PronunciationFinish from '@/components/PronunciationFinish'
 import PronunciationSentenceQuiz from '@/components/PronunciationSentenceQuiz'
 
 type LanguageChoice = 'off' | 'en' | 'fr'
@@ -14,10 +15,14 @@ export default function PronunciationLessonPlayer({
   lesson,
   nextLessonId,
   preview,
+  learnerName,
+  learnerEmail,
 }: {
   lesson: PronunciationLessonView
   nextLessonId: string | null
   preview: boolean
+  learnerName: string
+  learnerEmail: string
 }) {
   const videoRef = useRef<HTMLVideoElement>(null)
   const lastVideoTime = useRef(0)
@@ -27,6 +32,7 @@ export default function PronunciationLessonPlayer({
     Object.fromEntries(lesson.clips.map((clip) => [clip.id, clip.completed]))
   )
   const [lessonComplete, setLessonComplete] = useState(lesson.completed)
+  const [quizSolved, setQuizSolved] = useState(lesson.hasQuiz && lesson.completed)
   const [playbackRate, setPlaybackRate] = useState(1)
   const [playingClipId, setPlayingClipId] = useState<string | null>(null)
   const [error, setError] = useState('')
@@ -330,10 +336,14 @@ export default function PronunciationLessonPlayer({
               className="flex items-center justify-between gap-4 rounded-2xl border border-gray-200 bg-white px-5 py-4 shadow-sm hover:bg-[#f7f8fc]"
             >
               <span>
-                <span className="block text-xs font-semibold uppercase tracking-[0.14em] text-gray-500">Reference</span>
+                <span className="block text-xs font-semibold uppercase tracking-[0.14em] text-gray-500">
+                  {resource.href.toLowerCase().includes('.pdf') ? 'Reference' : 'Link'}
+                </span>
                 <span className="mt-1 block font-medium text-[#38438f]">{resource.label}</span>
               </span>
-              <span className="shrink-0 text-sm font-medium text-[#38438f]">Open PDF</span>
+              <span className="shrink-0 text-sm font-medium text-[#38438f]">
+                {resource.href.toLowerCase().includes('.pdf') ? 'Open PDF' : 'Open'}
+              </span>
             </a>
           ))}
         </div>
@@ -377,6 +387,7 @@ export default function PronunciationLessonPlayer({
           lessonId={lesson.id}
           questions={lesson.quiz}
           onFinished={() => {
+            setQuizSolved(true)
             void saveProgress({
               kind: 'lesson',
               lessonId: lesson.id,
@@ -578,6 +589,10 @@ export default function PronunciationLessonPlayer({
             </div>
           ) : null}
         </section>
+      ) : null}
+
+      {lesson.id === 'minimal-pairs-quiz' && (preview || quizSolved) ? (
+        <PronunciationFinish preview={preview} learnerName={learnerName} learnerEmail={learnerEmail} />
       ) : null}
 
       {nextLessonId ? (

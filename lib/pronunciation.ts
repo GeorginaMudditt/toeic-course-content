@@ -278,6 +278,57 @@ export async function learnerHasAccess(userId: string): Promise<boolean> {
   return Boolean(await enrolmentForUser(userId))
 }
 
+export type PronunciationFinishGap = {
+  lessonId: string
+  title: string
+  video: boolean
+  clips: number
+}
+
+export async function pronunciationFinishStatus(userId: string): Promise<{
+  ready: boolean
+  missing: PronunciationFinishGap[]
+  name: string
+  email: string
+}> {
+  const [{ data: user, error: userError }, course] = await Promise.all([
+    supabaseServer.from('User').select('name, email').eq('id', userId).maybeSingle(),
+    loadPronunciationCourse(userId),
+  ])
+  throwIfMissing(userError)
+  const missing: PronunciationFinishGap[] = []
+  for (const module of course.modules) {
+    for (const lesson of module.lessons) {
+      const video = lesson.hasVideo && !lesson.completed
+      const clips = lesson.clips.filter((clip) => clip.listed && clip.hasAudio && !clip.completed).length
+      if (video || clips > 0) missing.push({ lessonId: lesson.id, title: lesson.title, video, clips })
+    }
+  }
+  return {
+    ready: missing.length === 0,
+    missing,
+    name: String(user?.name || ''),
+    email: String(user?.email || ''),
+  }
+}
+
+export async function requestPronunciationCertificate(userId: string, name: string, email: string) {
+  const status = await pronunciationFinishStatus(userId)
+  if (!status.ready) return { error: 'Some recordings still need a tick', status: 400 as const }
+  const enrolment = await enrolmentForUser(userId)
+  if (!enrolment) return { error: 'You do not have access to this course', status: 403 as const }
+  const { error } = await supabaseServer
+    .from('PronunciationEnrolment')
+    .update({
+      certificateName: name,
+      certificateEmail: email,
+      certificateRequestedAt: new Date().toISOString(),
+    })
+    .eq('id', enrolment.id)
+  throwIfMissing(error)
+  return { saved: true, sent: false as const }
+}
+
 export async function recordPronunciationProgress(
   userId: string,
   input: {

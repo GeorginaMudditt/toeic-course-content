@@ -1822,11 +1822,29 @@ export const pronunciationCourse = {
         lesson(
           'minimal-pairs-quiz',
           '6.2 Minimal pairs quiz',
-          '',
+          [
+            'Welcome to the final lesson of the course!',
+            '',
+            'Before we finish, I\'d like to say a big thank you. Brizzle English School is a small, independent business, so every one of you really matters to us. If you enjoyed the course, a review would mean the world, and if you know a friend or colleague who\'d like to sharpen their pronunciation, please pass on the details. You\'ll find a few links below this video, including our social media. Do follow along, and if you ever want to talk about your English training needs in the future, don\'t hesitate to get in touch.',
+            '',
+            'Now, onto this final lesson, which is a minimal pairs quiz. Play each of the audio clips from number 1 to number 15 and choose which word you hear from the two options. When you come to the end, check your answers. If you get any of the words wrong, you can try again. When all the answers are green, you can click on the "Finish course" button at the bottom to receive your certificate. Thank you so much!',
+          ].join('\n'),
           [],
-          [],
+          [
+            { label: 'Facebook', href: 'https://www.facebook.com/brizzleenglish' },
+            { label: 'Instagram', href: 'https://www.instagram.com/brizzleenglish/' },
+            { label: 'Brizzle English School', href: 'https://www.brizzle-english.com' },
+          ],
           null,
-          minimalPairQuiz
+          minimalPairQuiz,
+          [],
+          [
+            'Bienvenue dans la dernière leçon du cours !',
+            '',
+            'Avant de terminer, je voudrais vous dire un grand merci. Brizzle English School est une petite entreprise indépendante, donc chacun d\'entre vous compte vraiment pour nous. Si vous avez aimé le cours, un avis nous ferait extrêmement plaisir, et si vous connaissez un ami ou un collègue qui aimerait améliorer sa prononciation, merci de lui transmettre les informations. Vous trouverez quelques liens sous cette vidéo, dont nos réseaux sociaux. Suivez-nous, et si vous souhaitez parler de vos besoins en formation d\'anglais à l\'avenir, n\'hésitez pas à nous contacter.',
+            '',
+            'Passons maintenant à cette dernière leçon, qui est un quiz de paires minimales. Écoutez chacun des extraits audio, du numéro 1 au numéro 15, et choisissez le mot que vous entendez parmi les deux options. Quand vous arrivez à la fin, vérifiez vos réponses. Si vous vous trompez sur un mot, vous pouvez réessayer. Quand toutes les réponses sont vertes, vous pouvez cliquer sur le bouton « Finish course » en bas de la page pour recevoir votre certificat. Merci beaucoup !',
+          ].join('\n')
         ),
       ],
     },

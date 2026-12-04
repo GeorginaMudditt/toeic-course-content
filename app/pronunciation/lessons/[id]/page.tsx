@@ -32,6 +32,8 @@ export default async function PronunciationLessonPage({ params }: { params: { id
           lesson={lessons[index]}
           nextLessonId={lessons[index + 1]?.id || null}
           preview={preview}
+          learnerName={session.user.name || ''}
+          learnerEmail={session.user.email || ''}
         />
       </main>
     </div>
