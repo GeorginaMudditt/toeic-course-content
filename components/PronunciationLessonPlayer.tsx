@@ -7,6 +7,7 @@ import { ipaChart, type IpaExample } from '@/lib/pronunciation-content'
 import FoodSoundSort from '@/components/FoodSoundSort'
 import PronunciationMouthDiagrams from '@/components/PronunciationMouthDiagrams'
 import PronunciationFinish from '@/components/PronunciationFinish'
+import PronunciationFollow from '@/components/PronunciationFollow'
 import PronunciationSentenceQuiz from '@/components/PronunciationSentenceQuiz'
 
 type LanguageChoice = 'off' | 'en' | 'fr'
@@ -382,7 +383,13 @@ export default function PronunciationLessonPlayer({
 
       {lesson.id === 'together-final' ? <FoodSoundSort onSolved={setKitchenSolved} /> : null}
 
+      {lesson.id === 'minimal-pairs-quiz' ? <PronunciationFollow /> : null}
+
       {lesson.quiz.length > 0 ? (
+        <section className="space-y-4">
+          {lesson.id === 'minimal-pairs-quiz' ? (
+            <h2 className="text-lg font-semibold text-gray-900">Minimal pairs quiz</h2>
+          ) : null}
         <PronunciationSentenceQuiz
           lessonId={lesson.id}
           questions={lesson.quiz}
@@ -400,6 +407,7 @@ export default function PronunciationLessonPlayer({
             })
           }}
         />
+        </section>
       ) : null}
 
       {lesson.id !== 'welcome-how-to' && lesson.id !== 'welcome-ipa' && (clipGroups.length > 0 || sentenceSpots.length > 0) ? (

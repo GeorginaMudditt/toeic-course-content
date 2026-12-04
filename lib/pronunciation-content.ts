@@ -1830,12 +1830,7 @@ export const pronunciationCourse = {
             'Now, onto this final lesson, which is a minimal pairs quiz. Play each of the audio clips from number 1 to number 15 and choose which word you hear from the two options. When you come to the end, check your answers. If you get any of the words wrong, you can try again. When all the answers are green, you can click on the "Finish course" button at the bottom to receive your certificate. Thank you so much!',
           ].join('\n'),
           [],
-          [
-            { label: 'Facebook', href: 'https://www.facebook.com/brizzleenglish' },
-            { label: 'Instagram', href: 'https://www.instagram.com/brizzleenglish/' },
-            { label: 'LinkedIn', href: 'https://www.linkedin.com/company/107009437/' },
-            { label: 'Brizzle English School', href: 'https://www.brizzle-english.com' },
-          ],
+          [],
           null,
           minimalPairQuiz,
           [],
