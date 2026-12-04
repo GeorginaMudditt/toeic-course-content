@@ -19,6 +19,8 @@ export type PronunciationClipContent = {
   spoken?: string
   /** British phonemic transcription, shown beside the spelling. */
   phonetics?: string
+  /** The word inside a sentence that those phonetics describe. */
+  focus?: string
   /** Syllable stress, such as "o O o O". Shown only after the learner reveals it. */
   stress?: string
   group?: string
@@ -123,6 +125,7 @@ function clips(
     label: string
     spoken?: string
     phonetics?: string
+    focus?: string
     stress?: string
     group?: string
     audioFile?: string
@@ -145,6 +148,7 @@ function clips(
       label: item.label,
       spoken: item.spoken,
       phonetics: item.phonetics || phoneticsFor(item.spoken || item.label),
+      focus: item.focus,
       stress: item.stress,
       group: item.group,
       audioFile: item.audioFile ?? (options?.audio ? `${id}.mp3` : null),
@@ -169,8 +173,8 @@ function words(group: string, labels: string[]): Array<{ label: string; group: s
 
 function twoSounds(
   group: string,
-  rows: Array<{ label: string; spoken: string; phonetics: string }>
-): Array<{ label: string; spoken: string; phonetics: string; group: string }> {
+  rows: Array<{ label: string; spoken: string; phonetics: string; focus: string }>
+): Array<{ label: string; spoken: string; phonetics: string; focus: string; group: string }> {
   return rows.map((row) => ({ ...row, group }))
 }
 
@@ -1631,44 +1635,44 @@ export const pronunciationCourse = {
           ].join('\n'),
           clips('tricky-familiar', [
             ...twoSounds('pairs:Same spelling, different pronunciation (heteronyms)', [
-              { label: "It's a birthday present.", spoken: "It's a birthday present.", phonetics: '/ˈprezənt/' },
-              { label: 'She will present her idea.', spoken: 'She will present her idea.', phonetics: '/prɪˈzent/' },
-              { label: 'I like to read the newspaper on the train.', spoken: 'I like to read the newspaper on the train.', phonetics: '/riːd/' },
-              { label: 'I read it yesterday.', spoken: 'I read it yesterday.', phonetics: '/red/' },
-              { label: 'The violinist took a bow.', spoken: 'The violinist took a bow.', phonetics: '/baʊ/' },
-              { label: 'She tied a pink bow.', spoken: 'She tied a pink bow.', phonetics: '/bəʊ/' },
-              { label: 'I live in a small village.', spoken: 'I live in a small village.', phonetics: '/lɪv/' },
-              { label: 'The live stream has started.', spoken: 'The live stream has started.', phonetics: '/laɪv/' },
-              { label: "What's your phone number?", spoken: "What's your phone number?", phonetics: '/ˈnʌmbə/' },
-              { label: 'My arm feels number today.', spoken: 'My arm feels number today.', phonetics: '/ˈnʌmə/' },
-              { label: 'Please lead the way.', spoken: 'Please lead the way.', phonetics: '/liːd/' },
-              { label: 'The pipe is made of lead.', spoken: 'The pipe is made of lead.', phonetics: '/led/' },
-              { label: 'A tear ran down her cheek.', spoken: 'A tear ran down her cheek.', phonetics: '/tɪə/' },
-              { label: "Don't tear the paper.", spoken: "Don't tear the paper.", phonetics: '/teə/' },
-              { label: 'The wind is strong today.', spoken: 'The wind is strong today.', phonetics: '/wɪnd/' },
-              { label: 'Please wind the clock.', spoken: 'Please wind the clock.', phonetics: '/waɪnd/' },
-              { label: 'He cleaned the wound.', spoken: 'He cleaned the wound.', phonetics: '/wuːnd/' },
-              { label: 'She wound the rope.', spoken: 'She wound the rope.', phonetics: '/waʊnd/' },
-              { label: 'He plays the bass guitar.', spoken: 'He plays the bass guitar.', phonetics: '/beɪs/' },
-              { label: 'We caught a bass.', spoken: 'We caught a bass.', phonetics: '/bæs/' },
-              { label: 'Please stay close.', spoken: 'Please stay close.', phonetics: '/kləʊs/' },
-              { label: 'Please close the door.', spoken: 'Please close the door.', phonetics: '/kləʊz/' },
-              { label: 'Sit in the front row.', spoken: 'Sit in the front row.', phonetics: '/rəʊ/' },
-              { label: 'They had a loud row.', spoken: 'They had a loud row.', phonetics: '/raʊ/' },
-              { label: "That's no excuse.", spoken: "That's no excuse.", phonetics: '/ɪkˈskjuːs/' },
-              { label: 'Please excuse me.', spoken: 'Please excuse me.', phonetics: '/ɪkˈskjuːz/' },
-              { label: 'She is putting the cups away.', spoken: 'She is putting the cups away.', phonetics: '/ˈpʌtɪŋ/' },
-              { label: 'He is putting on the green.', spoken: 'He is putting on the green.', phonetics: '/ˈpʊtɪŋ/' },
-              { label: 'Wait by the entrance.', spoken: 'Wait by the entrance.', phonetics: '/ˈentrəns/' },
-              { label: 'The music will entrance you.', spoken: 'The music will entrance you.', phonetics: '/ɪnˈtrɑːns/' },
-              { label: 'The invalid stayed in bed.', spoken: 'The invalid stayed in bed.', phonetics: '/ˈɪnvəlɪd/' },
-              { label: 'This ticket is invalid.', spoken: 'This ticket is invalid.', phonetics: '/ɪnˈvælɪd/' },
-              { label: 'I need to polish the car.', spoken: 'I need to polish the car.', phonetics: '/ˈpɒlɪʃ/' },
-              { label: 'I love Polish food.', spoken: 'I love Polish food.', phonetics: '/ˈpəʊlɪʃ/' },
-              { label: "That's nice.", spoken: "That's nice.", phonetics: '/naɪs/' },
-              { label: 'We flew to Nice.', spoken: 'We flew to Nice.', phonetics: '/niːs/' },
-              { label: 'She loves reading.', spoken: 'She loves reading.', phonetics: '/ˈriːdɪŋ/' },
-              { label: 'The office is in Reading.', spoken: 'The office is in Reading.', phonetics: '/ˈredɪŋ/' },
+              { label: "It's a birthday present.", spoken: "It's a birthday present.", phonetics: '/ˈprezənt/', focus: 'present' },
+              { label: 'She will present her idea.', spoken: 'She will present her idea.', phonetics: '/prɪˈzent/', focus: 'present' },
+              { label: 'I like to read the newspaper on the train.', spoken: 'I like to read the newspaper on the train.', phonetics: '/riːd/', focus: 'read' },
+              { label: 'I read it yesterday.', spoken: 'I read it yesterday.', phonetics: '/red/', focus: 'read' },
+              { label: 'The violinist took a bow.', spoken: 'The violinist took a bow.', phonetics: '/baʊ/', focus: 'bow' },
+              { label: 'She tied a pink bow.', spoken: 'She tied a pink bow.', phonetics: '/bəʊ/', focus: 'bow' },
+              { label: 'I live in a small village.', spoken: 'I live in a small village.', phonetics: '/lɪv/', focus: 'live' },
+              { label: 'The live stream has started.', spoken: 'The live stream has started.', phonetics: '/laɪv/', focus: 'live' },
+              { label: "What's your phone number?", spoken: "What's your phone number?", phonetics: '/ˈnʌmbə/', focus: 'number' },
+              { label: 'My arm feels number today.', spoken: 'My arm feels number today.', phonetics: '/ˈnʌmə/', focus: 'number' },
+              { label: 'Please lead the way.', spoken: 'Please lead the way.', phonetics: '/liːd/', focus: 'lead' },
+              { label: 'The pipe is made of lead.', spoken: 'The pipe is made of lead.', phonetics: '/led/', focus: 'lead' },
+              { label: 'A tear ran down her cheek.', spoken: 'A tear ran down her cheek.', phonetics: '/tɪə/', focus: 'tear' },
+              { label: "Don't tear the paper.", spoken: "Don't tear the paper.", phonetics: '/teə/', focus: 'tear' },
+              { label: 'The wind is strong today.', spoken: 'The wind is strong today.', phonetics: '/wɪnd/', focus: 'wind' },
+              { label: 'Please wind the clock.', spoken: 'Please wind the clock.', phonetics: '/waɪnd/', focus: 'wind' },
+              { label: 'He cleaned the wound.', spoken: 'He cleaned the wound.', phonetics: '/wuːnd/', focus: 'wound' },
+              { label: 'She wound the rope.', spoken: 'She wound the rope.', phonetics: '/waʊnd/', focus: 'wound' },
+              { label: 'He plays the bass guitar.', spoken: 'He plays the bass guitar.', phonetics: '/beɪs/', focus: 'bass' },
+              { label: 'We caught a bass.', spoken: 'We caught a bass.', phonetics: '/bæs/', focus: 'bass' },
+              { label: 'Please stay close.', spoken: 'Please stay close.', phonetics: '/kləʊs/', focus: 'close' },
+              { label: 'Please close the door.', spoken: 'Please close the door.', phonetics: '/kləʊz/', focus: 'close' },
+              { label: 'Sit in the front row.', spoken: 'Sit in the front row.', phonetics: '/rəʊ/', focus: 'row' },
+              { label: 'They had a loud row.', spoken: 'They had a loud row.', phonetics: '/raʊ/', focus: 'row' },
+              { label: "That's no excuse.", spoken: "That's no excuse.", phonetics: '/ɪkˈskjuːs/', focus: 'excuse' },
+              { label: 'Please excuse me.', spoken: 'Please excuse me.', phonetics: '/ɪkˈskjuːz/', focus: 'excuse' },
+              { label: 'She is putting the cups away.', spoken: 'She is putting the cups away.', phonetics: '/ˈpʌtɪŋ/', focus: 'putting' },
+              { label: 'He is putting on the green.', spoken: 'He is putting on the green.', phonetics: '/ˈpʊtɪŋ/', focus: 'putting' },
+              { label: 'Wait by the entrance.', spoken: 'Wait by the entrance.', phonetics: '/ˈentrəns/', focus: 'entrance' },
+              { label: 'The music will entrance you.', spoken: 'The music will entrance you.', phonetics: '/ɪnˈtrɑːns/', focus: 'entrance' },
+              { label: 'The invalid stayed in bed.', spoken: 'The invalid stayed in bed.', phonetics: '/ˈɪnvəlɪd/', focus: 'invalid' },
+              { label: 'This ticket is invalid.', spoken: 'This ticket is invalid.', phonetics: '/ɪnˈvælɪd/', focus: 'invalid' },
+              { label: 'I need to polish the car.', spoken: 'I need to polish the car.', phonetics: '/ˈpɒlɪʃ/', focus: 'polish' },
+              { label: 'I love Polish food.', spoken: 'I love Polish food.', phonetics: '/ˈpəʊlɪʃ/', focus: 'Polish' },
+              { label: "That's nice.", spoken: "That's nice.", phonetics: '/naɪs/', focus: 'nice' },
+              { label: 'We flew to Nice.', spoken: 'We flew to Nice.', phonetics: '/niːs/', focus: 'Nice' },
+              { label: 'She loves reading.', spoken: 'She loves reading.', phonetics: '/ˈriːdɪŋ/', focus: 'reading' },
+              { label: 'The office is in Reading.', spoken: 'The office is in Reading.', phonetics: '/ˈredɪŋ/', focus: 'Reading' },
             ]),
             ...sameSound('Same pronunciation, different spelling (homophones)', [
               { words: ['there', 'their', "they're"], phonetics: '/ðeə/' },
@@ -1752,16 +1756,16 @@ export const pronunciationCourse = {
           ].join('\n'),
           clips('tricky-unexpected', [
             ...twoSounds('pairs:Words ending in -ate', [
-              { label: 'We sleep in separate rooms.', spoken: 'We sleep in separate rooms.', phonetics: '/ˈseprət/' },
-              { label: 'Please separate the eggs.', spoken: 'Please separate the eggs.', phonetics: '/ˈsepəreɪt/' },
-              { label: 'It was a deliberate mistake.', spoken: 'It was a deliberate mistake.', phonetics: '/dɪˈlɪbərət/' },
-              { label: 'The jury will deliberate.', spoken: 'The jury will deliberate.', phonetics: '/dɪˈlɪbəreɪt/' },
-              { label: 'The pace was moderate.', spoken: 'The pace was moderate.', phonetics: '/ˈmɒdərət/' },
-              { label: 'She will moderate the meeting.', spoken: 'She will moderate the meeting.', phonetics: '/ˈmɒdəreɪt/' },
-              { label: 'Ask for an estimate.', spoken: 'Ask for an estimate.', phonetics: '/ˈestɪmət/' },
-              { label: 'We estimate the cost.', spoken: 'We estimate the cost.', phonetics: '/ˈestɪmeɪt/' },
-              { label: 'She is a graduate.', spoken: 'She is a graduate.', phonetics: '/ˈɡrædʒuət/' },
-              { label: 'They graduate in June.', spoken: 'They graduate in June.', phonetics: '/ˈɡrædʒueɪt/' },
+              { label: 'We sleep in separate rooms.', spoken: 'We sleep in separate rooms.', phonetics: '/ˈseprət/', focus: 'separate' },
+              { label: 'Please separate the eggs.', spoken: 'Please separate the eggs.', phonetics: '/ˈsepəreɪt/', focus: 'separate' },
+              { label: 'It was a deliberate mistake.', spoken: 'It was a deliberate mistake.', phonetics: '/dɪˈlɪbərət/', focus: 'deliberate' },
+              { label: 'The jury will deliberate.', spoken: 'The jury will deliberate.', phonetics: '/dɪˈlɪbəreɪt/', focus: 'deliberate' },
+              { label: 'The pace was moderate.', spoken: 'The pace was moderate.', phonetics: '/ˈmɒdərət/', focus: 'moderate' },
+              { label: 'She will moderate the meeting.', spoken: 'She will moderate the meeting.', phonetics: '/ˈmɒdəreɪt/', focus: 'moderate' },
+              { label: 'Ask for an estimate.', spoken: 'Ask for an estimate.', phonetics: '/ˈestɪmət/', focus: 'estimate' },
+              { label: 'We estimate the cost.', spoken: 'We estimate the cost.', phonetics: '/ˈestɪmeɪt/', focus: 'estimate' },
+              { label: 'She is a graduate.', spoken: 'She is a graduate.', phonetics: '/ˈɡrædʒuət/', focus: 'graduate' },
+              { label: 'They graduate in June.', spoken: 'They graduate in June.', phonetics: '/ˈɡrædʒueɪt/', focus: 'graduate' },
             ]),
             { label: 'Wednesday', phonetics: '/ˈwenzdeɪ/', group: 'Words that don\'t sound like their spelling' },
             { label: 'chocolate', phonetics: '/ˈtʃɒklət/', group: 'Words that don\'t sound like their spelling' },

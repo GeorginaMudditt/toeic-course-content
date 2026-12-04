@@ -16,6 +16,7 @@ type Row = {
   module: string
   lesson: string
   say: string
+  focus: string
   phonetics: string
   stress: string
   file: string
@@ -48,6 +49,7 @@ for (const module of pronunciationCourse.modules) {
         module: module.title,
         lesson: lesson.title,
         say: label,
+        focus: clip.focus || '',
         phonetics: clip.phonetics || '',
         stress: clip.stress || '',
         file,
@@ -73,7 +75,7 @@ const body = [...sections.entries()]
   .map(([title, rows]) => {
     const items = rows
       .map(
-        (row) => `<li><p class="say">${escapeHtml(row.say)}</p>${
+        (row) => `<li><p class="say">${highlightWord(row.say, row.focus)}</p>${
           row.phonetics ? `<p class="phon">${escapeHtml(row.phonetics)}${row.stress ? ` · ${escapeHtml(row.stress)}` : ''}</p>` : ''
         }<p class="file">${escapeHtml(row.file)}</p></li>`
       )
@@ -96,12 +98,13 @@ const html = `<!doctype html>
   h2 span { color: #38438f; }
   li { padding: 10px 0; border-top: 1px solid #e6e8f2; }
   .say { margin: 0; font-size: 1.15rem; }
+  mark { background: #f6e4b0; color: inherit; padding: 0 2px; border-radius: 3px; }
   .phon, .file { margin: 3px 0 0; color: #5c647a; font-family: ui-monospace, monospace; font-size: 0.92rem; }
 </style>
 <body>
 <header>
   <h1>Clips still to record</h1>
-  <p>${missing.length} recordings are not in the pronunciation folder yet. Say the line, then save the MP3 under the filename shown.</p>
+  <p>${missing.length} recordings are not in the pronunciation folder yet. Say the whole line, then save the MP3 under the filename shown. The highlighted word is the one the phonetics describe.</p>
 </header>
 <main>${body}</main>
 </body>
@@ -110,6 +113,13 @@ const html = `<!doctype html>
 const out = path.join(process.cwd(), 'pronunciation-clips-to-record.html')
 writeFileSync(out, html)
 console.log(out)
+
+function highlightWord(text: string, word: string): string {
+  const safe = escapeHtml(text)
+  if (!word) return safe
+  const pattern = new RegExp(`(\\b${escapeHtml(word).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b)`, 'i')
+  return safe.replace(pattern, '<mark>$1</mark>')
+}
 
 function escapeHtml(value: string): string {
   return value

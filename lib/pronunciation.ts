@@ -174,6 +174,7 @@ function courseShell(): PronunciationCourseView {
         id: clip.id,
         label: clip.label,
         phonetics: clip.phonetics || '',
+        focus: clip.focus || '',
         stress: clip.stress || '',
         group: clip.group || '',
         sortOrder: clipIndex,

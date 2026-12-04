@@ -11,6 +11,8 @@ export type PronunciationClipView = {
   id: string
   label: string
   phonetics: string
+  /** The word inside the sentence that the phonetics describe. Empty for a single word. */
+  focus: string
   /** Syllable stress, such as "o O o O". Empty when this clip has no reveal. */
   stress: string
   group: string

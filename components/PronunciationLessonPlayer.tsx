@@ -293,7 +293,7 @@ export default function PronunciationLessonPlayer({
                     label={clip.label}
                     active={playingClipId === clip.id}
                     rate={playbackRate}
-                    src={`/api/pronunciation/media?clipId=${encodeURIComponent(clip.id)}&v=4`}
+                    src={`/api/pronunciation/media?clipId=${encodeURIComponent(clip.id)}&v=5`}
                     onPlay={() => setPlayingClipId(clip.id)}
                     onHeard={() => setCompletedClips((current) => ({ ...current, [clip.id]: true }))}
                     onProgress={async (deltaSeconds, positionSeconds, durationSeconds) => {
@@ -423,7 +423,7 @@ export default function PronunciationLessonPlayer({
                                     label={row.map((clip) => clip.label).join(', ')}
                                     active={playingClipId === audioClip.id}
                                     rate={playbackRate}
-                                    src={`/api/pronunciation/media?clipId=${encodeURIComponent(audioClip.id)}&v=4`}
+                                    src={`/api/pronunciation/media?clipId=${encodeURIComponent(audioClip.id)}&v=5`}
                                     onPlay={() => setPlayingClipId(audioClip.id)}
                                     onHeard={() => setCompletedClips((current) => ({ ...current, [audioClip.id]: true }))}
                                     onProgress={async (deltaSeconds, positionSeconds, durationSeconds) => {
@@ -622,7 +622,7 @@ function PracticeClipRow({
       <div className="min-w-0 px-4 py-2.5">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
           <p className="font-medium text-gray-900">
-            {clip.label}
+            <HighlightedWord text={clip.label} word={clip.focus} />
             {!showStress && clip.phonetics ? <span className="ml-2 font-normal text-gray-500">{clip.phonetics}</span> : null}
           </p>
           {showStress ? (
@@ -652,7 +652,7 @@ function PracticeClipRow({
             label={clip.label}
             active={active}
             rate={rate}
-            src={`/api/pronunciation/media?clipId=${encodeURIComponent(clip.id)}&v=4`}
+            src={`/api/pronunciation/media?clipId=${encodeURIComponent(clip.id)}&v=5`}
             onPlay={onPlay}
             onHeard={onHeard}
             onProgress={onProgress}
@@ -660,6 +660,24 @@ function PracticeClipRow({
         ) : null}
       </div>
     </Row>
+  )
+}
+
+function HighlightedWord({ text, word }: { text: string; word: string }) {
+  if (!word) return <>{text}</>
+  const pattern = new RegExp(`(\\b${word.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\b)`, 'i')
+  return (
+    <>
+      {text.split(pattern).map((part, index) =>
+        part.toLowerCase() === word.toLowerCase() ? (
+          <mark key={index} className="rounded bg-amber-200 px-0.5 text-gray-900">
+            {part}
+          </mark>
+        ) : (
+          <span key={index}>{part}</span>
+        )
+      )}
+    </>
   )
 }
 
@@ -725,7 +743,7 @@ function VowelSpot({
               label={clip.label}
               active={active}
               rate={playbackRate}
-              src={`/api/pronunciation/media?clipId=${encodeURIComponent(clip.id)}&v=4`}
+              src={`/api/pronunciation/media?clipId=${encodeURIComponent(clip.id)}&v=5`}
               onPlay={onPlay}
               onHeard={onHeard}
               onProgress={onProgress}
@@ -1137,7 +1155,7 @@ function IpaTable({
                         label={clip.label}
                         active={playingClipId === clip.id}
                         rate={playbackRate}
-                        src={`/api/pronunciation/media?clipId=${encodeURIComponent(clip.id)}&v=4`}
+                        src={`/api/pronunciation/media?clipId=${encodeURIComponent(clip.id)}&v=5`}
                         onPlay={() => onPlay(clip.id)}
                         onHeard={() => onHeard(clip.id)}
                         onProgress={(deltaSeconds, positionSeconds, durationSeconds) =>
