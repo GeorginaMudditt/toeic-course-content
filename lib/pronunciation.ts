@@ -181,6 +181,20 @@ function courseShell(): PronunciationCourseView {
         completed: false,
         listed: clip.listed !== false,
       })),
+      quiz: lesson.quiz.map((question) => ({
+        id: question.id,
+        focus: question.focus,
+        reviewLessonId: question.reviewLessonId,
+        reviewTitle: question.reviewTitle,
+        spoken: question.spoken,
+        answer: question.answer,
+        choices: question.choices,
+        clipId: question.clipId,
+        hasAudio: clipReady(
+          { label: question.spoken, spoken: question.spoken, audioFile: question.audioFile, listed: false },
+          names
+        ),
+      })),
       spots: lesson.spots,
     })),
   }))

@@ -44,6 +44,7 @@ function searchableFields(lesson: (typeof pronunciationCourse.modules)[number]['
     ]),
     ...lesson.quiz.flatMap((question) => [
       { rank: 1, raw: question.focus, text: normalize(question.focus) },
+      { rank: 1, raw: question.spoken, text: normalize(question.spoken) },
       ...question.choices.map((choice) => ({ rank: 1, raw: choice, text: normalize(choice) })),
     ]),
     { rank: 2, raw: lesson.teachingNotes, text: normalize(lesson.teachingNotes) },

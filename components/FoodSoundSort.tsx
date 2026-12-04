@@ -1,6 +1,6 @@
 'use client'
 
-import { useLayoutEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import FoodIcon from '@/components/FoodIcons'
 import { ipaChart } from '@/lib/pronunciation-content'
 import { foodBoldHint, foodLabel, foodSounds, type FoodSound } from '@/lib/food-sounds'
@@ -8,17 +8,25 @@ import { foodBoldHint, foodLabel, foodSounds, type FoodSound } from '@/lib/food-
 const chartSounds = [...ipaChart.vowels, ...ipaChart.diphthongs, ...ipaChart.consonants.flat()]
 const foodsById = new Map(foodSounds.map((food) => [food.id, food]))
 
-export default function FoodSoundSort() {
+type Mark = 'correct' | 'incorrect'
+
+export default function FoodSoundSort({ onSolved }: { onSolved?: (solved: boolean) => void }) {
   const [order, setOrder] = useState<string[] | null>(null)
   const [placed, setPlaced] = useState<Record<string, string>>({})
+  const [marks, setMarks] = useState<Record<string, Mark>>({})
+  const [checked, setChecked] = useState(false)
   const [selectedId, setSelectedId] = useState<string | null>(null)
   const [drag, setDrag] = useState<{ id: string; x: number; y: number } | null>(null)
   const [overSound, setOverSound] = useState<string | null>(null)
-  const [rejectSound, setRejectSound] = useState<string | null>(null)
-  const [note, setNote] = useState('')
   const gesture = useRef<{ id: string; x: number; y: number; moved: boolean } | null>(null)
+  const [confetti, setConfetti] = useState(0)
   const placedRef = useRef(placed)
+  const marksRef = useRef(marks)
+  const onSolvedRef = useRef(onSolved)
+  const wasSolved = useRef(false)
   placedRef.current = placed
+  marksRef.current = marks
+  onSolvedRef.current = onSolved
 
   useLayoutEffect(() => {
     setOrder(shuffledIds())
@@ -26,26 +34,66 @@ export default function FoodSoundSort() {
 
   function restart() {
     setPlaced({})
+    setMarks({})
+    setChecked(false)
     setSelectedId(null)
     setDrag(null)
     setOverSound(null)
-    setRejectSound(null)
-    setNote('')
     setOrder(shuffledIds())
   }
 
   function place(id: string, sound: string | null) {
     const food = foodsById.get(id)
     if (!food || !sound) return
-    if (food.sound !== sound || placedRef.current[sound]) {
-      setRejectSound(sound)
-      setNote(`Try another symbol for ${foodLabel(food)}.`)
-      window.setTimeout(() => setRejectSound((current) => (current === sound ? null : current)), 550)
+    const current = placedRef.current
+    if (current[sound] && marksRef.current[sound] === 'correct' && current[sound] !== id) return
+    if (current[sound] === id) {
+      setSelectedId(null)
       return
     }
-    setPlaced((current) => ({ ...current, [sound]: id }))
+    const next = { ...current }
+    for (const key of Object.keys(next)) {
+      if (next[key] === id) delete next[key]
+    }
+    next[sound] = id
+    setPlaced(next)
+    setMarks((existing) => {
+      const updated = { ...existing }
+      for (const key of Object.keys(current)) {
+        if (current[key] === id) delete updated[key]
+      }
+      delete updated[sound]
+      return updated
+    })
     setSelectedId(null)
-    setNote(`${foodLabel(food)} is on ${sound}.`)
+  }
+
+  function takeOff(sound: string) {
+    if (marksRef.current[sound] === 'correct') return
+    if (!placedRef.current[sound]) return
+    setPlaced((current) => {
+      const next = { ...current }
+      delete next[sound]
+      return next
+    })
+    setMarks((current) => {
+      if (!current[sound]) return current
+      const next = { ...current }
+      delete next[sound]
+      return next
+    })
+  }
+
+  function checkAnswers() {
+    const next: Record<string, Mark> = {}
+    for (const [sound, id] of Object.entries(placedRef.current)) {
+      const food = foodsById.get(id)
+      if (!food) continue
+      next[sound] = food.sound === sound ? 'correct' : 'incorrect'
+    }
+    setMarks(next)
+    setChecked(true)
+    setSelectedId(null)
   }
 
   function soundUnder(x: number, y: number): string | null {
@@ -55,7 +103,11 @@ export default function FoodSoundSort() {
 
   function onPointerDown(event: React.PointerEvent<HTMLButtonElement>, id: string) {
     if (event.button !== 0) return
-    event.currentTarget.setPointerCapture(event.pointerId)
+    try {
+      event.currentTarget.setPointerCapture(event.pointerId)
+    } catch {
+      // A pointer that has already ended cannot be captured.
+    }
     gesture.current = { id, x: event.clientX, y: event.clientY, moved: false }
   }
 
@@ -85,60 +137,78 @@ export default function FoodSoundSort() {
 
   const placedIds = new Set(Object.values(placed))
   const placedCount = placedIds.size
+  const correctCount = Object.values(marks).filter((mark) => mark === 'correct').length
+  const incorrectCount = Object.values(marks).filter((mark) => mark === 'incorrect').length
   const dragging = drag ? foodsById.get(drag.id) : null
+  const unmarked = placedCount - correctCount - incorrectCount
+  const solved = checked && incorrectCount === 0 && unmarked === 0 && placedCount === foodSounds.length
+  const feedback = checked ? feedbackFor(placedCount, correctCount, incorrectCount, unmarked) : null
+
+  useEffect(() => {
+    onSolvedRef.current?.(solved)
+    if (solved && !wasSolved.current) setConfetti((count) => count + 1)
+    wasSolved.current = solved
+  }, [solved])
 
   return (
-    <section className="space-y-8">
-      <div className="flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <p className="max-w-xl text-sm text-gray-600">
-            Read the word. The highlighted letters are the sound to find. Drag the card onto that symbol, or tap the card and then tap the symbol.
-          </p>
-          <p className="mt-1 max-w-xl text-sm text-gray-500">
-            Lisez le mot. Les lettres surlignées sont le son à trouver. Faites glisser la carte sur ce symbole, ou touchez la carte puis le symbole.
-          </p>
-        </div>
-        <div className="flex items-center gap-3">
-          <p className="text-sm font-medium text-[#38438f]">
+    <section className="overflow-hidden rounded-3xl border border-[#f0b89a] bg-[#f6e4b0] shadow-sm">
+      <div className="relative">
+        <img
+          src="/images/pronunciation/kitchen-challenge.jpg"
+          alt=""
+          className="h-44 w-full object-cover object-[18%_center] sm:h-56"
+        />
+        <div className="absolute right-3 top-3 flex flex-col items-end gap-2 sm:right-5 sm:top-5">
+          <h2 className="rounded-2xl bg-[#fff8ea]/95 px-4 py-2 text-2xl font-bold tracking-tight text-[#d4654f] shadow-sm sm:text-3xl">
+            Kitchen Challenge
+          </h2>
+          <p className="rounded-full bg-[#e97862] px-3 py-1 text-sm font-bold text-white shadow-sm">
             {placedCount} / {foodSounds.length}
           </p>
-          <button
-            type="button"
-            onClick={restart}
-            className="rounded-full border border-[#c5c9e4] bg-[#e8eaf6] px-3.5 py-1.5 text-sm font-medium text-[#38438f] hover:bg-[#d9dcf0]"
-          >
-            Start again
-          </button>
         </div>
       </div>
-      <p className="sr-only" role="status">
-        {note}
-      </p>
-      {placedCount === foodSounds.length ? (
-        <p className="rounded-2xl bg-[#e8eaf6] px-4 py-3 text-sm font-medium text-[#38438f]">
-          Every food is on its sound.
+
+      <div className="space-y-5 bg-[#f6e4b0] px-3 py-4 sm:px-4 sm:py-5">
+      {feedback ? (
+        <p className="rounded-2xl bg-[#fff8ea] px-4 py-3 text-sm font-medium text-[#9a4a38] shadow-sm" role="status">
+          {feedback}
         </p>
-      ) : null}
+      ) : (
+        <p className="sr-only" role="status">
+          {placedCount} of {foodSounds.length} cards placed.
+        </p>
+      )}
 
       <div className="grid grid-cols-4 gap-1.5 sm:grid-cols-6">
         {chartSounds.map((row) => {
           const food = placed[row.sound] ? foodsById.get(placed[row.sound]) : undefined
+          const mark = marks[row.sound]
           const active = overSound === row.sound
-          const rejected = rejectSound === row.sound
+          const removable = Boolean(food) && mark !== 'correct'
+          const tone =
+            mark === 'correct'
+              ? 'border-solid border-green-700 bg-green-50'
+              : mark === 'incorrect'
+                ? 'border-solid border-red-400 bg-red-50'
+                : 'border-[#f0c48a] bg-[#fff8ea]'
           return (
             <button
               key={row.sound}
               type="button"
               data-drop-sound={row.sound}
-              onClick={() => selectedId && place(selectedId, row.sound)}
-              aria-label={food ? `${row.sound}, ${foodLabel(food)}` : row.sound}
-              className={`flex min-h-[3.25rem] flex-col items-center justify-center rounded-xl border px-1 py-1.5 ${
-                food ? 'border-[#c5c9e4] bg-[#f7f8fc]' : 'border-dashed border-[#c5c9e4] bg-white'
-              } ${active ? 'border-solid border-[#38438f] bg-[#e8eaf6]' : ''} ${
-                rejected ? 'border-solid border-red-400 bg-red-50' : ''
+              onClick={() => {
+                if (selectedId) {
+                  place(selectedId, row.sound)
+                  return
+                }
+                if (removable) takeOff(row.sound)
+              }}
+              aria-label={cellLabel(row.sound, food, mark)}
+              className={`flex min-h-[3.25rem] flex-col items-center justify-center rounded-xl border px-1 py-1.5 shadow-sm ${tone} ${
+                active ? 'border-solid border-[#d4654f] bg-[#fff1d6]' : ''
               }`}
             >
-              <span className={`font-semibold text-[#38438f] ${food ? 'text-xs' : 'text-base'}`}>{row.sound}</span>
+              <span className={`font-semibold text-[#c45b4a] ${food ? 'text-xs' : 'text-base'}`}>{row.sound}</span>
               {food ? <FoodFace food={food} compact /> : null}
             </button>
           )
@@ -164,8 +234,8 @@ export default function FoodSoundSort() {
                 setDrag(null)
                 setOverSound(null)
               }}
-              className={`flex w-[5.5rem] touch-none select-none flex-col items-center gap-1 rounded-xl border bg-white px-1.5 py-1.5 shadow-sm ${
-                picked ? 'border-[#38438f] ring-2 ring-[#38438f]' : 'border-gray-200'
+              className={`flex w-[5.5rem] touch-none select-none flex-col items-center gap-1 rounded-xl border bg-[#fff8ea] px-1.5 py-1.5 shadow-sm ${
+                picked ? 'border-[#d4654f] ring-2 ring-[#e97862]' : 'border-[#f0c48a]'
               } ${drag?.id === id ? 'opacity-40' : ''}`}
             >
               <FoodFace food={food} />
@@ -174,9 +244,29 @@ export default function FoodSoundSort() {
         })}
       </div>
 
+      <div className="flex flex-wrap items-center gap-3">
+        <button
+          type="button"
+          onClick={checkAnswers}
+          className="rounded-full bg-[#e97862] px-4 py-2 text-sm font-bold text-white shadow-sm hover:bg-[#d4654f]"
+        >
+          Check answers
+        </button>
+        <button
+          type="button"
+          onClick={restart}
+          className="rounded-full border border-[#f0c48a] bg-[#fff8ea] px-3.5 py-1.5 text-sm font-bold text-[#c45b4a] shadow-sm hover:bg-[#fff1d6]"
+        >
+          Start again
+        </button>
+      </div>
+      </div>
+
+      {confetti > 0 ? <ConfettiBurst key={confetti} /> : null}
+
       {dragging && drag ? (
         <div
-          className="pointer-events-none fixed z-50 flex w-[5.5rem] flex-col items-center gap-1 rounded-xl border border-[#38438f] bg-white px-1.5 py-1.5 shadow-lg"
+          className="pointer-events-none fixed z-50 flex w-[5.5rem] flex-col items-center gap-1 rounded-xl border border-[#e97862] bg-[#fff8ea] px-1.5 py-1.5 shadow-lg"
           style={{ left: drag.x, top: drag.y, transform: 'translate(-50%, -70%)' }}
         >
           <FoodFace food={dragging} />
@@ -184,6 +274,77 @@ export default function FoodSoundSort() {
       ) : null}
     </section>
   )
+}
+
+function feedbackFor(placedCount: number, correctCount: number, incorrectCount: number, unmarked: number): string {
+  if (placedCount === 0) return 'Put some cards on the grid, then check.'
+  if (incorrectCount === 0 && unmarked === 0 && placedCount === foodSounds.length) return 'Every food is on its sound.'
+  if (incorrectCount === 0 && unmarked === 0) {
+    const left = foodSounds.length - placedCount
+    return `Those are on the right sound. ${left} still to place.`
+  }
+  if (incorrectCount === 0) return 'Check again when you are ready.'
+  const again = unmarked > 0 ? ' Check again when you are ready.' : ''
+  return `${correctCount} of ${placedCount} are on the right sound. Take the red cards off and try those again.${again}`
+}
+
+const CONFETTI_COLORS = ['#e97862', '#f6e4b0', '#7dcea0', '#5dade2', '#f4d03f', '#ffffff', '#d4654f', '#f5b7b1']
+
+function ConfettiBurst() {
+  const pieces = useMemo(() => {
+    const reach = Math.hypot(window.innerWidth, window.innerHeight) * 0.72
+    return Array.from({ length: 180 }, (_, index) => {
+      const angle = Math.random() * Math.PI * 2
+      const distance = reach * (0.25 + Math.random() * 0.75)
+      return {
+        id: index,
+        x: Math.cos(angle) * distance,
+        y: Math.sin(angle) * distance,
+        delay: Math.random() * 0.08,
+        duration: 1.15 + Math.random() * 0.7,
+        color: CONFETTI_COLORS[index % CONFETTI_COLORS.length],
+        rotate: Math.random() * 360,
+        width: 7 + Math.random() * 8,
+        height: 9 + Math.random() * 12,
+        round: Math.random() > 0.65,
+      }
+    })
+  }, [])
+
+  return (
+    <div className="pointer-events-none fixed inset-0 z-50 overflow-hidden" aria-hidden>
+      <style>{`
+        @keyframes kitchen-confetti {
+          0% { opacity: 1; transform: translate(-50%, -50%) rotate(0deg) scale(1); }
+          100% { opacity: 0; transform: translate(calc(-50% + var(--x)), calc(-50% + var(--y))) rotate(var(--rot)) scale(0.65); }
+        }
+      `}</style>
+      {pieces.map((piece) => (
+        <span
+          key={piece.id}
+          className="absolute left-1/2 top-1/2"
+          style={{
+            width: piece.width,
+            height: piece.height,
+            background: piece.color,
+            borderRadius: piece.round ? '999px' : '2px',
+            ['--x' as string]: `${piece.x}px`,
+            ['--y' as string]: `${piece.y}px`,
+            ['--rot' as string]: `${piece.rotate + 540}deg`,
+            animation: `kitchen-confetti ${piece.duration}s ease-out ${piece.delay}s forwards`,
+          }}
+        />
+      ))}
+    </div>
+  )
+}
+
+function cellLabel(sound: string, food: FoodSound | undefined, mark: Mark | undefined): string {
+  if (!food) return sound
+  const name = foodLabel(food)
+  if (mark === 'correct') return `${sound}, ${name}, correct`
+  if (mark === 'incorrect') return `${sound}, ${name}, incorrect. Take this card off.`
+  return `${sound}, ${name}. Take this card off.`
 }
 
 function FoodFace({ food, compact = false }: { food: FoodSound; compact?: boolean }) {

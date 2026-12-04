@@ -19,6 +19,7 @@ export async function POST(request: NextRequest) {
       deltaSeconds: Number(body.deltaSeconds),
       positionSeconds: Number(body.positionSeconds),
       durationSeconds: Number(body.durationSeconds),
+      markComplete: body.markComplete === true,
     })
     if ('error' in result && result.error) {
       return NextResponse.json({ error: result.error }, { status: result.status })

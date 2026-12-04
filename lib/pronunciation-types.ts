@@ -38,6 +38,18 @@ export type PronunciationResourceView = {
   href: string
 }
 
+export type PronunciationQuizQuestionView = {
+  id: string
+  focus: string
+  reviewLessonId: string
+  reviewTitle: string
+  spoken: string
+  answer: string
+  choices: [string, string]
+  clipId: string
+  hasAudio: boolean
+}
+
 export type PronunciationLessonView = {
   id: string
   title: string
@@ -53,6 +65,7 @@ export type PronunciationLessonView = {
   positionSeconds: number
   clips: PronunciationClipView[]
   spots: PronunciationSpot[]
+  quiz: PronunciationQuizQuestionView[]
 }
 
 export type PronunciationModuleView = {

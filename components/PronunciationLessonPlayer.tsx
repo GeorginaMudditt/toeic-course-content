@@ -6,6 +6,7 @@ import type { PronunciationClipView, PronunciationLessonView, PronunciationSpot 
 import { ipaChart, type IpaExample } from '@/lib/pronunciation-content'
 import FoodSoundSort from '@/components/FoodSoundSort'
 import PronunciationMouthDiagrams from '@/components/PronunciationMouthDiagrams'
+import PronunciationSentenceQuiz from '@/components/PronunciationSentenceQuiz'
 
 type LanguageChoice = 'off' | 'en' | 'fr'
 
@@ -77,10 +78,12 @@ export default function PronunciationLessonPlayer({
     )
   const placedGroups = new Set(clipGroups.map((group) => group.name))
   const sentenceSpots = lesson.spots.filter((item) => !placedGroups.has(item.group))
+  const [kitchenSolved, setKitchenSolved] = useState(false)
   const clipsToHear = lesson.clips.filter((clip) => clip.hasAudio)
   const clipsHeard = clipsToHear.every((clip) => completedClips[clip.id])
   const videoWatched = !lesson.hasVideo || lessonComplete
-  const canContinue = preview || (clipsHeard && videoWatched)
+  const kitchenRequired = lesson.id === 'together-final'
+  const canContinue = kitchenRequired ? kitchenSolved : preview || (clipsHeard && videoWatched)
 
   useEffect(() => {
     const video = videoRef.current
@@ -367,9 +370,28 @@ export default function PronunciationLessonPlayer({
         </section>
       ) : null}
 
-      {lesson.id === 'food-sounds' ? <FoodSoundSort /> : null}
+      {lesson.id === 'together-final' ? <FoodSoundSort onSolved={setKitchenSolved} /> : null}
 
-      {lesson.id !== 'welcome-how-to' && lesson.id !== 'welcome-ipa' && lesson.clips.length > 0 ? (
+      {lesson.quiz.length > 0 ? (
+        <PronunciationSentenceQuiz
+          lessonId={lesson.id}
+          questions={lesson.quiz}
+          onFinished={() => {
+            void saveProgress({
+              kind: 'lesson',
+              lessonId: lesson.id,
+              markComplete: true,
+              deltaSeconds: 0,
+              positionSeconds: 1,
+              durationSeconds: 1,
+            }).then((result) => {
+              if (result?.itemCompleted) setLessonComplete(true)
+            })
+          }}
+        />
+      ) : null}
+
+      {lesson.id !== 'welcome-how-to' && lesson.id !== 'welcome-ipa' && (clipGroups.length > 0 || sentenceSpots.length > 0) ? (
         <section className="space-y-4">
           <div className="flex flex-wrap items-end justify-between gap-3">
             <div>
@@ -562,7 +584,11 @@ export default function PronunciationLessonPlayer({
         <NextLessonButton
           href={`/pronunciation/lessons/${nextLessonId}`}
           enabled={canContinue}
-          message={continueMessage(clipsHeard, videoWatched)}
+          message={
+            kitchenRequired && !kitchenSolved
+              ? 'Place every food on the right sound before you move to the next lesson.'
+              : continueMessage(clipsHeard, videoWatched)
+          }
         />
       ) : null}
     </div>
@@ -963,7 +989,11 @@ function ClipAudio({
     const audio = audioRef.current
     if (!audio) return
     audio.playbackRate = rate
-    audio.currentTime = 0
+    try {
+      if (audio.readyState > 0) audio.currentTime = 0
+    } catch {
+      // Seeking before the file has loaded is ignored.
+    }
     lastTime.current = 0
     onPlay()
     void audio.play()
@@ -986,7 +1016,7 @@ function ClipAudio({
         ref={audioRef}
         preload="none"
         src={src}
-        className="hidden"
+        className="pointer-events-none fixed bottom-0 left-0 -z-10 h-8 w-8 opacity-0"
         onTimeUpdate={(event) => {
           const audio = event.currentTarget
           if (!audio.paused && audio.duration) capture(audio.currentTime, audio.duration, false)

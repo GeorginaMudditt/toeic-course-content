@@ -25,9 +25,12 @@ const missing: Row[] = []
 for (const module of pronunciationCourse.modules) {
   for (const lesson of module.lessons) {
     for (const clip of lesson.clips) {
+      if (clip.group?.startsWith('sets:')) {
+        const first = lesson.clips.find((item) => item.group === clip.group)
+        if (first !== clip) continue
+      }
       const spoken = (clip.spoken || '').trim()
       const label = (clip.label || '').trim()
-      if (has(clip.audioFile) || has(`${label}.mp3`) || has(`${spoken}.mp3`)) continue
       const say = spoken || label
       const simple = say
         .normalize('NFD')
@@ -36,8 +39,10 @@ for (const module of pronunciationCourse.modules) {
         .replace(/['’]/g, '')
         .replace(/[^a-z0-9]+/g, '-')
         .replace(/^-+|-+$/g, '')
+      const slugFile = simple ? `${simple}.mp3` : ''
+      if (has(clip.audioFile) || has(`${label}.mp3`) || has(`${spoken}.mp3`) || has(slugFile)) continue
       const autoName = Boolean(clip.audioFile?.startsWith(`${lesson.id}-`))
-      const file = (!autoName && clip.audioFile) || (simple ? `${simple}.mp3` : '') || clip.audioFile || ''
+      const file = (!autoName && clip.audioFile) || slugFile || clip.audioFile || ''
       if (!file) continue
       missing.push({
         module: module.title,

@@ -36,11 +36,18 @@ export type PronunciationDiagram = 'th' | 'long-vowels' | 'english-r'
 
 export type PronunciationQuizQuestionContent = {
   id: string
-  /** What the learner is listening for, such as "Short /ɪ/ or long /iː/". */
+  /** What the learner was listening for, shown after they answer. */
   focus: string
   /** Lesson to open again when this pair is missed. */
   reviewLessonId: string
+  reviewTitle: string
+  /** The sentence on the recording. Hidden until the learner answers, unless the recording is still missing. */
+  spoken: string
+  /** The word from the sentence. One of the two choices. */
+  answer: string
   choices: [string, string]
+  audioFile: string
+  clipId: string
 }
 
 export type PronunciationLessonContent = {
@@ -85,6 +92,16 @@ function lesson(
       listed: false,
     }))
   )
+  const quizClips = clips(
+    id,
+    quiz.map((question) => ({
+      label: question.spoken,
+      spoken: question.spoken,
+      group: 'quiz',
+      audioFile: question.audioFile,
+      listed: false,
+    }))
+  )
   return {
     id,
     title,
@@ -93,9 +110,9 @@ function lesson(
     teachingNotes,
     videoFile,
     resources,
-    clips: [...practiceClips, ...sentenceClips],
+    clips: [...practiceClips, ...sentenceClips, ...quizClips],
     diagram,
-    quiz,
+    quiz: quiz.map((question, index) => ({ ...question, clipId: quizClips[index]?.id || '' })),
     spots: spots.map((spot, index) => ({ ...spot, clipId: sentenceClips[index]?.id || '' })),
   }
 }
@@ -611,18 +628,44 @@ function ipaExampleClips(): PronunciationClipContent[] {
 }
 
 const minimalPairQuiz: PronunciationQuizQuestionContent[] = [
-  { id: 'ship-sheep', focus: 'Short /ɪ/ or long /iː/', reviewLessonId: 'vowels-length', choices: ['ship', 'sheep'] },
-  { id: 'full-fool', focus: 'Short /ʊ/ or long /uː/', reviewLessonId: 'vowels-length', choices: ['full', 'fool'] },
-  { id: 'cat-cut', focus: '/æ/ or /ʌ/', reviewLessonId: 'vowels-ae-uh', choices: ['cat', 'cut'] },
-  { id: 'think-thank', focus: 'Short /ɪ/ or /æ/', reviewLessonId: 'vowels-length', choices: ['think', 'thank'] },
-  { id: 'no-now', focus: '/əʊ/ or /aʊ/', reviewLessonId: 'vowels-diphthongs', choices: ['no', 'now'] },
-  { id: 'think-sink', focus: 'TH /θ/ or S', reviewLessonId: 'consonants-th', choices: ['think', 'sink'] },
-  { id: 'three-tree', focus: 'TH /θ/ or T', reviewLessonId: 'consonants-th', choices: ['three', 'tree'] },
-  { id: 'they-day', focus: 'TH /ð/ or D', reviewLessonId: 'consonants-th', choices: ['they', 'day'] },
-  { id: 'hair-air', focus: 'H, or no H', reviewLessonId: 'consonants-h', choices: ['hair', 'air'] },
-  { id: 'seat-see', focus: 'A final T, or no T', reviewLessonId: 'consonants-final', choices: ['seat', 'see'] },
-  { id: 'sport-port', focus: 'S at the beginning, or no S', reviewLessonId: 'consonants-final', choices: ['sport', 'port'] },
+  sentenceQuestion('sheep-ship', 'Short /ɪ/ or long /iː/', 'vowels-ae-uh', '2.2 Long vowel sounds', 'Look at the sheep in the field.', 'sheep', ['ship', 'sheep']),
+  sentenceQuestion('cup-cap', '/æ/ or /ʌ/', 'vowels-length', '2.1 Short vowel sounds', 'Can I borrow a cup?', 'cup', ['cap', 'cup']),
+  sentenceQuestion('bad-bed', '/e/ or /æ/', 'vowels-length', '2.1 Short vowel sounds', 'I had a bad night.', 'bad', ['bed', 'bad']),
+  sentenceQuestion('fool-full', 'Short /ʊ/ or long /uː/', 'vowels-ae-uh', '2.2 Long vowel sounds', "He's nobody's fool.", 'fool', ['full', 'fool']),
+  sentenceQuestion('no-now', '/əʊ/ or /aʊ/', 'vowels-diphthongs', '2.4 Diphthongs', 'I said no.', 'no', ['no', 'now']),
+  sentenceQuestion('caught-cot', '/ɒ/ or /ɔː/', 'vowels-ae-uh', '2.2 Long vowel sounds', 'She caught the last train.', 'caught', ['cot', 'caught']),
+  sentenceQuestion('here-hair', '/ɪə/ or /eə/', 'vowels-diphthongs', '2.4 Diphthongs', 'Please wait here.', 'here', ['here', 'hair']),
+  sentenceQuestion('think-sink', 'TH /θ/ or S', 'consonants-th', '3.1 The TH sounds /θ/ and /ð/', 'I think the soup is ready.', 'think', ['think', 'sink']),
+  sentenceQuestion('thirty-thirteen', 'TH /θ/ or T', 'consonants-th', '3.1 The TH sounds /θ/ and /ð/', "Thank you very much, that's thirty pounds.", 'thirty', ['thirty', 'thirteen']),
+  sentenceQuestion('mouse-mouth', 'TH /θ/ or S', 'consonants-th', '3.1 The TH sounds /θ/ and /ð/', "There's a problem with the mouse.", 'mouse', ['mouse', 'mouth']),
+  sentenceQuestion('three-tree', 'TH /θ/ or T', 'consonants-th', '3.1 The TH sounds /θ/ and /ð/', 'There are three plates on the table.', 'three', ['three', 'tree']),
+  sentenceQuestion('they-day', 'TH /ð/ or D', 'consonants-th', '3.1 The TH sounds /θ/ and /ð/', 'They left this morning.', 'they', ['they', 'day']),
+  sentenceQuestion('air-hair', 'H, or no H', 'consonants-h', '3.2 The H sound /h/', "Let's get some fresh air.", 'air', ['hair', 'air']),
+  sentenceQuestion('rise-rice', 'Final /s/ or /z/', 'consonants-final', '3.5 Final consonants and consonant clusters', 'House prices continue to rise.', 'rise', ['rice', 'rise']),
+  sentenceQuestion('pig-pick', 'Final /k/ or /g/', 'consonants-final', '3.5 Final consonants and consonant clusters', "Don't touch the pig.", 'pig', ['pick', 'pig']),
 ]
+
+function sentenceQuestion(
+  id: string,
+  focus: string,
+  reviewLessonId: string,
+  reviewTitle: string,
+  spoken: string,
+  answer: string,
+  choices: [string, string]
+): PronunciationQuizQuestionContent {
+  return {
+    id,
+    focus,
+    reviewLessonId,
+    reviewTitle,
+    spoken,
+    answer,
+    choices,
+    audioFile: sentenceAudioFile(spoken),
+    clipId: '',
+  }
+}
 
 export const pronunciationCourse = {
   id: 'pronunciation-course',
@@ -1588,44 +1631,44 @@ export const pronunciationCourse = {
           ].join('\n'),
           clips('tricky-familiar', [
             ...twoSounds('pairs:Same spelling, different pronunciation (heteronyms)', [
-              { label: 'present (a gift)', spoken: 'present-gift', phonetics: '/ˈprezənt/' },
-              { label: 'present (to show)', spoken: 'present-show', phonetics: '/prɪˈzent/' },
-              { label: 'read (present)', spoken: 'read-present', phonetics: '/riːd/' },
-              { label: 'read (past)', spoken: 'read-past', phonetics: '/red/' },
-              { label: 'bow (to bend forward)', spoken: 'bow-bend', phonetics: '/baʊ/' },
-              { label: 'bow (a ribbon, or for arrows)', spoken: 'bow-ribbon', phonetics: '/bəʊ/' },
-              { label: 'live (to be alive)', spoken: 'live-alive', phonetics: '/lɪv/' },
-              { label: 'live (broadcast live)', spoken: 'live-broadcast', phonetics: '/laɪv/' },
-              { label: 'number (a digit)', spoken: 'number-digit', phonetics: '/ˈnʌmbə/' },
-              { label: 'number (more numb)', spoken: 'number-numb', phonetics: '/ˈnʌmə/' },
-              { label: 'lead (to guide)', spoken: 'lead-guide', phonetics: '/liːd/' },
-              { label: 'lead (the metal)', spoken: 'lead-metal', phonetics: '/led/' },
-              { label: 'tear (from the eye)', spoken: 'tear-eye', phonetics: '/tɪə/' },
-              { label: 'tear (to rip)', spoken: 'tear-rip', phonetics: '/teə/' },
-              { label: 'wind (moving air)', spoken: 'wind-air', phonetics: '/wɪnd/' },
-              { label: 'wind (to turn or coil)', spoken: 'wind-coil', phonetics: '/waɪnd/' },
-              { label: 'wound (an injury)', spoken: 'wound-injury', phonetics: '/wuːnd/' },
-              { label: 'wound (past of wind)', spoken: 'wound-coiled', phonetics: '/waʊnd/' },
-              { label: 'bass (low music)', spoken: 'bass-music', phonetics: '/beɪs/' },
-              { label: 'bass (the fish)', spoken: 'bass-fish', phonetics: '/bæs/' },
-              { label: 'close (near)', spoken: 'close-near', phonetics: '/kləʊs/' },
-              { label: 'close (to shut)', spoken: 'close-shut', phonetics: '/kləʊz/' },
-              { label: 'row (a line, or to paddle)', spoken: 'row-line', phonetics: '/rəʊ/' },
-              { label: 'row (an argument)', spoken: 'row-argument', phonetics: '/raʊ/' },
-              { label: 'excuse (noun)', spoken: 'excuse-noun', phonetics: '/ɪkˈskjuːs/' },
-              { label: 'excuse (verb)', spoken: 'excuse-verb', phonetics: '/ɪkˈskjuːz/' },
-              { label: 'putting (placing)', spoken: 'putting-placing', phonetics: '/ˈpʌtɪŋ/' },
-              { label: 'putting (in golf)', spoken: 'putting-golf', phonetics: '/ˈpʊtɪŋ/' },
-              { label: 'entrance (a way in)', spoken: 'entrance-way', phonetics: '/ˈentrəns/' },
-              { label: 'entrance (to delight)', spoken: 'entrance-delight', phonetics: '/ɪnˈtrɑːns/' },
-              { label: 'invalid (a sick person)', spoken: 'invalid-sick', phonetics: '/ˈɪnvəlɪd/' },
-              { label: 'invalid (not valid)', spoken: 'invalid-not', phonetics: '/ɪnˈvælɪd/' },
-              { label: 'polish', spoken: 'polish-verb', phonetics: '/ˈpɒlɪʃ/' },
-              { label: 'Polish', spoken: 'polish-adjective', phonetics: '/ˈpəʊlɪʃ/' },
-              { label: 'nice', spoken: 'nice-adjective', phonetics: '/naɪs/' },
-              { label: 'Nice (the city)', spoken: 'nice-city', phonetics: '/niːs/' },
-              { label: 'reading', spoken: 'reading-verb', phonetics: '/ˈriːdɪŋ/' },
-              { label: 'Reading (the English town)', spoken: 'reading-town', phonetics: '/ˈredɪŋ/' },
+              { label: "It's a birthday present.", spoken: "It's a birthday present.", phonetics: '/ˈprezənt/' },
+              { label: 'She will present her idea.', spoken: 'She will present her idea.', phonetics: '/prɪˈzent/' },
+              { label: 'I like to read the newspaper on the train.', spoken: 'I like to read the newspaper on the train.', phonetics: '/riːd/' },
+              { label: 'I read it yesterday.', spoken: 'I read it yesterday.', phonetics: '/red/' },
+              { label: 'The violinist took a bow.', spoken: 'The violinist took a bow.', phonetics: '/baʊ/' },
+              { label: 'She tied a pink bow.', spoken: 'She tied a pink bow.', phonetics: '/bəʊ/' },
+              { label: 'I live in a small village.', spoken: 'I live in a small village.', phonetics: '/lɪv/' },
+              { label: 'The live stream has started.', spoken: 'The live stream has started.', phonetics: '/laɪv/' },
+              { label: "What's your phone number?", spoken: "What's your phone number?", phonetics: '/ˈnʌmbə/' },
+              { label: 'My arm feels number today.', spoken: 'My arm feels number today.', phonetics: '/ˈnʌmə/' },
+              { label: 'Please lead the way.', spoken: 'Please lead the way.', phonetics: '/liːd/' },
+              { label: 'The pipe is made of lead.', spoken: 'The pipe is made of lead.', phonetics: '/led/' },
+              { label: 'A tear ran down her cheek.', spoken: 'A tear ran down her cheek.', phonetics: '/tɪə/' },
+              { label: "Don't tear the paper.", spoken: "Don't tear the paper.", phonetics: '/teə/' },
+              { label: 'The wind is strong today.', spoken: 'The wind is strong today.', phonetics: '/wɪnd/' },
+              { label: 'Please wind the clock.', spoken: 'Please wind the clock.', phonetics: '/waɪnd/' },
+              { label: 'He cleaned the wound.', spoken: 'He cleaned the wound.', phonetics: '/wuːnd/' },
+              { label: 'She wound the rope.', spoken: 'She wound the rope.', phonetics: '/waʊnd/' },
+              { label: 'He plays the bass guitar.', spoken: 'He plays the bass guitar.', phonetics: '/beɪs/' },
+              { label: 'We caught a bass.', spoken: 'We caught a bass.', phonetics: '/bæs/' },
+              { label: 'Please stay close.', spoken: 'Please stay close.', phonetics: '/kləʊs/' },
+              { label: 'Please close the door.', spoken: 'Please close the door.', phonetics: '/kləʊz/' },
+              { label: 'Sit in the front row.', spoken: 'Sit in the front row.', phonetics: '/rəʊ/' },
+              { label: 'They had a loud row.', spoken: 'They had a loud row.', phonetics: '/raʊ/' },
+              { label: "That's no excuse.", spoken: "That's no excuse.", phonetics: '/ɪkˈskjuːs/' },
+              { label: 'Please excuse me.', spoken: 'Please excuse me.', phonetics: '/ɪkˈskjuːz/' },
+              { label: 'She is putting the cups away.', spoken: 'She is putting the cups away.', phonetics: '/ˈpʌtɪŋ/' },
+              { label: 'He is putting on the green.', spoken: 'He is putting on the green.', phonetics: '/ˈpʊtɪŋ/' },
+              { label: 'Wait by the entrance.', spoken: 'Wait by the entrance.', phonetics: '/ˈentrəns/' },
+              { label: 'The music will entrance you.', spoken: 'The music will entrance you.', phonetics: '/ɪnˈtrɑːns/' },
+              { label: 'The invalid stayed in bed.', spoken: 'The invalid stayed in bed.', phonetics: '/ˈɪnvəlɪd/' },
+              { label: 'This ticket is invalid.', spoken: 'This ticket is invalid.', phonetics: '/ɪnˈvælɪd/' },
+              { label: 'I need to polish the car.', spoken: 'I need to polish the car.', phonetics: '/ˈpɒlɪʃ/' },
+              { label: 'I love Polish food.', spoken: 'I love Polish food.', phonetics: '/ˈpəʊlɪʃ/' },
+              { label: "That's nice.", spoken: "That's nice.", phonetics: '/naɪs/' },
+              { label: 'We flew to Nice.', spoken: 'We flew to Nice.', phonetics: '/niːs/' },
+              { label: 'She loves reading.', spoken: 'She loves reading.', phonetics: '/ˈriːdɪŋ/' },
+              { label: 'The office is in Reading.', spoken: 'The office is in Reading.', phonetics: '/ˈredɪŋ/' },
             ]),
             ...sameSound('Same pronunciation, different spelling (homophones)', [
               { words: ['there', 'their', "they're"], phonetics: '/ðeə/' },
@@ -1709,16 +1752,16 @@ export const pronunciationCourse = {
           ].join('\n'),
           clips('tricky-unexpected', [
             ...twoSounds('pairs:Words ending in -ate', [
-              { label: 'separate (adjective)', spoken: 'separate-adjective', phonetics: '/ˈseprət/' },
-              { label: 'separate (verb)', spoken: 'separate-verb', phonetics: '/ˈsepəreɪt/' },
-              { label: 'deliberate (adjective)', spoken: 'deliberate-adjective', phonetics: '/dɪˈlɪbərət/' },
-              { label: 'deliberate (verb)', spoken: 'deliberate-verb', phonetics: '/dɪˈlɪbəreɪt/' },
-              { label: 'moderate (adjective)', spoken: 'moderate-adjective', phonetics: '/ˈmɒdərət/' },
-              { label: 'moderate (verb)', spoken: 'moderate-verb', phonetics: '/ˈmɒdəreɪt/' },
-              { label: 'estimate (noun)', spoken: 'estimate-noun', phonetics: '/ˈestɪmət/' },
-              { label: 'estimate (verb)', spoken: 'estimate-verb', phonetics: '/ˈestɪmeɪt/' },
-              { label: 'graduate (noun)', spoken: 'graduate-noun', phonetics: '/ˈɡrædʒuət/' },
-              { label: 'graduate (verb)', spoken: 'graduate-verb', phonetics: '/ˈɡrædʒueɪt/' },
+              { label: 'We sleep in separate rooms.', spoken: 'We sleep in separate rooms.', phonetics: '/ˈseprət/' },
+              { label: 'Please separate the eggs.', spoken: 'Please separate the eggs.', phonetics: '/ˈsepəreɪt/' },
+              { label: 'It was a deliberate mistake.', spoken: 'It was a deliberate mistake.', phonetics: '/dɪˈlɪbərət/' },
+              { label: 'The jury will deliberate.', spoken: 'The jury will deliberate.', phonetics: '/dɪˈlɪbəreɪt/' },
+              { label: 'The pace was moderate.', spoken: 'The pace was moderate.', phonetics: '/ˈmɒdərət/' },
+              { label: 'She will moderate the meeting.', spoken: 'She will moderate the meeting.', phonetics: '/ˈmɒdəreɪt/' },
+              { label: 'Ask for an estimate.', spoken: 'Ask for an estimate.', phonetics: '/ˈestɪmət/' },
+              { label: 'We estimate the cost.', spoken: 'We estimate the cost.', phonetics: '/ˈestɪmeɪt/' },
+              { label: 'She is a graduate.', spoken: 'She is a graduate.', phonetics: '/ˈɡrædʒuət/' },
+              { label: 'They graduate in June.', spoken: 'They graduate in June.', phonetics: '/ˈɡrædʒueɪt/' },
             ]),
             { label: 'Wednesday', phonetics: '/ˈwenzdeɪ/', group: 'Words that don\'t sound like their spelling' },
             { label: 'chocolate', phonetics: '/ˈtʃɒklət/', group: 'Words that don\'t sound like their spelling' },
@@ -1773,34 +1816,33 @@ export const pronunciationCourse = {
           'together-final',
           '6.1 Final pronunciation practice',
           [
-            'You have now met the main points of this course. Before you go, I want to gather them into a way of thinking. A list of sounds is hard to remember. A few principles are not.',
+            "Congratulations. You've reached the final section of the course.",
             '',
-            'First, the mouth position. Some English sounds need the tongue, the lips or the teeth in a place French does not use. TH has the tongue lightly between the teeth, and the air moving. There are two of them, and the buzz in your throat tells you which one. H is a small puff of air, pronounced in most words, and silent only in a short list that came from French, such as hour, honest, honour and heir. The English R is made towards the front of the mouth, with no vibration in the throat, and in this accent it goes quiet after a vowel. W starts with round lips. V puts the upper teeth on the lower lip. When a sound feels strange, stay with the position. The strangeness means the old habit is being interrupted.',
+            "In this lesson, you're going to do some final practice before your end-of-course quiz.",
             '',
-            'Second, the vowels. English separates vowels by length and by shape. Ship and sheep are not the same. Full and fool are not the same. Cat and cup are not the same. A diphthong moves inside one syllable. And the weak syllables give their vowel away to schwa, the relaxed sound that lets the strong syllable stand out. If you give every vowel a full French shape, the rhythm flattens and the strong beat gets lost.',
+            'Under the video, match each food to the sound in the highlighted letters. Drag the card onto a symbol, or tap the card and then tap the symbol. When you are ready, check your answers. The green cards are right. Take the red cards off and try those again.',
             '',
-            'Third, the ends of words. English pronounces final consonants, and it pronounces groups of consonants. Do not add a little vowel after them. Worked and asked are one beat. The spelling -ed is often just a T.',
+            "When you've finished, go on to the quiz.",
+          ].join('\n'),
+          [],
+          [],
+          null,
+          [],
+          [],
+          [
+            'Félicitations. Vous êtes arrivé à la dernière section du cours.',
             '',
-            'Fourth, stress. One syllable in the word is stronger, longer and clearer. In a sentence, the words that carry the message stay strong, and the grammar words stay quick. To, of, a and the are supposed to be small. Stress is how an English listener finds the word, and finds the point.',
+            'Dans cette leçon, vous allez faire un dernier exercice avant le quiz de fin de cours.',
             '',
-            'Fifth, the spelling. English spelling is a history, not a phonetic system. The same letters can have several sounds. OUGH is the extreme case. Silent letters stay silent. A word that looks French may not sound French. Restaurant and hotel are both borrowed, and they are not pronounced as they are in French. When the spelling and the sound disagree, believe the sound.',
+            'Sous la vidéo, associez chaque aliment au son des lettres surlignées. Faites glisser la carte sur un symbole, ou touchez la carte puis le symbole. Quand vous êtes prêt, vérifiez vos réponses. Les cartes vertes sont justes. Retirez les cartes rouges et réessayez.',
             '',
-            'Pronunciation improves with practice, and listening is part of that practice. Play a recording, hear the sound, then copy it. Read it aloud first, so you can catch your habit, and then let the recording correct you. Some sounds will feel harder than others. Stay with those a little longer. A few careful minutes, often, will do more than a long session once.',
-            '',
-            'Your French accent can stay. It belongs to you. I have not asked you to sound like someone else. The goal is clear, confident communication, so that people understand you the first time. That is enough.',
-            '',
-            'After this, the last page is a listening quiz. You will hear one word. Two words are written down, and they differ by only one sound. Choose the one you heard.',
-            '',
-            'Well done for coming this far. Keep listening, and keep practising. Come back to any lesson when a sound slips. The course will still be here. I hope you enjoy using your English.',
+            'Quand vous avez fini, passez au quiz.',
           ].join('\n')
         ),
-        lesson('food-sounds', '6.2 Match the food to the sound', ''),
         lesson(
           'minimal-pairs-quiz',
-          '6.3 Minimal pairs quiz',
-          [
-            'This is a listening check. You will hear one word. Two words are written down, and they differ by only one sound. Choose the word you heard. You can play it again before you decide.',
-          ].join('\n'),
+          '6.2 Minimal pairs quiz',
+          '',
           [],
           [],
           null,
