@@ -54,39 +54,33 @@ export default function PronunciationSentenceQuiz({
 
   function row(question: PronunciationQuizQuestionView, settled: boolean) {
     return (
-      <li key={question.id} className="flex flex-wrap items-center gap-x-3 gap-y-2 px-3 py-2">
-        <span className="w-5 shrink-0 text-sm tabular-nums text-gray-400">{questions.indexOf(question) + 1}</span>
-        <SentenceAudio
-          playing={playingId === question.id}
-          onPlay={() => setPlayingId(question.id)}
-          onStop={() => setPlayingId((current) => (current === question.id ? null : current))}
-          src={
-            question.hasAudio
-              ? `/api/pronunciation/media?clipId=${encodeURIComponent(question.clipId)}&lesson=${encodeURIComponent(lessonId)}`
-              : ''
-          }
-        />
-        {settled ? (
-          <p className="min-w-[12rem] flex-1 text-sm leading-relaxed text-gray-900">
-            <HighlightedWord text={question.spoken} word={question.answer} />
-          </p>
-        ) : question.hasAudio ? null : (
-          <p className="min-w-[12rem] flex-1 text-sm text-gray-600">{question.spoken}</p>
-        )}
-        <div className="ml-auto flex shrink-0 gap-1.5">
-          {question.choices.map((choice) => {
-            const chosen = settled ? choice === question.answer : picks[question.id] === choice
-            const tone =
-              settled && chosen
-                ? 'border-green-700 bg-green-50 text-gray-900'
-                : settled
-                  ? 'border-gray-200 bg-white text-gray-400'
-                  : chosen
-                    ? 'border-[#38438f] bg-[#e8eaf6] text-gray-900'
-                    : 'border-gray-200 bg-white text-gray-900 hover:border-[#38438f]'
-            return (
+      <li key={question.id} className="grid grid-cols-3 items-center gap-x-4 px-4 py-2">
+        <div className="flex items-center gap-3">
+          <span className="w-5 shrink-0 text-sm tabular-nums text-gray-400">{questions.indexOf(question) + 1}</span>
+          <SentenceAudio
+            playing={playingId === question.id}
+            onPlay={() => setPlayingId(question.id)}
+            onStop={() => setPlayingId((current) => (current === question.id ? null : current))}
+            src={
+              question.hasAudio
+                ? `/api/pronunciation/media?clipId=${encodeURIComponent(question.clipId)}&lesson=${encodeURIComponent(lessonId)}`
+                : ''
+            }
+          />
+        </div>
+        {question.choices.map((choice) => {
+          const chosen = settled ? choice === question.answer : picks[question.id] === choice
+          const tone =
+            settled && chosen
+              ? 'border-green-700 bg-green-50 text-gray-900'
+              : settled
+                ? 'border-gray-200 bg-white text-gray-400'
+                : chosen
+                  ? 'border-[#38438f] bg-[#e8eaf6] text-gray-900'
+                  : 'border-gray-200 bg-white text-gray-900 hover:border-[#38438f]'
+          return (
+            <div key={choice} className="flex justify-center">
               <button
-                key={choice}
                 type="button"
                 disabled={settled}
                 onClick={() => choose(question.id, choice)}
@@ -94,9 +88,16 @@ export default function PronunciationSentenceQuiz({
               >
                 {choice}
               </button>
-            )
-          })}
-        </div>
+            </div>
+          )
+        })}
+        {settled ? (
+          <p className="col-span-3 pt-1 text-sm leading-relaxed text-gray-900">
+            <HighlightedWord text={question.spoken} word={question.answer} />
+          </p>
+        ) : question.hasAudio ? null : (
+          <p className="col-span-3 pt-1 text-sm text-gray-600">{question.spoken}</p>
+        )}
       </li>
     )
   }
