@@ -634,10 +634,12 @@ function ipaExampleClips(): PronunciationClipContent[] {
 const minimalPairQuiz: PronunciationQuizQuestionContent[] = [
   sentenceQuestion('sheep-ship', 'Short /ɪ/ or long /iː/', 'vowels-ae-uh', '2.2 Long vowel sounds', 'We saw a sheep from the window.', 'sheep', ['ship', 'sheep']),
   sentenceQuestion('cup-cap', '/æ/ or /ʌ/', 'vowels-length', '2.1 Short vowel sounds', 'Can I borrow a cup?', 'cup', ['cap', 'cup']),
+  sentenceQuestion('bug-bag', '/æ/ or /ʌ/', 'vowels-length', '2.1 Short vowel sounds', "There's a bug on the floor.", 'bug', ['bag', 'bug']),
   sentenceQuestion('man-men', '/e/ or /æ/', 'vowels-length', '2.1 Short vowel sounds', 'I spoke to the man.', 'man', ['men', 'man']),
   sentenceQuestion('match-march', '/æ/ or /ɑː/', 'vowels-ae-uh', '2.2 Long vowel sounds', 'The match is on Saturday.', 'match', ['march', 'match']),
   sentenceQuestion('tone-town', '/əʊ/ or /aʊ/', 'vowels-diphthongs', '2.4 Diphthongs', "I don't like the tone.", 'tone', ['town', 'tone']),
   sentenceQuestion('short-shot', '/ɒ/ or /ɔː/', 'vowels-ae-uh', '2.2 Long vowel sounds', 'The film was short.', 'short', ['shot', 'short']),
+  sentenceQuestion('girls-gulls', '/ʌ/ or /ɜː/', 'vowels-ae-uh', '2.2 Long vowel sounds', 'We saw several girls on the beach.', 'girls', ['gulls', 'girls']),
   sentenceQuestion('bear-beer', '/ɪə/ or /eə/', 'vowels-diphthongs', '2.4 Diphthongs', 'Can you see the bear?', 'bear', ['beer', 'bear']),
   sentenceQuestion('think-sink', 'TH /θ/ or S', 'consonants-th', '3.1 The TH sounds /θ/ and /ð/', 'She started to think.', 'think', ['think', 'sink']),
   sentenceQuestion('thirty-thirteen', 'TH /θ/ or T', 'consonants-th', '3.1 The TH sounds /θ/ and /ð/', "That's thirty pounds, please.", 'thirty', ['thirty', 'thirteen']),
