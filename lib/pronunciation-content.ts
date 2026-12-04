@@ -643,10 +643,8 @@ const minimalPairQuiz: PronunciationQuizQuestionContent[] = [
   sentenceQuestion('thirty-thirteen', 'TH /θ/ or T', 'consonants-th', '3.1 The TH sounds /θ/ and /ð/', "That's thirty pounds, please.", 'thirty', ['thirty', 'thirteen']),
   sentenceQuestion('mouse-mouth', 'TH /θ/ or S', 'consonants-th', '3.1 The TH sounds /θ/ and /ð/', 'Can you see the mouse?', 'mouse', ['mouse', 'mouth']),
   sentenceQuestion('three-tree', 'TH /θ/ or T', 'consonants-th', '3.1 The TH sounds /θ/ and /ð/', 'She drew a three.', 'three', ['tree', 'three']),
-  sentenceQuestion('breathe-breed', 'TH /ð/ or D', 'consonants-th', '3.1 The TH sounds /θ/ and /ð/', 'Let them breathe.', 'breathe', ['breed', 'breathe']),
   sentenceQuestion('air-hair', 'H, or no H', 'consonants-h', '3.2 The H sound /h/', 'The air feels dry.', 'air', ['hair', 'air']),
   sentenceQuestion('price-prize', 'Final /s/ or /z/', 'consonants-final', '3.5 Final consonants and consonant clusters', "What's the price?", 'price', ['prize', 'price']),
-  sentenceQuestion('pig-pick', 'Final /k/ or /g/', 'consonants-final', '3.5 Final consonants and consonant clusters', 'Can you see the pig?', 'pig', ['pick', 'pig']),
 ]
 
 function sentenceQuestion(
