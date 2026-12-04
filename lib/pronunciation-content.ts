@@ -632,21 +632,21 @@ function ipaExampleClips(): PronunciationClipContent[] {
 }
 
 const minimalPairQuiz: PronunciationQuizQuestionContent[] = [
-  sentenceQuestion('sheep-ship', 'Short /ɪ/ or long /iː/', 'vowels-ae-uh', '2.2 Long vowel sounds', 'Look at the sheep in the field.', 'sheep', ['ship', 'sheep']),
+  sentenceQuestion('sheep-ship', 'Short /ɪ/ or long /iː/', 'vowels-ae-uh', '2.2 Long vowel sounds', 'We saw a sheep from the window.', 'sheep', ['ship', 'sheep']),
   sentenceQuestion('cup-cap', '/æ/ or /ʌ/', 'vowels-length', '2.1 Short vowel sounds', 'Can I borrow a cup?', 'cup', ['cap', 'cup']),
-  sentenceQuestion('bad-bed', '/e/ or /æ/', 'vowels-length', '2.1 Short vowel sounds', 'I had a bad night.', 'bad', ['bed', 'bad']),
-  sentenceQuestion('fool-full', 'Short /ʊ/ or long /uː/', 'vowels-ae-uh', '2.2 Long vowel sounds', "He's nobody's fool.", 'fool', ['full', 'fool']),
-  sentenceQuestion('no-now', '/əʊ/ or /aʊ/', 'vowels-diphthongs', '2.4 Diphthongs', 'I said no.', 'no', ['no', 'now']),
-  sentenceQuestion('caught-cot', '/ɒ/ or /ɔː/', 'vowels-ae-uh', '2.2 Long vowel sounds', 'She caught the last train.', 'caught', ['cot', 'caught']),
-  sentenceQuestion('here-hair', '/ɪə/ or /eə/', 'vowels-diphthongs', '2.4 Diphthongs', 'Please wait here.', 'here', ['here', 'hair']),
-  sentenceQuestion('think-sink', 'TH /θ/ or S', 'consonants-th', '3.1 The TH sounds /θ/ and /ð/', 'I think the soup is ready.', 'think', ['think', 'sink']),
-  sentenceQuestion('thirty-thirteen', 'TH /θ/ or T', 'consonants-th', '3.1 The TH sounds /θ/ and /ð/', "Thank you very much, that's thirty pounds.", 'thirty', ['thirty', 'thirteen']),
-  sentenceQuestion('mouse-mouth', 'TH /θ/ or S', 'consonants-th', '3.1 The TH sounds /θ/ and /ð/', "There's a problem with the mouse.", 'mouse', ['mouse', 'mouth']),
-  sentenceQuestion('three-tree', 'TH /θ/ or T', 'consonants-th', '3.1 The TH sounds /θ/ and /ð/', 'There are three plates on the table.', 'three', ['three', 'tree']),
-  sentenceQuestion('they-day', 'TH /ð/ or D', 'consonants-th', '3.1 The TH sounds /θ/ and /ð/', 'They left this morning.', 'they', ['they', 'day']),
-  sentenceQuestion('air-hair', 'H, or no H', 'consonants-h', '3.2 The H sound /h/', "Let's get some fresh air.", 'air', ['hair', 'air']),
-  sentenceQuestion('rise-rice', 'Final /s/ or /z/', 'consonants-final', '3.5 Final consonants and consonant clusters', 'House prices continue to rise.', 'rise', ['rice', 'rise']),
-  sentenceQuestion('pig-pick', 'Final /k/ or /g/', 'consonants-final', '3.5 Final consonants and consonant clusters', "Don't touch the pig.", 'pig', ['pick', 'pig']),
+  sentenceQuestion('bad-bed', '/e/ or /æ/', 'vowels-length', '2.1 Short vowel sounds', 'The card says bad.', 'bad', ['bed', 'bad']),
+  sentenceQuestion('fool-full', 'Short /ʊ/ or long /uː/', 'vowels-ae-uh', '2.2 Long vowel sounds', 'I think I heard fool.', 'fool', ['full', 'fool']),
+  sentenceQuestion('no-now', '/əʊ/ or /aʊ/', 'vowels-diphthongs', '2.4 Diphthongs', 'She said no.', 'no', ['no', 'now']),
+  sentenceQuestion('caught-cot', '/ɒ/ or /ɔː/', 'vowels-ae-uh', '2.2 Long vowel sounds', 'Was it caught?', 'caught', ['cot', 'caught']),
+  sentenceQuestion('here-hair', '/ɪə/ or /eə/', 'vowels-diphthongs', '2.4 Diphthongs', "It's not here.", 'here', ['here', 'hair']),
+  sentenceQuestion('think-sink', 'TH /θ/ or S', 'consonants-th', '3.1 The TH sounds /θ/ and /ð/', 'She started to think.', 'think', ['think', 'sink']),
+  sentenceQuestion('thirty-thirteen', 'TH /θ/ or T', 'consonants-th', '3.1 The TH sounds /θ/ and /ð/', "That's thirty pounds, please.", 'thirty', ['thirty', 'thirteen']),
+  sentenceQuestion('mouse-mouth', 'TH /θ/ or S', 'consonants-th', '3.1 The TH sounds /θ/ and /ð/', 'Can you see the mouse?', 'mouse', ['mouse', 'mouth']),
+  sentenceQuestion('three-tree', 'TH /θ/ or T', 'consonants-th', '3.1 The TH sounds /θ/ and /ð/', 'I wrote three.', 'three', ['three', 'tree']),
+  sentenceQuestion('they-day', 'TH /ð/ or D', 'consonants-th', '3.1 The TH sounds /θ/ and /ð/', 'Say they again.', 'they', ['they', 'day']),
+  sentenceQuestion('air-hair', 'H, or no H', 'consonants-h', '3.2 The H sound /h/', 'I can feel the air.', 'air', ['hair', 'air']),
+  sentenceQuestion('rise-rice', 'Final /s/ or /z/', 'consonants-final', '3.5 Final consonants and consonant clusters', 'Did you say rise?', 'rise', ['rice', 'rise']),
+  sentenceQuestion('pig-pick', 'Final /k/ or /g/', 'consonants-final', '3.5 Final consonants and consonant clusters', 'Where is the pig?', 'pig', ['pick', 'pig']),
 ]
 
 function sentenceQuestion(
