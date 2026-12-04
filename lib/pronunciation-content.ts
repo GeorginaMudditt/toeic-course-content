@@ -1804,13 +1804,9 @@ export const pronunciationCourse = {
           'together-final',
           '6.1 Final pronunciation practice',
           [
-            "Congratulations. You've reached the final section of the course.",
+            'Congratulations! You have reached the final section of this pronunciation course. I hope you have enjoyed it and learned a lot, and that you are ready to go out into the world and start practising some of the things we have talked about! I just have two challenges for you before you finish the course and receive your certificate. In the final lesson, you will complete a listening quiz, but before that I have a challenge for you based on the International Phonetic Alphabet. Do you remember right at the beginning of the course I gave you a link to this resource and suggested downloading or printing it so that you could refer to it during the course? Well, it\'s going to be useful to have this to hand for this challenge. Below this video you can see a version of the IPA chart with its 44 symbols; there are also 44 cards featuring different food and drink items. You have guessed it! You need to match each card to the correct sound on the chart. The target sound is highlighted on each card. For example, on the "bacon" card the "b" is highlighted so you have to match it to the "b" sound on the IPA chart. I would recommend starting with the consonants first, as you will probably find these easier to match than the vowels and diphthongs.',
             '',
-            "In this lesson, you're going to do some final practice before your end-of-course quiz.",
-            '',
-            'Under the video, match each food to the sound in the highlighted letters. Drag the card onto a symbol, or tap the card and then tap the symbol. When you are ready, check your answers. The green cards are right. Take the red cards off and try those again.',
-            '',
-            "When you've finished, go on to the quiz.",
+            'You can drag and drop the cards into position, or you can click on the card and then click on the place you want it to go. If you change your mind, simply click again and the card will go back into the bank. When you are ready, with all 44 food and drink cards in place, you can click the "Check answers" button to see how you have done. You can attempt this as many times as you like, but all 44 cards have to be in the correct position before you can move on to the final lesson. Good luck! And I\'ll see you in the next lesson with a final video!',
           ].join('\n'),
           [],
           [],
@@ -1818,13 +1814,9 @@ export const pronunciationCourse = {
           [],
           [],
           [
-            'Félicitations. Vous êtes arrivé à la dernière section du cours.',
+            'Félicitations ! Vous avez atteint la dernière section de ce cours de prononciation. J\'espère que vous l\'avez apprécié et que vous avez beaucoup appris, et que vous êtes prêt à aller dans le monde et à commencer à mettre en pratique certaines des choses dont nous avons parlé ! Il me reste juste deux défis pour vous avant que vous terminiez le cours et receviez votre certificat. Dans la dernière leçon, vous ferez un quiz d\'écoute, mais avant cela, j\'ai un défi pour vous, basé sur l\'alphabet phonétique international. Vous souvenez-vous, tout au début du cours, je vous ai donné un lien vers cette ressource et je vous ai suggéré de la télécharger ou de l\'imprimer pour pouvoir vous y reporter pendant le cours ? Eh bien, il va être utile de l\'avoir sous la main pour ce défi. Sous cette vidéo, vous pouvez voir une version du tableau de l\'IPA avec ses 44 symboles ; il y a aussi 44 cartes qui présentent différents aliments et boissons. Vous avez deviné ! Vous devez associer chaque carte au son correct sur le tableau. Le son cible est surligné sur chaque carte. Par exemple, sur la carte « bacon », le « b » est surligné, donc vous devez l\'associer au son « b » sur le tableau de l\'IPA. Je vous recommande de commencer par les consonnes, car vous les trouverez probablement plus faciles à associer que les voyelles et les diphtongues.',
             '',
-            'Dans cette leçon, vous allez faire un dernier exercice avant le quiz de fin de cours.',
-            '',
-            'Sous la vidéo, associez chaque aliment au son des lettres surlignées. Faites glisser la carte sur un symbole, ou touchez la carte puis le symbole. Quand vous êtes prêt, vérifiez vos réponses. Les cartes vertes sont justes. Retirez les cartes rouges et réessayez.',
-            '',
-            'Quand vous avez fini, passez au quiz.',
+            'Vous pouvez glisser-déposer les cartes pour les mettre en place, ou cliquer sur la carte, puis cliquer à l\'endroit où vous voulez la placer. Si vous changez d\'avis, cliquez simplement à nouveau et la carte retournera dans la réserve. Quand vous êtes prêt, avec les 44 cartes d\'aliments et de boissons en place, vous pouvez cliquer sur le bouton « Check answers » pour voir votre résultat. Vous pouvez essayer autant de fois que vous le voulez, mais les 44 cartes doivent être à la bonne place avant que vous puissiez passer à la dernière leçon. Bonne chance ! Et je vous retrouve dans la prochaine leçon, avec une dernière vidéo !',
           ].join('\n')
         ),
         lesson(
