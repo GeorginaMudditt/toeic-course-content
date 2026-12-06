@@ -402,6 +402,56 @@ export async function sendWritingMarkedEmail(data: {
   }
 }
 
+export async function sendPronunciationCertificateEmail(data: {
+  userEmail: string
+  certificateName: string
+  pdfBytes: Uint8Array
+  fileName: string
+}) {
+  const resend = getResendClient()
+  if (!resend) {
+    console.warn('RESEND_API_KEY not found. Pronunciation certificate email not sent.')
+    return { error: 'Email service not configured' }
+  }
+
+  const courseTitle = 'English Pronunciation for French Speakers'
+  const fromEmail = 'Brizzle English <noreply@brizzle-english.com>'
+  const attachment = Buffer.from(data.pdfBytes)
+
+  try {
+    await resend.emails.send({
+      from: fromEmail,
+      to: data.userEmail,
+      subject: `Your certificate — ${courseTitle}`,
+      html: `
+        <!DOCTYPE html>
+        <html>
+          <head><meta charset="utf-8" /></head>
+          <body style="font-family: Arial, sans-serif; line-height: 1.6; color: #333;">
+            <p>Hello ${escapeHtml(data.certificateName)},</p>
+            <p>Congratulations on finishing ${escapeHtml(courseTitle)}.</p>
+            <p>Your certificate of completion is attached to this email.</p>
+            <p>If you have a question, email pron@brizzle-english.com.</p>
+            <p>Best regards,<br>Georgina</p>
+          </body>
+        </html>
+      `,
+      attachments: [
+        {
+          filename: data.fileName,
+          content: attachment,
+          contentType: 'application/pdf',
+        },
+      ],
+    })
+    return { success: true }
+  } catch (error: unknown) {
+    const message = error instanceof Error ? error.message : 'Failed to send email'
+    console.error('Error sending pronunciation certificate email:', error)
+    return { error: message }
+  }
+}
+
 export async function sendPronunciationAccessEmail(data: {
   userEmail: string
   userName: string

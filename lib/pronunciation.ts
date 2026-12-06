@@ -3,7 +3,11 @@ import { existsSync, readdirSync } from 'fs'
 import path from 'path'
 import bcrypt from 'bcryptjs'
 import { supabaseServer } from '@/lib/supabase'
-import { sendPronunciationAccessEmail } from '@/lib/email'
+import { sendPronunciationAccessEmail, sendPronunciationCertificateEmail } from '@/lib/email'
+import {
+  buildPronunciationCertificatePdf,
+  certificateFileName,
+} from '@/lib/pronunciation-certificate'
 import { pronunciationCourse } from '@/lib/pronunciation-content'
 import { PRONUNCIATION_RECORDING_FILES } from '@/lib/pronunciation-recordings'
 import type {
@@ -317,16 +321,32 @@ export async function requestPronunciationCertificate(userId: string, name: stri
   if (!status.ready) return { error: 'Some recordings still need a tick', status: 400 as const }
   const enrolment = await enrolmentForUser(userId)
   if (!enrolment) return { error: 'You do not have access to this course', status: 403 as const }
+
+  const completedAt = new Date()
   const { error } = await supabaseServer
     .from('PronunciationEnrolment')
     .update({
       certificateName: name,
       certificateEmail: email,
-      certificateRequestedAt: new Date().toISOString(),
+      certificateRequestedAt: completedAt.toISOString(),
     })
     .eq('id', enrolment.id)
   throwIfMissing(error)
-  return { saved: true, sent: false as const }
+
+  const pdfBytes = await buildPronunciationCertificatePdf({ name, completedAt })
+  const emailResult = await sendPronunciationCertificateEmail({
+    userEmail: email,
+    certificateName: name,
+    pdfBytes,
+    fileName: certificateFileName(name),
+  })
+  if (emailResult.error) {
+    return {
+      error: 'Your details were saved, but the certificate email could not be sent. Please try again in a moment.',
+      status: 502 as const,
+    }
+  }
+  return { saved: true, sent: true as const }
 }
 
 export async function recordPronunciationProgress(

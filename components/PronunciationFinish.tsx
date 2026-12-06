@@ -26,6 +26,7 @@ export default function PronunciationFinish({
   const [name, setName] = useState(learnerName)
   const [email, setEmail] = useState(learnerEmail)
   const [error, setError] = useState('')
+  const [busy, setBusy] = useState(false)
   const [burst, setBurst] = useState(0)
 
   async function open() {
@@ -62,17 +63,22 @@ export default function PronunciationFinish({
       setMode('confirmed')
       return
     }
-    const response = await fetch('/api/pronunciation/finish', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ name, email }),
-    })
-    const body = (await response.json()) as { saved?: boolean; error?: string }
-    if (!response.ok) {
-      setError(body.error || 'Could not confirm the certificate')
-      return
+    setBusy(true)
+    try {
+      const response = await fetch('/api/pronunciation/finish', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, email }),
+      })
+      const body = (await response.json()) as { saved?: boolean; sent?: boolean; error?: string }
+      if (!response.ok) {
+        setError(body.error || 'Could not send the certificate')
+        return
+      }
+      setMode('confirmed')
+    } finally {
+      setBusy(false)
     }
-    setMode('confirmed')
   }
 
   return (
@@ -158,10 +164,19 @@ export default function PronunciationFinish({
                 </label>
                 {error ? <p className="text-sm text-red-700">{error}</p> : null}
                 <div className="flex flex-wrap gap-3">
-                  <button type="submit" className="rounded-full bg-[#38438f] px-4 py-2 text-sm font-medium text-white hover:bg-[#2d3678]">
-                    Confirm
+                  <button
+                    type="submit"
+                    disabled={busy}
+                    className="rounded-full bg-[#38438f] px-4 py-2 text-sm font-medium text-white hover:bg-[#2d3678] disabled:cursor-wait disabled:opacity-70"
+                  >
+                    {busy ? 'Sending…' : 'Confirm and email certificate'}
                   </button>
-                  <button type="button" onClick={() => setMode('closed')} className="rounded-full border border-gray-300 px-4 py-2 text-sm font-medium text-gray-700">
+                  <button
+                    type="button"
+                    onClick={() => setMode('closed')}
+                    disabled={busy}
+                    className="rounded-full border border-gray-300 px-4 py-2 text-sm font-medium text-gray-700 disabled:opacity-70"
+                  >
                     Close
                   </button>
                 </div>
@@ -171,7 +186,7 @@ export default function PronunciationFinish({
                 <p className="text-sm leading-relaxed text-gray-700">
                   {preview
                     ? 'This is a preview, so no certificate email is sent.'
-                    : `Your name and email are saved. The certificate file is still being prepared, so it has not been emailed to ${email} yet.`}
+                    : `Your certificate has been emailed to ${email}.`}
                 </p>
                 <button
                   type="button"
