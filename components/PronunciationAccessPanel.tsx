@@ -4,6 +4,26 @@ import Link from 'next/link'
 import { FormEvent, useEffect, useState } from 'react'
 import { PRONUNCIATION_PACKAGES, type GiftedLearner } from '@/lib/pronunciation-types'
 
+function formatMinutes(totalSeconds: number): string {
+  const seconds = Math.max(0, Math.round(totalSeconds))
+  if (seconds < 60) return `${seconds}s`
+  const minutes = Math.floor(seconds / 60)
+  const remainder = seconds % 60
+  if (minutes < 60) return remainder ? `${minutes}m ${remainder}s` : `${minutes}m`
+  const hours = Math.floor(minutes / 60)
+  const mins = minutes % 60
+  return mins ? `${hours}h ${mins}m` : `${hours}h`
+}
+
+function formatDay(value: string | null): string {
+  if (!value) return '—'
+  return new Intl.DateTimeFormat('en-GB', {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+  }).format(new Date(value))
+}
+
 export default function PronunciationAccessPanel() {
   const [learners, setLearners] = useState<GiftedLearner[]>([])
   const [name, setName] = useState('')
@@ -11,6 +31,7 @@ export default function PronunciationAccessPanel() {
   const [error, setError] = useState('')
   const [notice, setNotice] = useState('')
   const [busy, setBusy] = useState(false)
+  const [openId, setOpenId] = useState<string | null>(null)
 
   async function loadLearners() {
     const response = await fetch('/api/pronunciation/gift')
@@ -83,18 +104,81 @@ export default function PronunciationAccessPanel() {
             Send access
           </button>
         </form>
+      </section>
+
+      <section className="rounded-lg border border-gray-200 bg-white p-5">
+        <h2 className="text-xl font-semibold text-gray-900">Tester progress</h2>
+        <p className="mt-2 text-sm text-gray-600">
+          Video and practice ticks, plus listening time by section. Time is counted while media is playing, so it
+          helps set the “About X minutes” labels.
+        </p>
         <ul className="mt-4 divide-y divide-gray-100">
-          {learners.map((learner) => (
-            <li key={learner.enrolmentId} className="py-3 text-sm">
-              <p className="font-medium text-gray-900">{learner.name}</p>
-              <p className="text-gray-600">{learner.email}</p>
-              <p className="text-gray-500">
-                {learner.completedLessons} of {learner.requiredLessons} videos, {learner.completedClips} of{' '}
-                {learner.requiredClips} clips
-                {learner.courseCompleted ? ' · Course finished' : ''}
-              </p>
-            </li>
-          ))}
+          {learners.map((learner) => {
+            const open = openId === learner.enrolmentId
+            return (
+              <li key={learner.enrolmentId} className="py-4">
+                <button
+                  type="button"
+                  onClick={() => setOpenId(open ? null : learner.enrolmentId)}
+                  className="flex w-full items-start justify-between gap-3 text-left"
+                >
+                  <span>
+                    <span className="block font-medium text-gray-900">{learner.name}</span>
+                    <span className="block text-sm text-gray-600">{learner.email}</span>
+                    <span className="mt-1 block text-sm text-gray-500">
+                      {learner.completedLessons} of {learner.requiredLessons} videos · {learner.completedClips} of{' '}
+                      {learner.requiredClips} clips · {formatMinutes(learner.watchedSeconds)} listened
+                      {learner.courseCompleted ? ' · Course finished' : ''}
+                      {learner.certificateRequestedAt ? ' · Certificate requested' : ''}
+                    </span>
+                    <span className="mt-1 block text-xs text-gray-400">
+                      {learner.source === 'TEST' ? 'Website tester' : 'Invited'} · invited {formatDay(learner.invitedAt)}
+                      {learner.lastActivityAt ? ` · last active ${formatDay(learner.lastActivityAt)}` : ''}
+                    </span>
+                  </span>
+                  <span className="shrink-0 text-sm text-[#38438f]">{open ? 'Hide' : 'Sections'}</span>
+                </button>
+                {open ? (
+                  <div className="mt-3 overflow-x-auto rounded-lg border border-gray-200">
+                    <table className="min-w-full text-left text-sm">
+                      <thead className="bg-gray-50 text-gray-500">
+                        <tr>
+                          <th className="px-3 py-2 font-medium">Section</th>
+                          <th className="px-3 py-2 font-medium">Videos</th>
+                          <th className="px-3 py-2 font-medium">Clips</th>
+                          <th className="px-3 py-2 font-medium">Time</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {learner.modules.map((module) => (
+                          <tr key={module.moduleId} className="border-t border-gray-100">
+                            <td className="px-3 py-2 text-gray-900">{module.title}</td>
+                            <td className="px-3 py-2 text-gray-600">
+                              {module.completedLessons}/{module.requiredLessons}
+                            </td>
+                            <td className="px-3 py-2 text-gray-600">
+                              {module.completedClips}/{module.requiredClips}
+                            </td>
+                            <td className="px-3 py-2 text-gray-600">{formatMinutes(module.watchedSeconds)}</td>
+                          </tr>
+                        ))}
+                        <tr className="border-t border-gray-200 bg-gray-50 font-medium">
+                          <td className="px-3 py-2 text-gray-900">Total</td>
+                          <td className="px-3 py-2 text-gray-700">
+                            {learner.completedLessons}/{learner.requiredLessons}
+                          </td>
+                          <td className="px-3 py-2 text-gray-700">
+                            {learner.completedClips}/{learner.requiredClips}
+                          </td>
+                          <td className="px-3 py-2 text-gray-700">{formatMinutes(learner.watchedSeconds)}</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                ) : null}
+              </li>
+            )
+          })}
           {learners.length === 0 ? <li className="py-3 text-sm text-gray-500">No one has been invited yet.</li> : null}
         </ul>
       </section>

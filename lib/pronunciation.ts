@@ -513,16 +513,25 @@ async function refreshEnrolmentCompletion(enrolmentId: string): Promise<boolean>
 }
 
 export async function listGiftedLearners(): Promise<GiftedLearner[]> {
-  const lessons = lessonContent()
-  const requiredLessonIds = lessons.filter((lesson) => lesson.videoFile || lesson.quiz.length > 0).map((lesson) => lesson.id)
   const names = wordRecordingNames()
-  const requiredClipIds = lessons
-    .flatMap((lesson) => lesson.clips.filter((clip) => clipReady(clip, names)))
-    .map((clip) => clip.id)
+  const modules = pronunciationCourse.modules.map((module) => {
+    const requiredLessons = module.lessons.filter((lesson) => lesson.videoFile || lesson.quiz.length > 0)
+    const requiredClips = module.lessons.flatMap((lesson) =>
+      lesson.clips.filter((clip) => clip.listed !== false && clipReady(clip, names))
+    )
+    return {
+      moduleId: module.id,
+      title: module.title,
+      lessonIds: new Set(requiredLessons.map((lesson) => lesson.id)),
+      clipIds: new Set(requiredClips.map((clip) => clip.id)),
+    }
+  })
+  const requiredLessonIds = new Set(modules.flatMap((module) => [...module.lessonIds]))
+  const requiredClipIds = new Set(modules.flatMap((module) => [...module.clipIds]))
 
   const { data: enrolments, error } = await supabaseServer
     .from('PronunciationEnrolment')
-    .select('id, userId, createdAt, completedAt')
+    .select('id, userId, source, createdAt, completedAt, certificateRequestedAt')
     .eq('courseId', pronunciationCourse.id)
     .order('createdAt', { ascending: false })
   throwIfMissing(error)
@@ -533,11 +542,11 @@ export async function listGiftedLearners(): Promise<GiftedLearner[]> {
       supabaseServer.from('User').select('id, name, email, role').in('id', enrolments.map((row) => row.userId)),
       supabaseServer
         .from('PronunciationLessonProgress')
-        .select('enrolmentId, lessonId, completedAt')
+        .select('enrolmentId, lessonId, watchedSeconds, completedAt, updatedAt')
         .in('enrolmentId', enrolments.map((row) => row.id)),
       supabaseServer
         .from('PronunciationClipProgress')
-        .select('enrolmentId, clipId, completedAt')
+        .select('enrolmentId, clipId, playedSeconds, completedAt, updatedAt')
         .in('enrolmentId', enrolments.map((row) => row.id)),
     ])
   throwIfMissing(usersError)
@@ -549,20 +558,50 @@ export async function listGiftedLearners(): Promise<GiftedLearner[]> {
     .map((enrolment) => {
       const user = userById.get(enrolment.userId)
       if (!user || user.role !== 'LEARNER') return null
+
+      const lessonRows = (lessonProgress || []).filter((row) => row.enrolmentId === enrolment.id)
+      const clipRows = (clipProgress || []).filter((row) => row.enrolmentId === enrolment.id)
+
+      const moduleStats = modules.map((module) => {
+        const moduleLessons = lessonRows.filter((row) => module.lessonIds.has(row.lessonId))
+        const moduleClips = clipRows.filter((row) => module.clipIds.has(row.clipId))
+        const watchedSeconds =
+          moduleLessons.reduce((sum, row) => sum + Number(row.watchedSeconds || 0), 0) +
+          moduleClips.reduce((sum, row) => sum + Number(row.playedSeconds || 0), 0)
+        return {
+          moduleId: module.moduleId,
+          title: module.title,
+          completedLessons: moduleLessons.filter((row) => row.completedAt).length,
+          requiredLessons: module.lessonIds.size,
+          completedClips: moduleClips.filter((row) => row.completedAt).length,
+          requiredClips: module.clipIds.size,
+          watchedSeconds,
+        }
+      })
+
+      const activityTimes = [
+        ...lessonRows.map((row) => row.updatedAt || row.completedAt),
+        ...clipRows.map((row) => row.updatedAt || row.completedAt),
+        enrolment.certificateRequestedAt,
+      ].filter((value): value is string => Boolean(value))
+
       return {
         enrolmentId: enrolment.id,
         name: user.name,
         email: user.email,
         invitedAt: enrolment.createdAt,
-        completedLessons: (lessonProgress || []).filter(
-          (row) => row.enrolmentId === enrolment.id && row.completedAt && requiredLessonIds.includes(row.lessonId)
+        source: String(enrolment.source || 'GIFT'),
+        completedLessons: lessonRows.filter(
+          (row) => row.completedAt && requiredLessonIds.has(row.lessonId)
         ).length,
-        requiredLessons: requiredLessonIds.length,
-        completedClips: (clipProgress || []).filter(
-          (row) => row.enrolmentId === enrolment.id && row.completedAt && requiredClipIds.includes(row.clipId)
-        ).length,
-        requiredClips: requiredClipIds.length,
+        requiredLessons: requiredLessonIds.size,
+        completedClips: clipRows.filter((row) => row.completedAt && requiredClipIds.has(row.clipId)).length,
+        requiredClips: requiredClipIds.size,
+        watchedSeconds: moduleStats.reduce((sum, module) => sum + module.watchedSeconds, 0),
         courseCompleted: Boolean(enrolment.completedAt),
+        certificateRequestedAt: enrolment.certificateRequestedAt || null,
+        lastActivityAt: activityTimes.sort().at(-1) || null,
+        modules: moduleStats,
       }
     })
     .filter((learner): learner is GiftedLearner => learner !== null)

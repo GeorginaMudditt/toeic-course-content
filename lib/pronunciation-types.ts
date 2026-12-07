@@ -96,14 +96,29 @@ export type PronunciationCourseView = {
   progress: PronunciationProgressSummary | null
 }
 
+export type GiftedLearnerModuleStats = {
+  moduleId: string
+  title: string
+  completedLessons: number
+  requiredLessons: number
+  completedClips: number
+  requiredClips: number
+  watchedSeconds: number
+}
+
 export type GiftedLearner = {
   enrolmentId: string
   name: string
   email: string
   invitedAt: string
+  source: string
   completedLessons: number
   requiredLessons: number
   completedClips: number
   requiredClips: number
+  watchedSeconds: number
   courseCompleted: boolean
+  certificateRequestedAt: string | null
+  lastActivityAt: string | null
+  modules: GiftedLearnerModuleStats[]
 }
