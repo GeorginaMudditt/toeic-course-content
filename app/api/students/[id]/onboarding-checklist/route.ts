@@ -281,7 +281,7 @@ export async function PATCH(
       status === 'COMPLETED' || status === 'NOT_APPLICABLE' ? now : null
 
     if (
-      status === 'NOT_APPLICABLE' &&
+      (status === 'NOT_APPLICABLE' || status === 'PENDING') &&
       itemDefinition &&
       (isDualDocumentOrNaType(itemDefinition.type) ||
         isDocumentLinkedChecklistType(itemDefinition.type))

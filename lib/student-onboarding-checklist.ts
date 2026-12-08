@@ -99,6 +99,12 @@ export function isTemplatePickUploadType(type: OnboardingChecklistItemType): boo
   return type === 'template-pick-upload'
 }
 
+export function isTemplatePackUploadItem(
+  item: Pick<OnboardingChecklistItemDefinition, 'type' | 'documentSlots'>
+): boolean {
+  return isTemplatePickUploadType(item.type) && Boolean(item.documentSlots?.length)
+}
+
 export function usesChecklistWorkflowState(type: OnboardingChecklistItemType): boolean {
   return isTemplateWorkflowType(type) || isTemplatePickUploadType(type)
 }
@@ -279,6 +285,35 @@ export const STUDENT_ONBOARDING_CHECKLIST_ITEMS: OnboardingChecklistItemDefiniti
     allowedMimeTypes: ['application/pdf'],
   },
   {
+    slug: 'toeic-documents-folder',
+    label: 'Add TOEIC documents folder',
+    type: 'template-pick-upload',
+    documentTitle: 'TOEIC documents',
+    allowNotApplicable: true,
+    notApplicableLabel: 'N/A (not CPF / not needed)',
+    templatePickOptions: [
+      { key: 'english', label: 'English documents' },
+      { key: 'french', label: 'French documents' },
+    ],
+    documentSlots: [
+      {
+        key: 'examinee-handbook',
+        documentTitle: 'TOEIC Examinee Handbook',
+        label: 'Examinee handbook',
+      },
+      {
+        key: 'technical-requirements',
+        documentTitle: 'TOEIC Technical Requirements Handbook',
+        label: 'Technical requirements',
+      },
+      {
+        key: 'remote-proctoring',
+        documentTitle: 'TOEIC User Guide – Remote Proctoring',
+        label: 'Remote proctoring guide',
+      },
+    ],
+  },
+  {
     slug: 'book-toeic-exam',
     label: 'Book TOEIC exam (around the midpoint)',
     type: 'complete-or-na',
@@ -410,7 +445,7 @@ export function mergeChecklistWithRecords(
   return STUDENT_ONBOARDING_CHECKLIST_ITEMS.map((item) => {
     const record = bySlug.get(item.slug)
 
-    if (isDualDocumentOrNaType(item.type)) {
+    if (isDualDocumentOrNaType(item.type) || isTemplatePackUploadItem(item)) {
       const slots = item.documentSlots ?? []
       const linkedDocumentsBySlot: Record<string, LinkedStudentDocument> = {}
 
@@ -424,6 +459,9 @@ export function mergeChecklistWithRecords(
       const uploadedCount = Object.keys(linkedDocumentsBySlot).length
       const allUploaded = slots.length > 0 && uploadedCount === slots.length
       const isNotApplicable = record?.status === 'NOT_APPLICABLE'
+      const workflowState = isTemplatePackUploadItem(item)
+        ? parseTemplateWorkflowState(record?.workflowState)
+        : null
 
       let completedAt: string | null = null
       if (allUploaded) {
@@ -431,16 +469,18 @@ export function mergeChecklistWithRecords(
         completedAt = dates.sort().at(-1) ?? null
       }
 
+      const firstLinked = Object.values(linkedDocumentsBySlot)[0] ?? null
+
       return {
         ...item,
         status: isNotApplicable ? 'NOT_APPLICABLE' : allUploaded ? 'COMPLETED' : 'PENDING',
-        note: null,
-        fileName: null,
-        fileUrl: null,
+        note: firstLinked?.studentNote ?? null,
+        fileName: firstLinked?.fileName ?? null,
+        fileUrl: firstLinked?.fileUrl ?? null,
         completedAt: isNotApplicable ? record?.completedAt ?? null : completedAt,
-        linkedDocument: null,
+        linkedDocument: firstLinked,
         linkedDocumentsBySlot,
-        workflowState: null,
+        workflowState,
       }
     }
 

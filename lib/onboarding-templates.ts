@@ -146,3 +146,79 @@ export const WELCOME_BOOKLET_TEMPLATES: WelcomeBookletTemplate[] = [
 export function getWelcomeBookletTemplate(templateKey: string): WelcomeBookletTemplate | undefined {
   return WELCOME_BOOKLET_TEMPLATES.find((template) => template.key === templateKey)
 }
+
+export type ToeicDocumentPackFile = {
+  slotKey: string
+  documentTitle: string
+  storageBucket: string
+  storagePath: string
+  publishFileName: string
+}
+
+export type ToeicDocumentPack = {
+  key: string
+  label: string
+  files: ToeicDocumentPackFile[]
+}
+
+/** Mid-course CPF pack: three FR or three EN TOEIC PDFs from Supabase Storage. */
+export const TOEIC_DOCUMENT_PACKS: ToeicDocumentPack[] = [
+  {
+    key: 'english',
+    label: 'English documents',
+    files: [
+      {
+        slotKey: 'examinee-handbook',
+        documentTitle: 'TOEIC Examinee Handbook',
+        storageBucket: 'toeic',
+        storagePath: 'onboarding-student-docs/TOEIC-Examinee-Handbook.pdf',
+        publishFileName: 'TOEIC-Examinee-Handbook.pdf',
+      },
+      {
+        slotKey: 'technical-requirements',
+        documentTitle: 'TOEIC Technical Requirements Handbook',
+        storageBucket: 'toeic',
+        storagePath: 'onboarding-student-docs/TOEIC-Technical-Requirements Handbook.pdf',
+        publishFileName: 'TOEIC-Technical-Requirements-Handbook.pdf',
+      },
+      {
+        slotKey: 'remote-proctoring',
+        documentTitle: 'TOEIC User Guide – Remote Proctoring',
+        storageBucket: 'toeic',
+        storagePath: 'onboarding-student-docs/TOEIC-User-Guide-Remote-Proctoring.pdf',
+        publishFileName: 'TOEIC-User-Guide-Remote-Proctoring.pdf',
+      },
+    ],
+  },
+  {
+    key: 'french',
+    label: 'French documents',
+    files: [
+      {
+        slotKey: 'examinee-handbook',
+        documentTitle: 'TOEIC Manuel candidat',
+        storageBucket: 'toeic',
+        storagePath: 'onboarding-student-docs/TOEIC_Manuel-Candidat.pdf',
+        publishFileName: 'TOEIC-Manuel-Candidat.pdf',
+      },
+      {
+        slotKey: 'technical-requirements',
+        documentTitle: 'TOEIC Manuel prérequis',
+        storageBucket: 'toeic',
+        storagePath: 'onboarding-student-docs/TOEIC-Manuel-prerequis.pdf',
+        publishFileName: 'TOEIC-Manuel-prerequis.pdf',
+      },
+      {
+        slotKey: 'remote-proctoring',
+        documentTitle: 'TOEIC Mode d’emploi – Surveillance à distance',
+        storageBucket: 'toeic',
+        storagePath: 'onboarding-student-docs/TOEIC-mode-demploi- Surveillance-distance.pdf',
+        publishFileName: 'TOEIC-Mode-demploi-Surveillance-distance.pdf',
+      },
+    ],
+  },
+]
+
+export function getToeicDocumentPack(templateKey: string): ToeicDocumentPack | undefined {
+  return TOEIC_DOCUMENT_PACKS.find((pack) => pack.key === templateKey)
+}

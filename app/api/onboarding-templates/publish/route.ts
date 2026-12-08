@@ -3,9 +3,15 @@ import { getServerSession } from 'next-auth'
 import { authOptions } from '@/lib/auth'
 import { supabaseServer } from '@/lib/supabase'
 import { randomUUID } from 'crypto'
-import { getWelcomeBookletTemplate } from '@/lib/onboarding-templates'
+import {
+  getToeicDocumentPack,
+  getWelcomeBookletTemplate,
+  type ToeicDocumentPackFile,
+  type WelcomeBookletTemplate,
+} from '@/lib/onboarding-templates'
 import {
   getChecklistItemDefinition,
+  isTemplatePackUploadItem,
   isTemplatePickUploadType,
   mergeChecklistWithRecords,
   type OnboardingChecklistItemRecord,
@@ -13,7 +19,7 @@ import {
 import { loadLinkedChecklistDocuments } from '@/lib/load-student-onboarding-checklist'
 import { isMissingWorkflowStateColumn } from '@/lib/student-document-checklist'
 
-async function deleteExistingWelcomeBooklet(studentId: string, checklistItemSlug: string) {
+async function deleteExistingPublishedDocuments(studentId: string, checklistItemSlug: string) {
   const { data: existing } = await supabaseServer
     .from('StudentDocument')
     .select('id, fileUrl')
@@ -31,6 +37,84 @@ async function deleteExistingWelcomeBooklet(studentId: string, checklistItemSlug
 
     await supabaseServer.from('StudentDocument').delete().eq('id', document.id)
   }
+}
+
+async function publishOnePdf(input: {
+  studentId: string
+  teacherId: string
+  checklistItemSlug: string
+  documentTitle: string
+  storageBucket: string
+  storagePath: string
+  publishFileName: string
+  studentNote: string | null
+  now: string
+}) {
+  const { data: fileBlob, error: downloadError } = await supabaseServer.storage
+    .from(input.storageBucket)
+    .download(input.storagePath)
+
+  if (downloadError || !fileBlob) {
+    console.error('Error downloading onboarding template:', downloadError)
+    return {
+      error: `Template PDF not found (${input.storageBucket}/${input.storagePath}).`,
+      status: 404 as const,
+    }
+  }
+
+  const fileBuffer = Buffer.from(await fileBlob.arrayBuffer())
+  const timestamp = Date.now()
+  const random = Math.random().toString(36).substring(2, 9)
+  const sanitizedName = input.publishFileName.replace(/[^a-zA-Z0-9.-]/g, '_')
+  const destPath = `student-docs/${input.studentId}/${timestamp}-${random}-${sanitizedName}`
+
+  const { error: uploadError } = await supabaseServer.storage.from('resources').upload(destPath, fileBuffer, {
+    contentType: 'application/pdf',
+    upsert: false,
+  })
+
+  if (uploadError) {
+    console.error('Error uploading onboarding template for student:', uploadError)
+    return { error: 'Failed to publish document', status: 500 as const }
+  }
+
+  const expiresIn = 365 * 24 * 60 * 60
+  const { data: signedUrlData, error: signedUrlError } = await supabaseServer.storage
+    .from('resources')
+    .createSignedUrl(destPath, expiresIn)
+
+  if (signedUrlError || !signedUrlData?.signedUrl) {
+    await supabaseServer.storage.from('resources').remove([destPath])
+    return { error: 'Failed to prepare published document', status: 500 as const }
+  }
+
+  const insertPayload: Record<string, unknown> = {
+    id: randomUUID(),
+    studentId: input.studentId,
+    title: input.documentTitle,
+    fileName: input.publishFileName,
+    fileUrl: signedUrlData.signedUrl,
+    fileSize: fileBuffer.byteLength,
+    mimeType: 'application/pdf',
+    uploadedBy: input.teacherId,
+    checklistItemSlug: input.checklistItemSlug,
+    createdAt: input.now,
+    updatedAt: input.now,
+  }
+
+  if (input.studentNote) {
+    insertPayload.studentNote = input.studentNote
+  }
+
+  const { error: insertError } = await supabaseServer.from('StudentDocument').insert(insertPayload)
+
+  if (insertError) {
+    console.error('Error saving published document:', insertError)
+    await supabaseServer.storage.from('resources').remove([destPath])
+    return { error: 'Failed to save document record', status: 500 as const }
+  }
+
+  return { ok: true as const }
 }
 
 export async function POST(request: NextRequest) {
@@ -61,9 +145,16 @@ export async function POST(request: NextRequest) {
     }
 
     const option = checklistItem.templatePickOptions?.find((entry) => entry.key === templateKey)
-    const template = checklistItemSlug === 'welcome-booklet' ? getWelcomeBookletTemplate(templateKey) : null
+    if (!option) {
+      return NextResponse.json({ error: 'Invalid template option' }, { status: 400 })
+    }
 
-    if (!option || !template) {
+    const welcomeTemplate =
+      checklistItemSlug === 'welcome-booklet' ? getWelcomeBookletTemplate(templateKey) : null
+    const toeicPack =
+      checklistItemSlug === 'toeic-documents-folder' ? getToeicDocumentPack(templateKey) : null
+
+    if (!welcomeTemplate && !toeicPack) {
       return NextResponse.json({ error: 'Invalid template option' }, { status: 400 })
     }
 
@@ -91,82 +182,45 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'Student not found' }, { status: 404 })
     }
 
-    const { data: fileBlob, error: downloadError } = await supabaseServer.storage
-      .from(template.storageBucket)
-      .download(template.storagePath)
-
-    if (downloadError || !fileBlob) {
-      console.error('Error downloading welcome booklet template:', downloadError)
-      return NextResponse.json(
-        {
-          error: `Template PDF not found (${template.storageBucket}/${template.storagePath}).`,
-        },
-        { status: 404 }
-      )
-    }
-
-    const fileBuffer = Buffer.from(await fileBlob.arrayBuffer())
-    const timestamp = Date.now()
-    const random = Math.random().toString(36).substring(2, 9)
-    const sanitizedName = template.publishFileName.replace(/[^a-zA-Z0-9.-]/g, '_')
-    const destPath = `student-docs/${studentId}/${timestamp}-${random}-${sanitizedName}`
-
-    const { error: uploadError } = await supabaseServer.storage
-      .from('resources')
-      .upload(destPath, fileBuffer, {
-        contentType: 'application/pdf',
-        upsert: false,
-      })
-
-    if (uploadError) {
-      console.error('Error uploading welcome booklet for student:', uploadError)
-      return NextResponse.json({ error: 'Failed to publish welcome booklet' }, { status: 500 })
-    }
-
-    await deleteExistingWelcomeBooklet(studentId, checklistItemSlug)
-
-    const expiresIn = 365 * 24 * 60 * 60
-    const { data: signedUrlData, error: signedUrlError } = await supabaseServer.storage
-      .from('resources')
-      .createSignedUrl(destPath, expiresIn)
-
-    if (signedUrlError || !signedUrlData?.signedUrl) {
-      return NextResponse.json({ error: 'Failed to prepare published document' }, { status: 500 })
-    }
+    await deleteExistingPublishedDocuments(studentId, checklistItemSlug)
 
     const now = new Date().toISOString()
-    const documentId = randomUUID()
-    const documentTitle = checklistItem.documentTitle || 'Welcome booklet'
+    const filesToPublish: Array<WelcomeBookletTemplate | ToeicDocumentPackFile> = toeicPack
+      ? toeicPack.files
+      : welcomeTemplate
+        ? [
+            {
+              ...welcomeTemplate,
+              documentTitle: checklistItem.documentTitle || 'Welcome booklet',
+            },
+          ]
+        : []
 
-    const insertPayload: Record<string, unknown> = {
-      id: documentId,
-      studentId,
-      title: documentTitle,
-      fileName: template.publishFileName,
-      fileUrl: signedUrlData.signedUrl,
-      fileSize: fileBuffer.byteLength,
-      mimeType: 'application/pdf',
-      uploadedBy: session.user.id,
-      checklistItemSlug,
-      createdAt: now,
-      updatedAt: now,
-    }
-
-    if (preservedStudentNote) {
-      insertPayload.studentNote = preservedStudentNote
-    }
-
-    const { error: insertError } = await supabaseServer.from('StudentDocument').insert(insertPayload)
-
-    if (insertError) {
-      console.error('Error saving welcome booklet document:', insertError)
-      await supabaseServer.storage.from('resources').remove([destPath])
-      return NextResponse.json({ error: 'Failed to save document record' }, { status: 500 })
+    for (const file of filesToPublish) {
+      const documentTitle =
+        'documentTitle' in file && typeof file.documentTitle === 'string'
+          ? file.documentTitle
+          : checklistItem.documentTitle || option.label
+      const result = await publishOnePdf({
+        studentId,
+        teacherId: session.user.id,
+        checklistItemSlug,
+        documentTitle,
+        storageBucket: file.storageBucket,
+        storagePath: file.storagePath,
+        publishFileName: file.publishFileName,
+        studentNote: preservedStudentNote,
+        now,
+      })
+      if ('error' in result) {
+        await deleteExistingPublishedDocuments(studentId, checklistItemSlug)
+        return NextResponse.json({ error: result.error }, { status: result.status })
+      }
     }
 
     const workflowState = {
-      selectedVariant: template.key,
-      selectedVariantLabel: template.label,
+      selectedVariant: option.key,
+      selectedVariantLabel: option.label,
     }
 
     const { data: existingWorkflow } = await supabaseServer
@@ -189,7 +243,7 @@ export async function POST(request: NextRequest) {
         .eq('id', existingWorkflow.id)
 
       if (workflowError && !isMissingWorkflowStateColumn(workflowError)) {
-        console.error('Error updating welcome booklet workflow:', workflowError)
+        console.error('Error updating publish workflow:', workflowError)
       }
     } else {
       const { error: workflowError } = await supabaseServer
@@ -208,7 +262,7 @@ export async function POST(request: NextRequest) {
         })
 
       if (workflowError && !isMissingWorkflowStateColumn(workflowError)) {
-        console.error('Error creating welcome booklet workflow:', workflowError)
+        console.error('Error creating publish workflow:', workflowError)
       }
     }
 
@@ -224,7 +278,11 @@ export async function POST(request: NextRequest) {
     )
     const item = items.find((entry) => entry.slug === checklistItemSlug)
 
-    return NextResponse.json({ success: true, item })
+    return NextResponse.json({
+      success: true,
+      item,
+      pack: Boolean(isTemplatePackUploadItem(checklistItem)),
+    })
   } catch (error) {
     console.error('Error in POST /api/onboarding-templates/publish:', error)
     return NextResponse.json({ error: 'Failed to publish template' }, { status: 500 })

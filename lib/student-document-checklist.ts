@@ -1,8 +1,10 @@
+import { TOEIC_DOCUMENT_PACKS } from '@/lib/onboarding-templates'
 import {
   getChecklistItemDefinition,
   getLinkedDocumentMapKey,
   isDocumentLinkedChecklistType,
   isDualDocumentOrNaType,
+  isTemplatePackUploadItem,
   STUDENT_ONBOARDING_CHECKLIST_ITEMS,
 } from '@/lib/student-onboarding-checklist'
 
@@ -43,7 +45,7 @@ export function getChecklistSlugAndSlotForDocumentTitle(
   title: string
 ): { slug: string; slotKey: string } | undefined {
   for (const entry of STUDENT_ONBOARDING_CHECKLIST_ITEMS) {
-    if (isDualDocumentOrNaType(entry.type)) {
+    if (isDualDocumentOrNaType(entry.type) || isTemplatePackUploadItem(entry)) {
       const slot = entry.documentSlots?.find((documentSlot) => documentSlot.documentTitle === title)
       if (slot) {
         return { slug: entry.slug, slotKey: slot.key }
@@ -53,6 +55,13 @@ export function getChecklistSlugAndSlotForDocumentTitle(
 
     if (isDocumentLinkedChecklistType(entry.type) && entry.documentTitle === title) {
       return { slug: entry.slug, slotKey: '' }
+    }
+  }
+
+  for (const pack of TOEIC_DOCUMENT_PACKS) {
+    const file = pack.files.find((entry) => entry.documentTitle === title)
+    if (file) {
+      return { slug: 'toeic-documents-folder', slotKey: file.slotKey }
     }
   }
 
