@@ -1,0 +1,396 @@
+<!-- Harry Potter Wordsearch -->
+<style>
+  .hp-ws-wrap {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 20px;
+    font-family: Arial, sans-serif;
+    line-height: 1.45;
+    color: #333;
+  }
+
+  .hp-ws-header {
+    border: 1px solid #cfd6df;
+    background: linear-gradient(to bottom, #ffffff, #f6f8fb);
+    border-radius: 8px;
+    padding: 12px 14px;
+    text-align: center;
+    margin-bottom: 18px;
+  }
+
+  .hp-ws-panel {
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    background: #fbfcfe;
+    padding: 12px 14px;
+    touch-action: none;
+    user-select: none;
+  }
+
+  .hp-ws-panel h2 {
+    color: #1e3a8a;
+    margin: 0 0 8px;
+    font-size: 22px;
+  }
+
+  .hp-ws-note {
+    margin: 0 0 12px;
+    font-size: 16px;
+  }
+
+  .hp-ws-status {
+    margin: 0 0 12px;
+    font-size: 15px;
+    font-weight: 700;
+    color: #38438f;
+  }
+
+  .hp-ws-scroll {
+    overflow-x: auto;
+  }
+
+  .hp-ws-grid {
+    width: auto;
+    margin: 0 auto;
+    border-collapse: collapse;
+    touch-action: none;
+    user-select: none;
+  }
+
+  .hp-ws-grid td {
+    border: 1px solid #111827;
+    padding: 0;
+    width: 2.15em;
+    height: 2.15em;
+    background: #fff;
+  }
+
+  .hp-ws-cell {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.15em;
+    height: 2.15em;
+    border: 0;
+    padding: 0;
+    background: transparent;
+    color: #111827;
+    font: 700 16px/1 Arial, sans-serif;
+    cursor: pointer;
+  }
+
+  .hp-ws-cell.is-pending {
+    background: #fde68a;
+  }
+
+  .hp-ws-cell.is-found {
+    background: #86efac;
+  }
+
+  .hp-ws-words {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px 18px;
+    margin-top: 16px;
+  }
+
+  .hp-ws-words ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .hp-ws-word {
+    margin: 0 0 6px;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+
+  .hp-ws-word.is-found {
+    color: #166534;
+    text-decoration: line-through;
+  }
+
+  .hp-ws-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 16px;
+  }
+
+  .hp-ws-actions button {
+    border: 0;
+    border-radius: 6px;
+    background: #38438f;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    padding: 8px 12px;
+    cursor: pointer;
+  }
+
+  .hp-ws-actions button.hp-ws-secondary {
+    background: #fff;
+    color: #38438f;
+    border: 1px solid #38438f;
+  }
+
+  @media (max-width: 640px) {
+    .hp-ws-words {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .hp-ws-cell,
+    .hp-ws-grid td {
+      width: 1.7em;
+      height: 1.7em;
+      font-size: 14px;
+    }
+  }
+
+  @media print {
+    .hp-ws-actions {
+      display: none;
+    }
+  }
+</style>
+
+<div class="hp-ws-wrap">
+  <div class="hp-ws-header">
+    <div style="display: inline-block; margin-bottom: 6px;">
+      <img src="/brizzle-logo.png" alt="Brizzle Logo" style="width: 45px; height: 45px; object-fit: contain;" />
+    </div>
+    <h1 style="font-size: 30px; line-height: 1.2; margin: 0 0 4px; color: #0f172a;">Harry Potter Wordsearch</h1>
+    <h2 style="font-size: 22px; margin: 0; font-weight: 700; color: #1e3a8a;">Everyday English</h2>
+  </div>
+
+  <div class="hp-ws-panel" data-wordsearch>
+    <h2>Find the characters</h2>
+    <p class="hp-ws-note">Find these characters from the Harry Potter books. Words can read up, down, across, backwards and diagonally. Drag across the letters in a straight line, or click the first letter and then the last letter.</p>
+    <p class="hp-ws-status" data-wordsearch-status>23 names to find</p>
+    <div class="hp-ws-scroll">
+      <table class="hp-ws-grid" aria-label="Word search grid">
+        <tbody>
+          <tr>
+            <td><button type="button" class="hp-ws-cell" data-ws-cell data-r="0" data-c="0" data-letter="S" aria-label="Row 1, column 1, S">S</button></td>
+            <td><button type="button" class="hp-ws-cell" data-ws-cell data-r="0" data-c="1" data-letter="E" aria-label="Row 1, column 2, E">E</button></td>
+            <td><button type="button" class="hp-ws-cell" data-ws-cell data-r="0" data-c="2" data-letter="V" aria-label="Row 1, column 3, V">V</button></td>
+            <td><button type="button" class="hp-ws-cell" data-ws-cell data-r="0" data-c="3" data-letter="E" aria-label="Row 1, column 4, E">E</button></td>
+            <td><button type="button" class="hp-ws-cell" data-ws-cell data-r="0" data-c="4" data-letter="R" aria-label="Row 1, column 5, R">R</button></td>
+            <td><button type="button" class="hp-ws-cell" data-ws-cell data-r="0" data-c="5" data-letter="U" aria-label="Row 1, column 6, U">U</button></td>
+            <td><button type="button" class="hp-ws-cell" data-ws-cell data-r="0" data-c="6" data-letter="S" aria-label="Row 1, column 7, S">S</button></td>
+            <td><button type="button" class="hp-ws-cell" data-ws-cell data-r="0" data-c="7" data-letter="S" aria-label="Row 1, column 8, S">S</button></td>
+            <td><button type="button" class="hp-ws-cell" data-ws-cell data-r="0" data-c="8" data-letter="N" aria-label="Row 1, column 9, N">N</button></td>
+            <td><button type="button" class="hp-ws-cell" data-ws-cell data-r="0" data-c="9" data-letter="A" aria-label="Row 1, column 10, A">A</button></td>
+            <td><button type="button" class="hp-ws-cell" data-ws-cell data-r="0" data-c="10" data-letter="P" aria-label="Row 1, column 11, P">P</button></td>
+            <td><button type="button" class="hp-ws-cell" data-ws-cell data-r="0" data-c="11" data-letter="E" aria-label="Row 1, column 12, E">E</button></td>
+          </tr>
+          <tr>
+            <td><button type="button" class="hp-ws-cell" data-ws-cell data-r="1" data-c="0" data-letter="H" aria-label="Row 2, column 1, H">H</button></td>
+            <td><button type="button" class="hp-ws-cell" data-ws-cell data-r="1" data-c="1" data-letter="I" aria-label="Row 2, column 2, I">I</button></td>
+            <td><button type="button" class="hp-ws-cell" data-ws-cell data-r="1" data-c="2" data-letter="F" aria-label="Row 2, column 3, F">F</button></td>
+            <td><button type="button" class="hp-ws-cell" data-ws-cell data-r="1" data-c="3" data-letter="O" aria-label="Row 2, column 4, O">O</button></td>
+            <td><button type="button" class="hp-ws-cell" data-ws-cell data-r="1" data-c="4" data-letter="A" aria-label="Row 2, column 5, A">A</button></td>
+            <td><button type="button" class="hp-ws-cell" data-ws-cell data-r="1" data-c="5" data-letter="L" aria-label="Row 2, column 6, L">L</button></td>
+            <td><button type="button" class="hp-ws-cell" data-ws-cell data-r="1" data-c="6" data-letter="E" aria-label="Row 2, column 7, E">E</button></td>
+            <td><button type="button" class="hp-ws-cell" data-ws-cell data-r="1" data-c="7" data-letter="B" aria-label="Row 2, column 8, B">B</button></td>
+            <td><button type="button" class="hp-ws-cell" data-ws-cell data-r="1" data-c="8" data-letter="E" aria-label="Row 2, column 9, E">E</button></td>
+            <td><button type="button" class="hp-ws-cell" data-ws-cell data-r="1" data-c="9" data-letter="C" aria-label="Row 2, column 10, C">C</button></td>
+            <td><button type="button" class="hp-ws-cell" data-ws-cell data-r="1" data-c="10" data-letter="L" aria-label="Row 2, column 11, L">L</button></td>
+            <td><button type="button" class="hp-ws-cell" data-ws-cell data-r="1" data-c="11" data-letter="R" aria-label="Row 2, column 12, R">R</button></td>
+          </tr>
+          <tr>
+            <td><button type="button" class="hp-ws-cell" data-ws-cell data-r="2" data-c="0" data-letter="A" aria-label="Row 3, column 1, A">A</button></td>
+            <td><button type="button" class="hp-ws-cell" data-ws-cell data-r="2" data-c="1" data-letter="D" aria-label="Row 3, column 2, D">D</button></td>
+            <td><button type="button" class="hp-ws-cell" data-ws-cell data-r="2" data-c="2" data-letter="R" aria-label="Row 3, column 3, R">R</button></td>
+            <td><button type="button" class="hp-ws-cell" data-ws-cell data-r="2" data-c="3" data-letter="D" aria-label="Row 3, column 4, D">D</button></td>
+            <td><button type="button" class="hp-ws-cell" data-ws-cell data-r="2" data-c="4" data-letter="L" aria-label="Row 3, column 5, L">L</button></td>
+            <td><button type="button" class="hp-ws-cell" data-ws-cell data-r="2" data-c="5" data-letter="V" aria-label="Row 3, column 6, V">V</button></td>
+            <td><button type="button" class="hp-ws-cell" data-ws-cell data-r="2" data-c="6" data-letter="U" aria-label="Row 3, column 7, U">U</button></td>
+            <td><button type="button" class="hp-ws-cell" data-ws-cell data-r="2" data-c="7" data-letter="N" aria-label="Row 3, column 8, N">N</button></td>
+            <td><button type="button" class="hp-ws-cell" data-ws-cell data-r="2" data-c="8" data-letter="E" aria-label="Row 3, column 9, E">E</button></td>
+            <td><button type="button" class="hp-ws-cell" data-ws-cell data-r="2" data-c="9" data-letter="D" aria-label="Row 3, column 10, D">D</button></td>
+            <td><button type="button" class="hp-ws-cell" data-ws-cell data-r="2" data-c="10" data-letter="H" aria-label="Row 3, column 11, H">H</button></td>
+            <td><button type="button" class="hp-ws-cell" data-ws-cell data-r="2" data-c="11" data-letter="O" aria-label="Row 3, column 12, O">O</button></td>
+          </tr>
+          <tr>
+            <td><button type="button" class="hp-ws-cell" data-ws-cell data-r="3" data-c="0" data-letter="R" aria-label="Row 4, column 1, R">R</button></td>
+            <td><button type="button" class="hp-ws-cell" data-ws-cell data-r="3" data-c="1" data-letter="U" aria-label="Row 4, column 2, U">U</button></td>
+            <td><button type="button" class="hp-ws-cell" data-ws-cell data-r="3" data-c="2" data-letter="E" aria-label="Row 4, column 3, E">E</button></td>
+            <td><button type="button" class="hp-ws-cell" data-ws-cell data-r="3" data-c="3" data-letter="I" aria-label="Row 4, column 4, I">I</button></td>
+            <td><button type="button" class="hp-ws-cell" data-ws-cell data-r="3" data-c="4" data-letter="E" aria-label="Row 4, column 5, E">E</button></td>
+            <td><button type="button" class="hp-ws-cell" data-ws-cell data-r="3" data-c="5" data-letter="D" aria-label="Row 4, column 6, D">D</button></td>
+            <td><button type="button" class="hp-ws-cell" data-ws-cell data-r="3" data-c="6" data-letter="O" aria-label="Row 4, column 7, O">O</button></td>
+            <td><button type="button" class="hp-ws-cell" data-ws-cell data-r="3" data-c="7" data-letter="N" aria-label="Row 4, column 8, N">N</button></td>
+            <td><button type="button" class="hp-ws-cell" data-ws-cell data-r="3" data-c="8" data-letter="D" aria-label="Row 4, column 9, D">D</button></td>
+            <td><button type="button" class="hp-ws-cell" data-ws-cell data-r="3" data-c="9" data-letter="O" aria-label="Row 4, column 10, O">O</button></td>
+            <td><button type="button" class="hp-ws-cell" data-ws-cell data-r="3" data-c="10" data-letter="A" aria-label="Row 4, column 11, A">A</button></td>
+            <td><button type="button" class="hp-ws-cell" data-ws-cell data-r="3" data-c="11" data-letter="D" aria-label="Row 4, column 12, D">D</button></td>
+          </tr>
+          <tr>
+            <td><button type="button" class="hp-ws-cell" data-ws-cell data-r="4" data-c="0" data-letter="R" aria-label="Row 5, column 1, R">R</button></td>
+            <td><button type="button" class="hp-ws-cell" data-ws-cell data-r="4" data-c="1" data-letter="D" aria-label="Row 5, column 2, D">D</button></td>
+            <td><button type="button" class="hp-ws-cell" data-ws-cell data-r="4" data-c="2" data-letter="D" aria-label="Row 5, column 3, D">D</button></td>
+            <td><button type="button" class="hp-ws-cell" data-ws-cell data-r="4" data-c="3" data-letter="E" aria-label="Row 5, column 4, E">E</button></td>
+            <td><button type="button" class="hp-ws-cell" data-ws-cell data-r="4" data-c="4" data-letter="U" aria-label="Row 5, column 5, U">U</button></td>
+            <td><button type="button" class="hp-ws-cell" data-ws-cell data-r="4" data-c="5" data-letter="I" aria-label="Row 5, column 6, I">I</button></td>
+            <td><button type="button" class="hp-ws-cell" data-ws-cell data-r="4" data-c="6" data-letter="E" aria-label="Row 5, column 7, E">E</button></td>
+            <td><button type="button" class="hp-ws-cell" data-ws-cell data-r="4" data-c="7" data-letter="I" aria-label="Row 5, column 8, I">I</button></td>
+            <td><button type="button" class="hp-ws-cell" data-ws-cell data-r="4" data-c="8" data-letter="A" aria-label="Row 5, column 9, A">A</button></td>
+            <td><button type="button" class="hp-ws-cell" data-ws-cell data-r="4" data-c="9" data-letter="B" aria-label="Row 5, column 10, B">B</button></td>
+            <td><button type="button" class="hp-ws-cell" data-ws-cell data-r="4" data-c="10" data-letter="G" aria-label="Row 5, column 11, G">G</button></td>
+            <td><button type="button" class="hp-ws-cell" data-ws-cell data-r="4" data-c="11" data-letter="E" aria-label="Row 5, column 12, E">E</button></td>
+          </tr>
+          <tr>
+            <td><button type="button" class="hp-ws-cell" data-ws-cell data-r="5" data-c="0" data-letter="Y" aria-label="Row 6, column 1, Y">Y</button></td>
+            <td><button type="button" class="hp-ws-cell" data-ws-cell data-r="5" data-c="1" data-letter="L" aria-label="Row 6, column 2, L">L</button></td>
+            <td><button type="button" class="hp-ws-cell" data-ws-cell data-r="5" data-c="2" data-letter="P" aria-label="Row 6, column 3, P">P</button></td>
+            <td><button type="button" class="hp-ws-cell" data-ws-cell data-r="5" data-c="3" data-letter="F" aria-label="Row 6, column 4, F">F</button></td>
+            <td><button type="button" class="hp-ws-cell" data-ws-cell data-r="5" data-c="4" data-letter="M" aria-label="Row 6, column 5, M">M</button></td>
+            <td><button type="button" class="hp-ws-cell" data-ws-cell data-r="5" data-c="5" data-letter="S" aria-label="Row 6, column 6, S">S</button></td>
+            <td><button type="button" class="hp-ws-cell" data-ws-cell data-r="5" data-c="6" data-letter="R" aria-label="Row 6, column 7, R">R</button></td>
+            <td><button type="button" class="hp-ws-cell" data-ws-cell data-r="5" data-c="7" data-letter="M" aria-label="Row 6, column 8, M">M</button></td>
+            <td><button type="button" class="hp-ws-cell" data-ws-cell data-r="5" data-c="8" data-letter="G" aria-label="Row 6, column 9, G">G</button></td>
+            <td><button type="button" class="hp-ws-cell" data-ws-cell data-r="5" data-c="9" data-letter="B" aria-label="Row 6, column 10, B">B</button></td>
+            <td><button type="button" class="hp-ws-cell" data-ws-cell data-r="5" data-c="10" data-letter="R" aria-label="Row 6, column 11, R">R</button></td>
+            <td><button type="button" class="hp-ws-cell" data-ws-cell data-r="5" data-c="11" data-letter="L" aria-label="Row 6, column 12, L">L</button></td>
+          </tr>
+          <tr>
+            <td><button type="button" class="hp-ws-cell" data-ws-cell data-r="6" data-c="0" data-letter="P" aria-label="Row 7, column 1, P">P</button></td>
+            <td><button type="button" class="hp-ws-cell" data-ws-cell data-r="6" data-c="1" data-letter="E" aria-label="Row 7, column 2, E">E</button></td>
+            <td><button type="button" class="hp-ws-cell" data-ws-cell data-r="6" data-c="2" data-letter="K" aria-label="Row 7, column 3, K">K</button></td>
+            <td><button type="button" class="hp-ws-cell" data-ws-cell data-r="6" data-c="3" data-letter="R" aria-label="Row 7, column 4, R">R</button></td>
+            <td><button type="button" class="hp-ws-cell" data-ws-cell data-r="6" data-c="4" data-letter="U" aria-label="Row 7, column 5, U">U</button></td>
+            <td><button type="button" class="hp-ws-cell" data-ws-cell data-r="6" data-c="5" data-letter="M" aria-label="Row 7, column 6, M">M</button></td>
+            <td><button type="button" class="hp-ws-cell" data-ws-cell data-r="6" data-c="6" data-letter="B" aria-label="Row 7, column 7, B">B</button></td>
+            <td><button type="button" class="hp-ws-cell" data-ws-cell data-r="6" data-c="7" data-letter="E" aria-label="Row 7, column 8, E">E</button></td>
+            <td><button type="button" class="hp-ws-cell" data-ws-cell data-r="6" data-c="8" data-letter="O" aria-label="Row 7, column 9, O">O</button></td>
+            <td><button type="button" class="hp-ws-cell" data-ws-cell data-r="6" data-c="9" data-letter="Y" aria-label="Row 7, column 10, Y">Y</button></td>
+            <td><button type="button" class="hp-ws-cell" data-ws-cell data-r="6" data-c="10" data-letter="I" aria-label="Row 7, column 11, I">I</button></td>
+            <td><button type="button" class="hp-ws-cell" data-ws-cell data-r="6" data-c="11" data-letter="B" aria-label="Row 7, column 12, B">B</button></td>
+          </tr>
+          <tr>
+            <td><button type="button" class="hp-ws-cell" data-ws-cell data-r="7" data-c="0" data-letter="O" aria-label="Row 8, column 1, O">O</button></td>
+            <td><button type="button" class="hp-ws-cell" data-ws-cell data-r="7" data-c="1" data-letter="Y" aria-label="Row 8, column 2, Y">Y</button></td>
+            <td><button type="button" class="hp-ws-cell" data-ws-cell data-r="7" data-c="2" data-letter="E" aria-label="Row 8, column 3, E">E</button></td>
+            <td><button type="button" class="hp-ws-cell" data-ws-cell data-r="7" data-c="3" data-letter="H" aria-label="Row 8, column 4, H">H</button></td>
+            <td><button type="button" class="hp-ws-cell" data-ws-cell data-r="7" data-c="4" data-letter="O" aria-label="Row 8, column 5, O">O</button></td>
+            <td><button type="button" class="hp-ws-cell" data-ws-cell data-r="7" data-c="5" data-letter="I" aria-label="Row 8, column 6, I">I</button></td>
+            <td><button type="button" class="hp-ws-cell" data-ws-cell data-r="7" data-c="6" data-letter="J" aria-label="Row 8, column 7, J">J</button></td>
+            <td><button type="button" class="hp-ws-cell" data-ws-cell data-r="7" data-c="7" data-letter="L" aria-label="Row 8, column 8, L">L</button></td>
+            <td><button type="button" class="hp-ws-cell" data-ws-cell data-r="7" data-c="8" data-letter="M" aria-label="Row 8, column 9, M">M</button></td>
+            <td><button type="button" class="hp-ws-cell" data-ws-cell data-r="7" data-c="9" data-letter="R" aria-label="Row 8, column 10, R">R</button></td>
+            <td><button type="button" class="hp-ws-cell" data-ws-cell data-r="7" data-c="10" data-letter="D" aria-label="Row 8, column 11, D">D</button></td>
+            <td><button type="button" class="hp-ws-cell" data-ws-cell data-r="7" data-c="11" data-letter="M" aria-label="Row 8, column 12, M">M</button></td>
+          </tr>
+          <tr>
+            <td><button type="button" class="hp-ws-cell" data-ws-cell data-r="8" data-c="0" data-letter="T" aria-label="Row 9, column 1, T">T</button></td>
+            <td><button type="button" class="hp-ws-cell" data-ws-cell data-r="8" data-c="1" data-letter="H" aria-label="Row 9, column 2, H">H</button></td>
+            <td><button type="button" class="hp-ws-cell" data-ws-cell data-r="8" data-c="2" data-letter="K" aria-label="Row 9, column 3, K">K</button></td>
+            <td><button type="button" class="hp-ws-cell" data-ws-cell data-r="8" data-c="3" data-letter="T" aria-label="Row 9, column 4, T">T</button></td>
+            <td><button type="button" class="hp-ws-cell" data-ws-cell data-r="8" data-c="4" data-letter="O" aria-label="Row 9, column 5, O">O</button></td>
+            <td><button type="button" class="hp-ws-cell" data-ws-cell data-r="8" data-c="5" data-letter="N" aria-label="Row 9, column 6, N">N</button></td>
+            <td><button type="button" class="hp-ws-cell" data-ws-cell data-r="8" data-c="6" data-letter="K" aria-label="Row 9, column 7, K">K</button></td>
+            <td><button type="button" class="hp-ws-cell" data-ws-cell data-r="8" data-c="7" data-letter="S" aria-label="Row 9, column 8, S">S</button></td>
+            <td><button type="button" class="hp-ws-cell" data-ws-cell data-r="8" data-c="8" data-letter="A" aria-label="Row 9, column 9, A">A</button></td>
+            <td><button type="button" class="hp-ws-cell" data-ws-cell data-r="8" data-c="9" data-letter="U" aria-label="Row 9, column 10, U">U</button></td>
+            <td><button type="button" class="hp-ws-cell" data-ws-cell data-r="8" data-c="10" data-letter="T" aria-label="Row 9, column 11, T">T</button></td>
+            <td><button type="button" class="hp-ws-cell" data-ws-cell data-r="8" data-c="11" data-letter="U" aria-label="Row 9, column 12, U">U</button></td>
+          </tr>
+          <tr>
+            <td><button type="button" class="hp-ws-cell" data-ws-cell data-r="9" data-c="0" data-letter="T" aria-label="Row 10, column 1, T">T</button></td>
+            <td><button type="button" class="hp-ws-cell" data-ws-cell data-r="9" data-c="1" data-letter="N" aria-label="Row 10, column 2, N">N</button></td>
+            <td><button type="button" class="hp-ws-cell" data-ws-cell data-r="9" data-c="2" data-letter="E" aria-label="Row 10, column 3, E">E</button></td>
+            <td><button type="button" class="hp-ws-cell" data-ws-cell data-r="9" data-c="3" data-letter="V" aria-label="Row 10, column 4, V">V</button></td>
+            <td><button type="button" class="hp-ws-cell" data-ws-cell data-r="9" data-c="4" data-letter="I" aria-label="Row 10, column 5, I">I</button></td>
+            <td><button type="button" class="hp-ws-cell" data-ws-cell data-r="9" data-c="5" data-letter="L" aria-label="Row 10, column 6, L">L</button></td>
+            <td><button type="button" class="hp-ws-cell" data-ws-cell data-r="9" data-c="6" data-letter="L" aria-label="Row 10, column 7, L">L</button></td>
+            <td><button type="button" class="hp-ws-cell" data-ws-cell data-r="9" data-c="7" data-letter="E" aria-label="Row 10, column 8, E">E</button></td>
+            <td><button type="button" class="hp-ws-cell" data-ws-cell data-r="9" data-c="8" data-letter="L" aria-label="Row 10, column 9, L">L</button></td>
+            <td><button type="button" class="hp-ws-cell" data-ws-cell data-r="9" data-c="9" data-letter="C" aria-label="Row 10, column 10, C">C</button></td>
+            <td><button type="button" class="hp-ws-cell" data-ws-cell data-r="9" data-c="10" data-letter="S" aria-label="Row 10, column 11, S">S</button></td>
+            <td><button type="button" class="hp-ws-cell" data-ws-cell data-r="9" data-c="11" data-letter="D" aria-label="Row 10, column 12, D">D</button></td>
+          </tr>
+          <tr>
+            <td><button type="button" class="hp-ws-cell" data-ws-cell data-r="10" data-c="0" data-letter="E" aria-label="Row 11, column 1, E">E</button></td>
+            <td><button type="button" class="hp-ws-cell" data-ws-cell data-r="10" data-c="1" data-letter="C" aria-label="Row 11, column 2, C">C</button></td>
+            <td><button type="button" class="hp-ws-cell" data-ws-cell data-r="10" data-c="2" data-letter="R" aria-label="Row 11, column 3, R">R</button></td>
+            <td><button type="button" class="hp-ws-cell" data-ws-cell data-r="10" data-c="3" data-letter="O" aria-label="Row 11, column 4, O">O</button></td>
+            <td><button type="button" class="hp-ws-cell" data-ws-cell data-r="10" data-c="4" data-letter="O" aria-label="Row 11, column 5, O">O</button></td>
+            <td><button type="button" class="hp-ws-cell" data-ws-cell data-r="10" data-c="5" data-letter="K" aria-label="Row 11, column 6, K">K</button></td>
+            <td><button type="button" class="hp-ws-cell" data-ws-cell data-r="10" data-c="6" data-letter="S" aria-label="Row 11, column 7, S">S</button></td>
+            <td><button type="button" class="hp-ws-cell" data-ws-cell data-r="10" data-c="7" data-letter="H" aria-label="Row 11, column 8, H">H</button></td>
+            <td><button type="button" class="hp-ws-cell" data-ws-cell data-r="10" data-c="8" data-letter="A" aria-label="Row 11, column 9, A">A</button></td>
+            <td><button type="button" class="hp-ws-cell" data-ws-cell data-r="10" data-c="9" data-letter="N" aria-label="Row 11, column 10, N">N</button></td>
+            <td><button type="button" class="hp-ws-cell" data-ws-cell data-r="10" data-c="10" data-letter="K" aria-label="Row 11, column 11, K">K</button></td>
+            <td><button type="button" class="hp-ws-cell" data-ws-cell data-r="10" data-c="11" data-letter="S" aria-label="Row 11, column 12, S">S</button></td>
+          </tr>
+          <tr>
+            <td><button type="button" class="hp-ws-cell" data-ws-cell data-r="11" data-c="0" data-letter="R" aria-label="Row 12, column 1, R">R</button></td>
+            <td><button type="button" class="hp-ws-cell" data-ws-cell data-r="11" data-c="1" data-letter="M" aria-label="Row 12, column 2, M">M</button></td>
+            <td><button type="button" class="hp-ws-cell" data-ws-cell data-r="11" data-c="2" data-letter="A" aria-label="Row 12, column 3, A">A</button></td>
+            <td><button type="button" class="hp-ws-cell" data-ws-cell data-r="11" data-c="3" data-letter="L" aria-label="Row 12, column 4, L">L</button></td>
+            <td><button type="button" class="hp-ws-cell" data-ws-cell data-r="11" data-c="4" data-letter="F" aria-label="Row 12, column 5, F">F</button></td>
+            <td><button type="button" class="hp-ws-cell" data-ws-cell data-r="11" data-c="5" data-letter="O" aria-label="Row 12, column 6, O">O</button></td>
+            <td><button type="button" class="hp-ws-cell" data-ws-cell data-r="11" data-c="6" data-letter="Y" aria-label="Row 12, column 7, Y">Y</button></td>
+            <td><button type="button" class="hp-ws-cell" data-ws-cell data-r="11" data-c="7" data-letter="Y" aria-label="Row 12, column 8, Y">Y</button></td>
+            <td><button type="button" class="hp-ws-cell" data-ws-cell data-r="11" data-c="8" data-letter="C" aria-label="Row 12, column 9, C">C</button></td>
+            <td><button type="button" class="hp-ws-cell" data-ws-cell data-r="11" data-c="9" data-letter="R" aria-label="Row 12, column 10, R">R</button></td>
+            <td><button type="button" class="hp-ws-cell" data-ws-cell data-r="11" data-c="10" data-letter="E" aria-label="Row 12, column 11, E">E</button></td>
+            <td><button type="button" class="hp-ws-cell" data-ws-cell data-r="11" data-c="11" data-letter="P" aria-label="Row 12, column 12, P">P</button></td>
+          </tr>
+          <tr>
+            <td><button type="button" class="hp-ws-cell" data-ws-cell data-r="12" data-c="0" data-letter="H" aria-label="Row 13, column 1, H">H</button></td>
+            <td><button type="button" class="hp-ws-cell" data-ws-cell data-r="12" data-c="1" data-letter="E" aria-label="Row 13, column 2, E">E</button></td>
+            <td><button type="button" class="hp-ws-cell" data-ws-cell data-r="12" data-c="2" data-letter="D" aria-label="Row 13, column 3, D">D</button></td>
+            <td><button type="button" class="hp-ws-cell" data-ws-cell data-r="12" data-c="3" data-letter="W" aria-label="Row 13, column 4, W">W</button></td>
+            <td><button type="button" class="hp-ws-cell" data-ws-cell data-r="12" data-c="4" data-letter="I" aria-label="Row 13, column 5, I">I</button></td>
+            <td><button type="button" class="hp-ws-cell" data-ws-cell data-r="12" data-c="5" data-letter="G" aria-label="Row 13, column 6, G">G</button></td>
+            <td><button type="button" class="hp-ws-cell" data-ws-cell data-r="12" data-c="6" data-letter="G" aria-label="Row 13, column 7, G">G</button></td>
+            <td><button type="button" class="hp-ws-cell" data-ws-cell data-r="12" data-c="7" data-letter="I" aria-label="Row 13, column 8, I">I</button></td>
+            <td><button type="button" class="hp-ws-cell" data-ws-cell data-r="12" data-c="8" data-letter="N" aria-label="Row 13, column 9, N">N</button></td>
+            <td><button type="button" class="hp-ws-cell" data-ws-cell data-r="12" data-c="9" data-letter="N" aria-label="Row 13, column 10, N">N</button></td>
+            <td><button type="button" class="hp-ws-cell" data-ws-cell data-r="12" data-c="10" data-letter="Y" aria-label="Row 13, column 11, Y">Y</button></td>
+            <td><button type="button" class="hp-ws-cell" data-ws-cell data-r="12" data-c="11" data-letter="N" aria-label="Row 13, column 12, N">N</button></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="hp-ws-words">
+        <ul>
+          <li class="hp-ws-word" data-wordsearch-word="CROOKSHANKS">CROOKSHANKS</li>
+          <li class="hp-ws-word" data-wordsearch-word="DOBBY">DOBBY</li>
+          <li class="hp-ws-word" data-wordsearch-word="DUDLEY">DUDLEY</li>
+          <li class="hp-ws-word" data-wordsearch-word="DUMBLEDORE">DUMBLEDORE</li>
+          <li class="hp-ws-word" data-wordsearch-word="FRED">FRED</li>
+          <li class="hp-ws-word" data-wordsearch-word="GINNY">GINNY</li>
+          <li class="hp-ws-word" data-wordsearch-word="HAGRID">HAGRID</li>
+          <li class="hp-ws-word" data-wordsearch-word="HEDWIG">HEDWIG</li>
+        </ul>
+        <ul>
+          <li class="hp-ws-word" data-wordsearch-word="HARRY POTTER">HARRY POTTER</li>
+          <li class="hp-ws-word" data-wordsearch-word="HERMIONE">HERMIONE</li>
+          <li class="hp-ws-word" data-wordsearch-word="KRUM">KRUM</li>
+          <li class="hp-ws-word" data-wordsearch-word="LUNA">LUNA</li>
+          <li class="hp-ws-word" data-wordsearch-word="MALFOY">MALFOY</li>
+          <li class="hp-ws-word" data-wordsearch-word="NEVILLE">NEVILLE</li>
+          <li class="hp-ws-word" data-wordsearch-word="PEEVES">PEEVES</li>
+          <li class="hp-ws-word" data-wordsearch-word="PERCY">PERCY</li>
+        </ul>
+        <ul>
+          <li class="hp-ws-word" data-wordsearch-word="REMUS">REMUS</li>
+          <li class="hp-ws-word" data-wordsearch-word="RON">RON</li>
+          <li class="hp-ws-word" data-wordsearch-word="SEVERUS SNAPE">SEVERUS SNAPE</li>
+          <li class="hp-ws-word" data-wordsearch-word="SIRIUS BLACK">SIRIUS BLACK</li>
+          <li class="hp-ws-word" data-wordsearch-word="TOM RIDDLE">TOM RIDDLE</li>
+          <li class="hp-ws-word" data-wordsearch-word="TONKS">TONKS</li>
+          <li class="hp-ws-word" data-wordsearch-word="VOLDEMORT">VOLDEMORT</li>
+        </ul>
+    </div>
+    <div class="hp-ws-actions">
+      <button type="button" data-wordsearch-reveal>Show answers</button>
+      <button type="button" class="hp-ws-secondary" data-wordsearch-reset>Start again</button>
+    </div>
+  </div>
+</div>

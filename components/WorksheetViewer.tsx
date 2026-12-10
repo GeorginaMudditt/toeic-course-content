@@ -61,6 +61,7 @@ import {
   mountWordBankTrackers,
   syncWordBankTrackers,
 } from '@/lib/worksheetInteractions/wordBankTracker'
+import { mountWordSearch } from '@/lib/worksheetInteractions/wordSearch'
 import {
   formatFeedbackForDisplay,
   getFeedbackNotesKey,
@@ -3296,6 +3297,22 @@ export default function WorksheetViewer({
   useEffect(() => {
     bookmarkedSlugsRef.current = new Set(initialBookmarkedSlugs)
   }, [initialBookmarkedSlugs])
+
+  useEffect(() => {
+    const html = resource.content
+    if (typeof html !== 'string' || !html.includes('data-wordsearch')) return
+    let detach: (() => void) | undefined
+    const rafId = requestAnimationFrame(() => {
+      const host = contentRef.current
+      if (!host) return
+      const el = host.querySelector('[data-wordsearch]') as HTMLElement | null
+      if (el) detach = mountWordSearch(el)
+    })
+    return () => {
+      cancelAnimationFrame(rafId)
+      detach?.()
+    }
+  }, [resource.content])
 
   // Word bank auto-strike when gap-fill phrases are typed.
   useLayoutEffect(() => {
