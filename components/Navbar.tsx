@@ -351,7 +351,7 @@ export default function Navbar() {
                       </button>
                       
                       {isDropdownOpen && (
-                        <div className="absolute right-0 mt-2 w-48 rounded-md shadow-lg bg-white ring-1 ring-black ring-opacity-5 z-50">
+                        <div className="absolute right-0 mt-2 w-56 rounded-md shadow-lg bg-white ring-1 ring-black ring-opacity-5 z-50">
                           <div className="py-1" role="menu" aria-orientation="vertical">
                             <button
                               onClick={() => {
@@ -371,6 +371,16 @@ export default function Navbar() {
                                 onClick={() => setIsDropdownOpen(false)}
                               >
                                 {ENGLISH_OUTSIDE_TITLE}
+                              </Link>
+                            )}
+                            {isTeacher && (
+                              <Link
+                                href="/teacher/pronunciation"
+                                className="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100"
+                                role="menuitem"
+                                onClick={() => setIsDropdownOpen(false)}
+                              >
+                                Pronunciation progress
                               </Link>
                             )}
                             <Link
