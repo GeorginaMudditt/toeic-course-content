@@ -78,7 +78,10 @@ export default async function PronunciationHomePage() {
                 <ul className="mt-3 divide-y divide-gray-200 rounded-lg border border-gray-200 bg-white">
                   {module.lessons.map((lesson) => (
                     <li key={lesson.id} className="flex items-center justify-between gap-3 px-4 py-3">
-                      <p className="font-medium text-gray-900">{lesson.title}</p>
+                      <p className="flex items-center gap-2 font-medium text-gray-900">
+                        <span>{lesson.title}</span>
+                        {lessonIsFinished(lesson) ? <FinishedMark label="Lesson finished" /> : null}
+                      </p>
                       <Link
                         href={`/pronunciation/lessons/${lesson.id}`}
                         className="shrink-0 text-sm font-medium text-[#38438f] hover:underline"
