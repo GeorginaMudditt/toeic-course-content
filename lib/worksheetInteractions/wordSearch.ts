@@ -68,12 +68,13 @@ export function findWord(grid: string[][], word: string): Cell[] | null {
 }
 
 export function mountWordSearch(root: HTMLElement): () => void {
-  const board = root.matches('[data-wordsearch]')
+  const boardCandidate = root.matches('[data-wordsearch]')
     ? root
-    : (root.querySelector('[data-wordsearch]') as HTMLElement | null)
-  if (!board || board.getAttribute('data-wordsearch-mounted') === 'true') {
+    : root.querySelector<HTMLElement>('[data-wordsearch]')
+  if (!boardCandidate || boardCandidate.getAttribute('data-wordsearch-mounted') === 'true') {
     return () => undefined
   }
+  const board: HTMLElement = boardCandidate
   board.setAttribute('data-wordsearch-mounted', 'true')
 
   const cellEls = Array.from(board.querySelectorAll<HTMLElement>('[data-ws-cell]'))
