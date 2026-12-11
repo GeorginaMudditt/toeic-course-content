@@ -53,12 +53,26 @@ function StepIndicator({ done, label }: { done: boolean; label: string }) {
   )
 }
 
+function getSignatureServiceLabel(item: OnboardingChecklistItemView) {
+  if (item.slug === 'toeic-documents-received') return 'OpenSign'
+  return 'DocuSign'
+}
+
 function getWorkflowSectionCopy(item: OnboardingChecklistItemView) {
   if (item.type === 'language-assessment') {
     return {
       title: 'Option B — Pre-enrollment assessment',
       description:
         'Follow these steps in order. You can still upload a certificate above at any time instead.',
+      showConventionReminder: false,
+    }
+  }
+
+  if (item.slug === 'toeic-documents-received') {
+    return {
+      title: 'TOEIC documents received',
+      description:
+        "Make a copy of the template, fill it in, then send it for signature via OpenSign and upload the signed PDF. The signed file appears in the student's TOEIC documents folder.",
       showConventionReminder: false,
     }
   }
@@ -101,6 +115,8 @@ export default function LanguageAssessmentChecklistCard({
   const workflowSection = getWorkflowSectionCopy(item)
   const showCertificateOption = item.type === 'language-assessment'
   const showNotApplicable = item.allowNotApplicable === true
+  const signatureService = getSignatureServiceLabel(item)
+  const placesInToeicFolder = item.slug === 'toeic-documents-received'
   const signedUploadLabel =
     item.type === 'convention-contract' ? 'Upload signed document' : 'Upload signed form'
 
@@ -495,8 +511,10 @@ export default function LanguageAssessmentChecklistCard({
                       <li className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
                         <div>
                           <p className="text-sm text-gray-800">
-                            <span className="font-medium">2.</span> Complete in Word and send via
-                            DocuSign
+                            <span className="font-medium">2.</span>{' '}
+                            {placesInToeicFolder
+                              ? `Fill in the copy and send via ${signatureService}`
+                              : `Complete in Word and send via ${signatureService}`}
                           </p>
                           <p className="mt-0.5 text-xs text-gray-500">
                             Fill in the student&apos;s details, then send for signature outside this
@@ -526,7 +544,9 @@ export default function LanguageAssessmentChecklistCard({
                             <span className="font-medium">3.</span> {signedUploadLabel}
                           </p>
                           <p className="mt-0.5 text-xs text-gray-500">
-                            Return here after DocuSign to upload the completed PDF.
+                            {placesInToeicFolder
+                              ? `Return here after ${signatureService} to upload the signed PDF. It appears in the student's TOEIC documents folder.`
+                              : `Return here after ${signatureService} to upload the completed PDF.`}
                           </p>
                         </div>
                         {panelMode !== 'upload' && (
@@ -616,8 +636,9 @@ export default function LanguageAssessmentChecklistCard({
             {isUploaded ? 'Replace document' : 'Upload document'}
           </label>
           <p className="mb-2 text-xs text-gray-500">
-            PDF or image. Appears on the student&apos;s My Docs page as &quot;
-            {item.documentTitle}&quot;.
+            {placesInToeicFolder
+              ? 'PDF only. Appears in the TOEIC documents folder on the student\'s My Docs page.'
+              : `PDF or image. Appears on the student's My Docs page as "${item.documentTitle}".`}
           </p>
           <input
             id={`file-${item.slug}`}

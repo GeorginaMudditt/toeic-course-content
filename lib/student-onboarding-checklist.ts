@@ -278,13 +278,6 @@ export const STUDENT_ONBOARDING_CHECKLIST_ITEMS: OnboardingChecklistItemDefiniti
     completeNoteOnly: true,
   },
   {
-    slug: 'midpoint-review',
-    label: 'Midpoint Review (Tally Forms)',
-    type: 'student-document',
-    documentTitle: 'Midpoint Review',
-    allowedMimeTypes: ['application/pdf'],
-  },
-  {
     slug: 'toeic-documents-folder',
     label: 'Add TOEIC documents folder',
     type: 'template-pick-upload',
@@ -314,10 +307,19 @@ export const STUDENT_ONBOARDING_CHECKLIST_ITEMS: OnboardingChecklistItemDefiniti
     ],
   },
   {
-    slug: 'book-toeic-exam',
-    label: 'Book TOEIC exam (around the midpoint)',
-    type: 'complete-or-na',
-    completeNoteOnly: true,
+    slug: 'toeic-documents-received',
+    label: 'TOEIC documents received',
+    type: 'convention-contract',
+    documentTitle: 'TOEIC documents received',
+    allowedMimeTypes: ['application/pdf'],
+    allowNotApplicable: true,
+  },
+  {
+    slug: 'midpoint-review',
+    label: 'Midpoint Review (Tally Forms)',
+    type: 'student-document',
+    documentTitle: 'Midpoint Review',
+    allowedMimeTypes: ['application/pdf'],
   },
   {
     slug: 'end-of-course-assessment',
@@ -386,6 +388,18 @@ export const STUDENT_ONBOARDING_CHECKLIST_ITEMS: OnboardingChecklistItemDefiniti
     type: 'complete-or-na',
   },
 ]
+
+export const TOEIC_STUDENT_DOCS_FOLDER_SLUG = 'toeic-documents-folder'
+
+export const TOEIC_STUDENT_DOCS_FOLDER_SLUGS = [
+  TOEIC_STUDENT_DOCS_FOLDER_SLUG,
+  'toeic-documents-received',
+] as const
+
+export function isToeicStudentDocsFolderSlug(slug: string | null | undefined): boolean {
+  if (!slug) return false
+  return (TOEIC_STUDENT_DOCS_FOLDER_SLUGS as readonly string[]).includes(slug)
+}
 
 export function getChecklistItemDefinition(slug: string): OnboardingChecklistItemDefinition | undefined {
   return STUDENT_ONBOARDING_CHECKLIST_ITEMS.find((item) => item.slug === slug)

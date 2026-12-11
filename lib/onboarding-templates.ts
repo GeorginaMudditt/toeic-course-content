@@ -52,6 +52,16 @@ export const ONBOARDING_TEMPLATE_SETS: Record<string, { variants: OnboardingTemp
       },
     ],
   },
+  'toeic-documents-received': {
+    variants: [
+      {
+        key: 'default',
+        label: 'TOEIC documents received',
+        googleDocumentId: '1LpmckIoo_hg7Ch_TSTeGpa95B6sZOUymS6kMjbK_PUc',
+        downloadFileName: 'TOEIC documents received.docx',
+      },
+    ],
+  },
 }
 
 export type OnboardingTemplateSlug = keyof typeof ONBOARDING_TEMPLATE_SETS

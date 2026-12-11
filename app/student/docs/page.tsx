@@ -5,7 +5,11 @@ import { supabaseServer } from '@/lib/supabase'
 import Navbar from '@/components/Navbar'
 import Link from 'next/link'
 import StudentDocumentActions from '@/components/StudentDocumentActions'
-import { getChecklistItemDefinition } from '@/lib/student-onboarding-checklist'
+import {
+  getChecklistItemDefinition,
+  isToeicStudentDocsFolderSlug,
+  TOEIC_STUDENT_DOCS_FOLDER_SLUG,
+} from '@/lib/student-onboarding-checklist'
 
 type StudentDoc = {
   id: string
@@ -96,11 +100,14 @@ export default async function StudentDocsPage({ searchParams }: { searchParams: 
     console.error('Error loading documents:', error)
   }
 
-  const folderSlug = 'toeic-documents-folder'
-  const folderDocs = documents.filter((document) => document.checklistItemSlug === folderSlug)
-  const otherDocs = documents.filter((document) => document.checklistItemSlug !== folderSlug)
+  const folderDocs = documents.filter((document) =>
+    isToeicStudentDocsFolderSlug(document.checklistItemSlug)
+  )
+  const otherDocs = documents.filter(
+    (document) => !isToeicStudentDocsFolderSlug(document.checklistItemSlug)
+  )
   const folderLabel =
-    getChecklistItemDefinition(folderSlug)?.documentTitle || 'TOEIC documents'
+    getChecklistItemDefinition(TOEIC_STUDENT_DOCS_FOLDER_SLUG)?.documentTitle || 'TOEIC documents'
 
   return (
     <div className="min-h-screen bg-gray-50">
