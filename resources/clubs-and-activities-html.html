@@ -1,0 +1,384 @@
+<!-- Clubs and Activities -->
+<style>
+  .ca-wrap {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 20px;
+    font-family: Arial, sans-serif;
+    line-height: 1.5;
+    color: #1f2937;
+  }
+
+  .ca-header {
+    border: 1px solid #cfd6df;
+    background: linear-gradient(to bottom, #ffffff, #f6f8fb);
+    border-radius: 8px;
+    padding: 12px 14px;
+    text-align: center;
+    margin-bottom: 18px;
+  }
+
+  .ca-header h1 {
+    font-size: 30px;
+    line-height: 1.2;
+    margin: 0 0 4px;
+    color: #0f172a;
+  }
+
+  .ca-header h2 {
+    font-size: 22px;
+    margin: 0;
+    font-weight: 700;
+    color: #1e3a8a;
+  }
+
+  .ca-card {
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    background: #fbfcfe;
+    padding: 14px 16px;
+    margin-bottom: 18px;
+  }
+
+  .ca-card h2 {
+    margin: 0 0 8px;
+    color: #1e3a8a;
+    font-size: 22px;
+  }
+
+  .ca-lead {
+    margin: 0 0 12px;
+    font-size: 16px;
+  }
+
+  .ca-clubs {
+    display: grid;
+    gap: 10px;
+  }
+
+  .ca-club {
+    display: grid;
+    grid-template-columns: 42px 1fr;
+    gap: 10px;
+    align-items: center;
+    background: #fff;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    padding: 10px 12px;
+  }
+
+  .ca-num {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    color: #fff;
+    background: #38438f;
+  }
+
+  .ca-club p {
+    margin: 0 0 8px;
+    font-size: 16px;
+  }
+
+  .ca-list {
+    margin: 0;
+    padding-left: 22px;
+  }
+
+  ol.ca-list {
+    list-style-type: decimal !important;
+    list-style-position: outside !important;
+  }
+
+  .ca-list li {
+    display: list-item !important;
+    margin-bottom: 10px;
+    font-size: 16px;
+  }
+
+  .ca-profile {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin: 0 0 14px;
+  }
+
+  .ca-chip {
+    background: #fff;
+    border: 1px solid #c5c9e4;
+    border-radius: 8px;
+    padding: 8px 10px;
+    font-size: 15px;
+  }
+
+  .ca-chip strong {
+    color: #38438f;
+  }
+
+  .ca-reading {
+    background: #fff;
+    border-left: 4px solid #38438f;
+    border-radius: 8px;
+    padding: 12px 14px;
+    margin-bottom: 14px;
+  }
+
+  .ca-reading p {
+    margin: 0 0 8px;
+    font-size: 16px;
+  }
+
+  .ca-reading p:last-child {
+    margin-bottom: 0;
+  }
+
+  .ca-q {
+    margin: 0 0 14px;
+    font-size: 16px;
+  }
+
+  .ca-q p {
+    margin: 0 0 6px;
+  }
+
+  .ca-talk {
+    display: grid;
+    gap: 8px;
+  }
+
+  .ca-bubble {
+    border-radius: 12px;
+    padding: 10px 12px;
+    font-size: 16px;
+  }
+
+  .ca-bubble.teacher {
+    background: #e8eaf6;
+    color: #1e293b;
+  }
+
+  .ca-bubble.student {
+    background: #ecfdf5;
+    color: #14532d;
+  }
+
+  .ca-note {
+    margin: 12px 0 0;
+    font-size: 15px;
+    color: #38438f;
+    font-weight: 700;
+  }
+
+  @media (max-width: 640px) {
+    .ca-profile {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+
+<div class="ca-wrap">
+  <div class="ca-header">
+    <img src="/brizzle-logo.png" alt="Brizzle" style="width: 46px; height: 46px; object-fit: contain;" />
+    <h1>Clubs and Activities</h1>
+  </div>
+
+  <div class="ca-card" data-grammar-per-section-check="true" data-grammar-save-section="true" data-grammar-check-snapshot="ca-clubs">
+    <h2>1. Which club?</h2>
+    <p class="ca-lead">Read what the students do. Choose the club.</p>
+    <div class="ca-clubs">
+      <div class="ca-club">
+        <div class="ca-num">1</div>
+        <div>
+          <p>We write programs and build a machine that moves.</p>
+          <span data-grammar-input="ca-club-1" data-grammar-input-type="select" data-grammar-input-options="Robot Club|Choir|Cooking Club|Basketball|Art Club|Film Club" data-correct="Robot Club" style="min-width: 180px;"></span>
+        </div>
+      </div>
+      <div class="ca-club">
+        <div class="ca-num">2</div>
+        <div>
+          <p>We sing popular songs, and we sometimes dance.</p>
+          <span data-grammar-input="ca-club-2" data-grammar-input-type="select" data-grammar-input-options="Robot Club|Choir|Cooking Club|Basketball|Art Club|Film Club" data-correct="Choir" style="min-width: 180px;"></span>
+        </div>
+      </div>
+      <div class="ca-club">
+        <div class="ca-num">3</div>
+        <div>
+          <p>We try new recipes and taste new food.</p>
+          <span data-grammar-input="ca-club-3" data-grammar-input-type="select" data-grammar-input-options="Robot Club|Choir|Cooking Club|Basketball|Art Club|Film Club" data-correct="Cooking Club" style="min-width: 180px;"></span>
+        </div>
+      </div>
+      <div class="ca-club">
+        <div class="ca-num">4</div>
+        <div>
+          <p>We train for matches. Our coach helps us.</p>
+          <span data-grammar-input="ca-club-4" data-grammar-input-type="select" data-grammar-input-options="Robot Club|Choir|Cooking Club|Basketball|Art Club|Film Club" data-correct="Basketball" style="min-width: 180px;"></span>
+        </div>
+      </div>
+      <div class="ca-club">
+        <div class="ca-num">5</div>
+        <div>
+          <p>We paint and draw. We hang out and have fun.</p>
+          <span data-grammar-input="ca-club-5" data-grammar-input-type="select" data-grammar-input-options="Robot Club|Choir|Cooking Club|Basketball|Art Club|Film Club" data-correct="Art Club" style="min-width: 180px;"></span>
+        </div>
+      </div>
+      <div class="ca-club">
+        <div class="ca-num">6</div>
+        <div>
+          <p>We write a script, then we shoot short videos.</p>
+          <span data-grammar-input="ca-club-6" data-grammar-input-type="select" data-grammar-input-options="Robot Club|Choir|Cooking Club|Basketball|Art Club|Film Club" data-correct="Film Club" style="min-width: 180px;"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ca-card" data-bookmarkable="how-often" data-bookmark-label="2. How often?" data-grammar-per-section-check="true" data-grammar-save-section="true" data-grammar-check-snapshot="ca-often">
+    <h2>2. How often?</h2>
+    <p class="ca-lead">Put the words in order. Start with <strong>every time</strong>. Finish with <strong>not at all</strong>. Use each word once.</p>
+    <ol class="ca-list">
+      <li><span data-grammar-input="ca-order-1" data-grammar-input-type="select" data-grammar-input-options="always|never|often|rarely|sometimes|usually" data-correct="always" style="min-width: 150px;"></span></li>
+      <li><span data-grammar-input="ca-order-2" data-grammar-input-type="select" data-grammar-input-options="always|never|often|rarely|sometimes|usually" data-correct="usually" style="min-width: 150px;"></span></li>
+      <li><span data-grammar-input="ca-order-3" data-grammar-input-type="select" data-grammar-input-options="always|never|often|rarely|sometimes|usually" data-correct="often" style="min-width: 150px;"></span></li>
+      <li><span data-grammar-input="ca-order-4" data-grammar-input-type="select" data-grammar-input-options="always|never|often|rarely|sometimes|usually" data-correct="sometimes" style="min-width: 150px;"></span></li>
+      <li><span data-grammar-input="ca-order-5" data-grammar-input-type="select" data-grammar-input-options="always|never|often|rarely|sometimes|usually" data-correct="rarely" style="min-width: 150px;"></span></li>
+      <li><span data-grammar-input="ca-order-6" data-grammar-input-type="select" data-grammar-input-options="always|never|often|rarely|sometimes|usually" data-correct="never" style="min-width: 150px;"></span></li>
+    </ol>
+    <p class="ca-lead">Now look at Leo. He is 13. Choose the best word.</p>
+    <div class="ca-profile">
+      <div class="ca-chip"><strong>Basketball</strong><br />He never misses Monday practice.</div>
+      <div class="ca-chip"><strong>Choir</strong><br />He goes almost every Wednesday.</div>
+      <div class="ca-chip"><strong>Online games</strong><br />He plays with friends a lot.</div>
+      <div class="ca-chip"><strong>Cooking</strong><br />He goes, but not every week.</div>
+      <div class="ca-chip"><strong>Painting</strong><br />He goes about once a month.</div>
+      <div class="ca-chip"><strong>Piano</strong><br />He does not play.</div>
+    </div>
+    <div class="ca-q">
+      <p><strong>a.</strong> How often does Leo play basketball?</p>
+      <span data-grammar-input="ca-leo-1" data-grammar-input-type="radio" data-grammar-input-options="always|usually|sometimes|never" data-correct="always"></span>
+    </div>
+    <div class="ca-q">
+      <p><strong>b.</strong> How often does he sing in the choir?</p>
+      <span data-grammar-input="ca-leo-2" data-grammar-input-type="radio" data-grammar-input-options="always|usually|rarely|never" data-correct="usually"></span>
+    </div>
+    <div class="ca-q">
+      <p><strong>c.</strong> How often does he play online games?</p>
+      <span data-grammar-input="ca-leo-3" data-grammar-input-type="radio" data-grammar-input-options="often|rarely|never|always" data-correct="often"></span>
+    </div>
+    <div class="ca-q">
+      <p><strong>d.</strong> How often does he cook?</p>
+      <span data-grammar-input="ca-leo-4" data-grammar-input-type="radio" data-grammar-input-options="always|sometimes|never|usually" data-correct="sometimes"></span>
+    </div>
+    <div class="ca-q">
+      <p><strong>e.</strong> How often does he paint?</p>
+      <span data-grammar-input="ca-leo-5" data-grammar-input-type="radio" data-grammar-input-options="often|rarely|always|never" data-correct="rarely"></span>
+    </div>
+    <div class="ca-q">
+      <p><strong>f.</strong> How often does he play the piano?</p>
+      <span data-grammar-input="ca-leo-6" data-grammar-input-type="radio" data-grammar-input-options="sometimes|rarely|usually|never" data-correct="never"></span>
+    </div>
+    <div class="ca-q">
+      <p><strong>g.</strong> Basketball practice is on Monday and Thursday. That is…</p>
+      <span data-grammar-input="ca-leo-7" data-grammar-input-type="radio" data-grammar-input-options="every day|once a week|twice a week|three times a week" data-correct="twice a week"></span>
+    </div>
+  </div>
+
+  <div class="ca-card" data-grammar-per-section-check="true" data-grammar-save-section="true" data-grammar-check-snapshot="ca-routines">
+    <h2>3. Routines</h2>
+    <p class="ca-lead">Choose the correct word in each sentence.</p>
+    <ol class="ca-list">
+      <li>I <span data-grammar-input="ca-verb-1" data-grammar-input-type="select" data-grammar-input-options="plays|play|playing" data-correct="play" style="min-width: 130px;"></span> basketball every Monday.</li>
+      <li>My sister <span data-grammar-input="ca-verb-2" data-grammar-input-type="select" data-grammar-input-options="sing|singing|sings" data-correct="sings" style="min-width: 130px;"></span> in the choir.</li>
+      <li>She <span data-grammar-input="ca-verb-3" data-grammar-input-type="select" data-grammar-input-options="don't|doesn't|isn't" data-correct="doesn't" style="min-width: 130px;"></span> like cooking.</li>
+      <li>We <span data-grammar-input="ca-verb-4" data-grammar-input-type="select" data-grammar-input-options="hangs|hang|hanging" data-correct="hang" style="min-width: 130px;"></span> out on Saturdays.</li>
+      <li><span data-grammar-input="ca-verb-5" data-grammar-input-type="select" data-grammar-input-options="Does|Do|Are" data-correct="Do" style="min-width: 110px;"></span> you want to come to Film Club?</li>
+      <li>The coach <span data-grammar-input="ca-verb-6" data-grammar-input-type="select" data-grammar-input-options="train|trains|training" data-correct="trains" style="min-width: 130px;"></span> the team on Thursday.</li>
+      <li>How often <span data-grammar-input="ca-verb-7" data-grammar-input-type="select" data-grammar-input-options="does|do|are" data-correct="do" style="min-width: 110px;"></span> you play sport?</li>
+      <li>Where <span data-grammar-input="ca-verb-8" data-grammar-input-type="select" data-grammar-input-options="do|is|does" data-correct="does" style="min-width: 110px;"></span> she meet her friends?</li>
+      <li>What <span data-grammar-input="ca-verb-9" data-grammar-input-type="select" data-grammar-input-options="do|are|does" data-correct="does" style="min-width: 110px;"></span> she do on Friday?</li>
+      <li><span data-grammar-input="ca-verb-10" data-grammar-input-type="select" data-grammar-input-options="Does|Are|Do" data-correct="Do" style="min-width: 110px;"></span> they rehearse for the show every week?</li>
+      <li>They meet <span data-grammar-input="ca-verb-11" data-grammar-input-type="select" data-grammar-input-options="on|in|at" data-correct="in" style="min-width: 90px;"></span> the music room.</li>
+      <li>Practice is <span data-grammar-input="ca-verb-12" data-grammar-input-type="select" data-grammar-input-options="in|on|at" data-correct="on" style="min-width: 90px;"></span> Thursday.</li>
+    </ol>
+  </div>
+
+  <div class="ca-card" data-bookmarkable="questions" data-bookmark-label="4. Make a question" data-grammar-per-section-check="true" data-grammar-save-section="true" data-grammar-check-snapshot="ca-questions">
+    <h2>4. Make a question</h2>
+    <p class="ca-lead">Choose the best question word.</p>
+    <div class="ca-q">
+      <p><strong>1.</strong> ____ do you do after school?</p>
+      <span data-grammar-input="ca-qw-1" data-grammar-input-type="radio" data-grammar-input-options="What|When|Where|Who|How often|How" data-correct="What"></span>
+    </div>
+    <div class="ca-q">
+      <p><strong>2.</strong> ____ does the club meet?</p>
+      <span data-grammar-input="ca-qw-2" data-grammar-input-type="radio" data-grammar-input-options="What|When|Where|Who|How often|How" data-correct="When"></span>
+    </div>
+    <div class="ca-q">
+      <p><strong>3.</strong> ____ is the sports hall?</p>
+      <span data-grammar-input="ca-qw-3" data-grammar-input-type="radio" data-grammar-input-options="What|When|Where|Who|How often|How" data-correct="Where"></span>
+    </div>
+    <div class="ca-q">
+      <p><strong>4.</strong> ____ is in charge of the team?</p>
+      <span data-grammar-input="ca-qw-4" data-grammar-input-type="radio" data-grammar-input-options="What|When|Where|Who|How often|How" data-correct="Who"></span>
+    </div>
+    <div class="ca-q">
+      <p><strong>5.</strong> ____ do you train?</p>
+      <span data-grammar-input="ca-qw-5" data-grammar-input-type="radio" data-grammar-input-options="What|When|Where|Who|How often|How" data-correct="How often"></span>
+    </div>
+    <div class="ca-q">
+      <p><strong>6.</strong> ____ do you go to the club? — By bike.</p>
+      <span data-grammar-input="ca-qw-6" data-grammar-input-type="radio" data-grammar-input-options="What|When|Where|Who|How often|How" data-correct="How"></span>
+    </div>
+  </div>
+
+  <div class="ca-card" data-grammar-per-section-check="true" data-grammar-save-section="true" data-grammar-check-snapshot="ca-maya">
+    <h2>5. Maya’s week</h2>
+    <p class="ca-lead">Read, then choose the answer.</p>
+    <div class="ca-reading">
+      <p>Maya is 14. She loves after-school clubs because she can work in a team and try new things.</p>
+      <p>On Monday she always plays basketball. The team trains in the sports hall from 4 pm to 5 pm. Coach Ben is in charge.</p>
+      <p>On Wednesday she usually sings in the choir. They meet in the music room. They sometimes perform in a show.</p>
+      <p>On Friday she often goes to Cooking Club. They try a new recipe and taste the food. She rarely misses it.</p>
+      <p>At the weekend she sometimes hangs out with her friends. They watch films or draw. She never plays the piano.</p>
+    </div>
+    <div class="ca-q">
+      <p><strong>1.</strong> What does Maya always do on Monday?</p>
+      <span data-grammar-input="ca-maya-1" data-grammar-input-type="radio" data-grammar-input-options="She sings.|She plays basketball.|She cooks.|She draws." data-correct="She plays basketball."></span>
+    </div>
+    <div class="ca-q">
+      <p><strong>2.</strong> When does the team train?</p>
+      <span data-grammar-input="ca-maya-2" data-grammar-input-type="radio" data-grammar-input-options="From 4 pm to 5 pm.|On Wednesday.|At the weekend.|At 6 pm." data-correct="From 4 pm to 5 pm."></span>
+    </div>
+    <div class="ca-q">
+      <p><strong>3.</strong> Where does the choir meet?</p>
+      <span data-grammar-input="ca-maya-3" data-grammar-input-type="radio" data-grammar-input-options="In the sports hall.|In the kitchen.|In the music room.|At Maya's house." data-correct="In the music room."></span>
+    </div>
+    <div class="ca-q">
+      <p><strong>4.</strong> Who is in charge of basketball?</p>
+      <span data-grammar-input="ca-maya-4" data-grammar-input-type="radio" data-grammar-input-options="Maya|Her friends|Coach Ben|The choir" data-correct="Coach Ben"></span>
+    </div>
+    <div class="ca-q">
+      <p><strong>5.</strong> How often does she go to Cooking Club?</p>
+      <span data-grammar-input="ca-maya-5" data-grammar-input-type="radio" data-grammar-input-options="never|rarely|often|always" data-correct="often"></span>
+    </div>
+  </div>
+
+  <div class="ca-card" data-grammar-check-disabled="true">
+    <h2>6. Your turn</h2>
+    <p class="ca-lead">Ask and answer with your teacher. There is no right answer. Talk about you.</p>
+    <div class="ca-talk">
+      <div class="ca-bubble teacher"><strong>Teacher:</strong> How often do you play sport?</div>
+      <div class="ca-bubble student"><strong>You:</strong> I usually play basketball twice a week.</div>
+    </div>
+    <ol class="ca-list" style="margin-top: 14px;">
+      <li>What do you usually do after school?</li>
+      <li>How often do you hang out with your friends?</li>
+      <li>Do you sing, dance, or play an instrument?</li>
+      <li>When do you train, rehearse, or do homework?</li>
+      <li>Which club do you want to join? Why — to have fun, try new things, work in a team, or hang out with friends?</li>
+    </ol>
+    <p class="ca-note">Useful answers: I always… / I usually… / I sometimes… / I never… / I want to join… because…</p>
+  </div>
+</div>

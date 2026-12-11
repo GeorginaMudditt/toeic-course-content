@@ -66,12 +66,6 @@ export const qualiopiDocuments: QualiopiDocument[] = [
     layout: 'hub',
     folders: [
       {
-        slug: 'course-descriptions',
-        title: 'Course descriptions',
-        description: 'Download current PRO Pack and TOEIC Pack course descriptions',
-        type: 'course-catalog',
-      },
-      {
         slug: 'website-modification-spreadsheet',
         title: 'Go to website modification spreadsheet',
         description: 'View and update the website modification tracking spreadsheet.',

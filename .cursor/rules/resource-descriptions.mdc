@@ -10,3 +10,7 @@ When creating or updating a resource, leave `description` empty (`null`). Do not
 Other resources on this platform do not have one. Do not invent a sentence such as "Look carefully..." and store it as the resource description.
 
 Instructions that belong inside the worksheet can stay in the worksheet content. Those are separate from the description shown under the title in the resources list and on the assignment page.
+
+Do not write the category (Everyday English, Grammar, and so on) in the worksheet header or under the title.
+
+Do not add bookmark stars. Leave sections without `data-bookmarkable` unless the user asks for a star on a specific section.
