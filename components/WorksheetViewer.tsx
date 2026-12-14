@@ -969,9 +969,10 @@ export default function WorksheetViewer({
     }
   }, [hasGrammarInputs])
 
-  // Sequential listening audio: one player, multiple sources (e.g. conversation then questions)
+  // Sequential listening audio: one player, multiple sources (e.g. conversation then questions).
+  // The worksheet HTML is not in the DOM until after the first client render, so this must wait for that.
   useEffect(() => {
-    if (!contentRef.current || !resource.content.includes('data-itl-chained-audio')) return
+    if (!isClientMounted || !contentRef.current || !resource.content.includes('data-itl-chained-audio')) return
 
     const cleanups: Array<() => void> = []
 
@@ -1029,7 +1030,7 @@ export default function WorksheetViewer({
       cancelAnimationFrame(id)
       cleanups.forEach((fn) => fn())
     }
-  }, [resource.content])
+  }, [resource.content, isClientMounted])
   
   // Parse placement test answers from notes
   const getPlacementTestAnswers = () => {
@@ -1884,6 +1885,7 @@ export default function WorksheetViewer({
     inputType = 'text',
     width,
     options = [],
+    radioLabels = [],
     textareaRows,
     textareaMinHeight,
   }: {
@@ -1893,6 +1895,7 @@ export default function WorksheetViewer({
     inputType?: 'text' | 'textarea' | 'select' | 'radio'
     width?: string
     options?: string[]
+    radioLabels?: string[]
     textareaRows?: number
     textareaMinHeight?: string
   }) {
@@ -1999,26 +2002,29 @@ export default function WorksheetViewer({
 
     if (inputType === 'radio') {
       const letters = options.length ? options : ['A', 'B', 'C', 'D']
+      const stacked = radioLabels.length > 0
       return (
         <div
           style={{
             display: 'flex',
-            alignItems: 'center',
-            flexWrap: 'wrap',
-            gap: '12px',
+            flexDirection: stacked ? 'column' : 'row',
+            alignItems: stacked ? 'stretch' : 'center',
+            flexWrap: stacked ? 'nowrap' : 'wrap',
+            gap: stacked ? '8px' : '12px',
           }}
         >
-          {letters.map((option) => (
+          {letters.map((option, index) => (
             <label
               key={option}
               style={{
                 display: 'flex',
-                alignItems: 'center',
-                gap: '6px',
+                alignItems: 'flex-start',
+                gap: '8px',
                 cursor: 'pointer',
                 fontSize: '15px',
-                fontWeight: 600,
+                fontWeight: stacked ? 500 : 600,
                 color: '#334155',
+                lineHeight: 1.45,
               }}
             >
               <input
@@ -2031,9 +2037,23 @@ export default function WorksheetViewer({
                   setLocalValue(newValue)
                   onChange(newValue)
                 }}
-                style={{ width: '18px', height: '18px', cursor: 'pointer' }}
+                style={{
+                  width: '18px',
+                  height: '18px',
+                  cursor: 'pointer',
+                  marginTop: stacked ? '2px' : 0,
+                  flexShrink: 0,
+                }}
               />
-              <span>{option}</span>
+              <span>
+                {stacked ? (
+                  <>
+                    <strong>({option})</strong> {radioLabels[index] || ''}
+                  </>
+                ) : (
+                  option
+                )}
+              </span>
             </label>
           ))}
         </div>
@@ -2086,6 +2106,11 @@ export default function WorksheetViewer({
             .split('|')
             .map((option) => option.trim())
             .filter(Boolean)
+        const radioLabels =
+          (container.getAttribute('data-grammar-radio-labels') || '')
+            .split('|')
+            .map((label) => label.trim())
+            .filter(Boolean)
         const configuredWidth = (container as HTMLElement).style.minWidth || (container as HTMLElement).style.width || undefined
         const textareaRows = parseInt(container.getAttribute('data-grammar-textarea-rows') || '', 10)
         const textareaMinHeight = (container as HTMLElement).style.minHeight || undefined
@@ -2120,6 +2145,7 @@ export default function WorksheetViewer({
               inputType={inputType}
               width={configuredWidth}
               options={options}
+              radioLabels={radioLabels}
               textareaRows={Number.isFinite(textareaRows) ? textareaRows : undefined}
               textareaMinHeight={textareaMinHeight}
             />
@@ -2178,6 +2204,11 @@ export default function WorksheetViewer({
             .split('|')
             .map((option) => option.trim())
             .filter(Boolean)
+        const radioLabels =
+          (container.getAttribute('data-grammar-radio-labels') || '')
+            .split('|')
+            .map((label) => label.trim())
+            .filter(Boolean)
         const configuredWidth = (container as HTMLElement).style.minWidth || (container as HTMLElement).style.width || undefined
         const textareaRows = parseInt(container.getAttribute('data-grammar-textarea-rows') || '', 10)
         const textareaMinHeight = (container as HTMLElement).style.minHeight || undefined
@@ -2192,6 +2223,7 @@ export default function WorksheetViewer({
               inputType={inputType}
               width={configuredWidth}
               options={options}
+              radioLabels={radioLabels}
               textareaRows={Number.isFinite(textareaRows) ? textareaRows : undefined}
               textareaMinHeight={textareaMinHeight}
             />

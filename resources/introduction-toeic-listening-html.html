@@ -251,6 +251,22 @@
   .itl-script-panel .itl-dialogue-table {
     margin-bottom: 4px;
   }
+  .itl-example {
+    margin-bottom: 28px;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    background: #f8fafc;
+  }
+  .itl-example summary {
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 15px;
+    color: #1e3a8a;
+    padding: 14px 18px;
+  }
+  .itl-example-panel {
+    padding: 0 18px 18px;
+  }
   @media print {
     .itl-check-section {
       display: block;
@@ -262,7 +278,8 @@
       break-inside: avoid;
       page-break-inside: avoid;
     }
-    .itl-script-panel {
+    .itl-script-panel,
+    .itl-example-panel {
       display: block !important;
     }
   }
@@ -510,8 +527,9 @@
       <p style="margin: 0; font-size: 14px; color: #334155;"><strong>Directions:</strong> You will hear some conversations between two or more people. You will be asked to answer three questions about what the speakers say in each conversation. Select the best response to each question and click on the letter (A), (B), (C), or (D). The conversations will not appear on the screen and will be spoken only one time.</p>
     </div>
 
-    <div style="margin-bottom: 28px; padding: 18px 20px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px;" class="itl-keep-together">
-      <p style="margin: 0 0 12px 0; font-size: 15px; font-weight: 600; color: #1e3a8a;">Example</p>
+    <details class="itl-example">
+      <summary>Example</summary>
+      <div class="itl-example-panel">
       <p style="margin: 0 0 10px 0; font-size: 14px; color: #475569;"><strong>You will hear:</strong></p>
       <table class="itl-dialogue-table itl-keep-together">
         <tr><td>Woman:</td><td>Hi Daniel, do you have a minute to talk about the client presentation tomorrow?</td></tr>
@@ -552,85 +570,50 @@
         </ul>
       </div>
       <p style="margin: 0; font-size: 14px; color: #334155;"><strong>You will answer:</strong> <span style="font-weight: 700; color: #4338ca;">D, B, C</span></p>
-    </div>
+      </div>
+    </details>
 
     <p style="font-size: 15px; margin: 0 0 18px 0; color: #475569;">Listen once to each recording below (each clip plays the conversation, then the questions). The questions and answer choices are shown on the screen. Choose <strong>A</strong>, <strong>B</strong>, <strong>C</strong>, or <strong>D</strong> for each item, then click <strong>Check Answers</strong>.</p>
 
     <div style="margin-bottom: 28px; padding: 18px 20px; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px;" class="itl-keep-together">
       <p style="margin: 0 0 8px 0; font-size: 14px; font-weight: 600; color: #1e3a8a;" class="screen-only">Audio: Part 3 A</p>
-      <audio class="itl-audio screen-only" controls preload="metadata" data-itl-chained-audio="true" data-itl-audio-sources="/images/toeic-intro-listening/part-3-piste-45.mp3|/images/toeic-intro-listening/part-3-piste-46.mp3">Your browser does not support audio playback.</audio>
+      <audio class="itl-audio screen-only" controls preload="metadata" src="/images/toeic-intro-listening/part-3-piste-45.mp3" data-itl-chained-audio="true" data-itl-audio-sources="/images/toeic-intro-listening/part-3-piste-45.mp3|/images/toeic-intro-listening/part-3-piste-46.mp3">Your browser does not support audio playback.</audio>
 
       <div class="itl-conv-question itl-keep-together">
         <p style="margin: 0 0 8px 0; font-size: 15px; font-weight: 600; color: #334155;">1. Where most likely are the speakers?</p>
-        <ul class="itl-conv-options">
-          <li>(A) In a garage</li>
-          <li>(B) At the man&apos;s workplace</li>
-          <li>(C) At the woman&apos;s workplace</li>
-          <li>(D) In a supermarket</li>
-        </ul>
-        <span data-grammar-input="listening-conv-q1" data-grammar-input-type="radio" data-correct="C" style="display: block;"></span>
+        <span data-grammar-input="listening-conv-q1" data-grammar-input-type="radio" data-correct="C" data-grammar-radio-labels="In a garage|At the man&apos;s workplace|At the woman&apos;s workplace|In a supermarket" style="display: block;"></span>
       </div>
       <div class="itl-conv-question itl-keep-together">
         <p style="margin: 0 0 8px 0; font-size: 15px; font-weight: 600; color: #334155;">2. When will the man return?</p>
-        <ul class="itl-conv-options">
-          <li>(A) After lunch</li>
-          <li>(B) In 5 minutes</li>
-          <li>(C) Tomorrow</li>
-          <li>(D) In an hour</li>
-        </ul>
-        <span data-grammar-input="listening-conv-q2" data-grammar-input-type="radio" data-correct="A" style="display: block;"></span>
+        <span data-grammar-input="listening-conv-q2" data-grammar-input-type="radio" data-correct="A" data-grammar-radio-labels="After lunch|In 5 minutes|Tomorrow|In an hour" style="display: block;"></span>
       </div>
       <div class="itl-conv-question itl-keep-together">
         <p style="margin: 0 0 8px 0; font-size: 15px; font-weight: 600; color: #334155;">3. What will the man show when he returns?</p>
-        <ul class="itl-conv-options">
-          <li>(A) Some ID</li>
-          <li>(B) A prescription</li>
-          <li>(C) A document from the insurance</li>
-          <li>(D) His driver&apos;s license</li>
-        </ul>
-        <span data-grammar-input="listening-conv-q3" data-grammar-input-type="radio" data-correct="B" style="display: block;"></span>
+        <span data-grammar-input="listening-conv-q3" data-grammar-input-type="radio" data-correct="B" data-grammar-radio-labels="Some ID|A prescription|A document from the insurance|His driver&apos;s license" style="display: block;"></span>
       </div>
     </div>
 
     <div style="margin-bottom: 28px; padding: 18px 20px; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px;" class="itl-keep-together">
       <p style="margin: 0 0 8px 0; font-size: 14px; font-weight: 600; color: #1e3a8a;" class="screen-only">Audio: Part 3 B</p>
-      <audio class="itl-audio screen-only" controls preload="metadata" data-itl-chained-audio="true" data-itl-audio-sources="/images/toeic-intro-listening/part-3-piste-47.mp3|/images/toeic-intro-listening/part-3-piste-48.mp3">Your browser does not support audio playback.</audio>
+      <audio class="itl-audio screen-only" controls preload="metadata" src="/images/toeic-intro-listening/part-3-piste-47.mp3" data-itl-chained-audio="true" data-itl-audio-sources="/images/toeic-intro-listening/part-3-piste-47.mp3|/images/toeic-intro-listening/part-3-piste-48.mp3">Your browser does not support audio playback.</audio>
 
       <div class="itl-conv-question itl-keep-together">
         <p style="margin: 0 0 8px 0; font-size: 15px; font-weight: 600; color: #334155;">4. Where does the man probably work?</p>
-        <ul class="itl-conv-options">
-          <li>(A) In a service station</li>
-          <li>(B) In a supermarket</li>
-          <li>(C) In a garage</li>
-          <li>(D) In a pharmacy</li>
-        </ul>
-        <span data-grammar-input="listening-conv-q4" data-grammar-input-type="radio" data-correct="B" style="display: block;"></span>
+        <span data-grammar-input="listening-conv-q4" data-grammar-input-type="radio" data-correct="B" data-grammar-radio-labels="In a service station|In a supermarket|In a garage|In a pharmacy" style="display: block;"></span>
       </div>
       <div class="itl-conv-question itl-keep-together">
         <p style="margin: 0 0 8px 0; font-size: 15px; font-weight: 600; color: #334155;">5. What is going to happen tomorrow?</p>
-        <ul class="itl-conv-options">
-          <li>(A) A special offer will start.</li>
-          <li>(B) The store will be closed.</li>
-          <li>(C) A special offer will end.</li>
-          <li>(D) The store will open early.</li>
-        </ul>
-        <span data-grammar-input="listening-conv-q5" data-grammar-input-type="radio" data-correct="B" style="display: block;"></span>
+        <span data-grammar-input="listening-conv-q5" data-grammar-input-type="radio" data-correct="B" data-grammar-radio-labels="A special offer will start.|The store will be closed.|A special offer will end.|The store will open early." style="display: block;"></span>
       </div>
       <div class="itl-conv-question itl-keep-together">
         <p style="margin: 0 0 8px 0; font-size: 15px; font-weight: 600; color: #334155;">6. What will the woman probably do next?</p>
-        <ul class="itl-conv-options">
-          <li>(A) Return her items to the shelves</li>
-          <li>(B) Pay by card</li>
-          <li>(C) Pay by check</li>
-          <li>(D) Add an item to her cart</li>
-        </ul>
-        <span data-grammar-input="listening-conv-q6" data-grammar-input-type="radio" data-correct="D" style="display: block;"></span>
+        <span data-grammar-input="listening-conv-q6" data-grammar-input-type="radio" data-correct="D" data-grammar-radio-labels="Return her items to the shelves|Pay by card|Pay by check|Add an item to her cart" style="display: block;"></span>
       </div>
     </div>
 
     <div style="margin-bottom: 0; padding: 18px 20px; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px;" class="itl-keep-together">
       <p style="margin: 0 0 8px 0; font-size: 14px; font-weight: 600; color: #1e3a8a;" class="screen-only">Audio: Part 3 C</p>
-      <audio class="itl-audio screen-only" controls preload="metadata" data-itl-chained-audio="true" data-itl-audio-sources="/images/toeic-intro-listening/part-3-piste-49.mp3|/images/toeic-intro-listening/part-3-piste-50.mp3">Your browser does not support audio playback.</audio>
+      <audio class="itl-audio screen-only" controls preload="metadata" src="/images/toeic-intro-listening/part-3-piste-49.mp3" data-itl-chained-audio="true" data-itl-audio-sources="/images/toeic-intro-listening/part-3-piste-49.mp3|/images/toeic-intro-listening/part-3-piste-50.mp3">Your browser does not support audio playback.</audio>
 
       <div class="itl-invoice-box itl-keep-together" aria-label="Invoice">
         <p><strong>Invoice n&deg; 563-04</strong></p>
@@ -642,33 +625,15 @@
 
       <div class="itl-conv-question itl-keep-together">
         <p style="margin: 0 0 8px 0; font-size: 15px; font-weight: 600; color: #334155;">7. Where most likely are the speakers?</p>
-        <ul class="itl-conv-options">
-          <li>(A) In a car park</li>
-          <li>(B) At the woman&apos;s work</li>
-          <li>(C) At a garage</li>
-          <li>(D) In the woman&apos;s house</li>
-        </ul>
-        <span data-grammar-input="listening-conv-q7" data-grammar-input-type="radio" data-correct="C" style="display: block;"></span>
+        <span data-grammar-input="listening-conv-q7" data-grammar-input-type="radio" data-correct="C" data-grammar-radio-labels="In a car park|At the woman&apos;s work|At a garage|In the woman&apos;s house" style="display: block;"></span>
       </div>
       <div class="itl-conv-question itl-keep-together">
         <p style="margin: 0 0 8px 0; font-size: 15px; font-weight: 600; color: #334155;">8. What does the man suggest the woman might like to do?</p>
-        <ul class="itl-conv-options">
-          <li>(A) Buy four tires</li>
-          <li>(B) Check the work done on the car</li>
-          <li>(C) Pay her invoice in instalments</li>
-          <li>(D) Get a refund</li>
-        </ul>
-        <span data-grammar-input="listening-conv-q8" data-grammar-input-type="radio" data-correct="B" style="display: block;"></span>
+        <span data-grammar-input="listening-conv-q8" data-grammar-input-type="radio" data-correct="B" data-grammar-radio-labels="Buy four tires|Check the work done on the car|Pay her invoice in instalments|Get a refund" style="display: block;"></span>
       </div>
       <div class="itl-conv-question itl-keep-together">
         <p style="margin: 0 0 8px 0; font-size: 15px; font-weight: 600; color: #334155;">9. How much will the woman pay?</p>
-        <ul class="itl-conv-options">
-          <li>(A) $50</li>
-          <li>(B) $100</li>
-          <li>(C) $150</li>
-          <li>(D) $250</li>
-        </ul>
-        <span data-grammar-input="listening-conv-q9" data-grammar-input-type="radio" data-correct="C" style="display: block;"></span>
+        <span data-grammar-input="listening-conv-q9" data-grammar-input-type="radio" data-correct="C" data-grammar-radio-labels="$50|$100|$150|$250" style="display: block;"></span>
       </div>
     </div>
     </div>
@@ -755,7 +720,7 @@
 
     <div style="margin-bottom: 28px; padding: 18px 20px; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px;" class="itl-keep-together">
       <p style="margin: 0 0 8px 0; font-size: 14px; font-weight: 600; color: #1e3a8a;" class="screen-only">Audio: Part 4 A</p>
-      <audio class="itl-audio screen-only" controls preload="metadata" data-itl-chained-audio="true" data-itl-audio-sources="/images/toeic-intro-listening/part-4-piste-01.mp3|/images/toeic-intro-listening/part-4-piste-02.mp3">Your browser does not support audio playback.</audio>
+      <audio class="itl-audio screen-only" controls preload="metadata" src="/images/toeic-intro-listening/part-4-piste-01.mp3" data-itl-chained-audio="true" data-itl-audio-sources="/images/toeic-intro-listening/part-4-piste-01.mp3|/images/toeic-intro-listening/part-4-piste-02.mp3">Your browser does not support audio playback.</audio>
 
       <div class="itl-conv-question itl-keep-together">
         <p style="margin: 0 0 8px 0; font-size: 15px; font-weight: 600; color: #334155;">1. How did Gary Diaz become famous?</p>
@@ -791,7 +756,7 @@
 
     <div style="margin-bottom: 28px; padding: 18px 20px; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px;" class="itl-keep-together">
       <p style="margin: 0 0 8px 0; font-size: 14px; font-weight: 600; color: #1e3a8a;" class="screen-only">Audio: Part 4 B</p>
-      <audio class="itl-audio screen-only" controls preload="metadata" data-itl-chained-audio="true" data-itl-audio-sources="/images/toeic-intro-listening/part-4-piste-03.mp3|/images/toeic-intro-listening/part-4-piste-04.mp3">Your browser does not support audio playback.</audio>
+      <audio class="itl-audio screen-only" controls preload="metadata" src="/images/toeic-intro-listening/part-4-piste-03.mp3" data-itl-chained-audio="true" data-itl-audio-sources="/images/toeic-intro-listening/part-4-piste-03.mp3|/images/toeic-intro-listening/part-4-piste-04.mp3">Your browser does not support audio playback.</audio>
 
       <div class="itl-conv-question itl-keep-together">
         <p style="margin: 0 0 8px 0; font-size: 15px; font-weight: 600; color: #334155;">4. Where most likely is the speaker?</p>
@@ -827,7 +792,7 @@
 
     <div style="margin-bottom: 0; padding: 18px 20px; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px;" class="itl-keep-together">
       <p style="margin: 0 0 8px 0; font-size: 14px; font-weight: 600; color: #1e3a8a;" class="screen-only">Audio: Part 4 C</p>
-      <audio class="itl-audio screen-only" controls preload="metadata" data-itl-chained-audio="true" data-itl-audio-sources="/images/toeic-intro-listening/part-4-piste-05.mp3|/images/toeic-intro-listening/part-4-piste-06.mp3">Your browser does not support audio playback.</audio>
+      <audio class="itl-audio screen-only" controls preload="metadata" src="/images/toeic-intro-listening/part-4-piste-05.mp3" data-itl-chained-audio="true" data-itl-audio-sources="/images/toeic-intro-listening/part-4-piste-05.mp3|/images/toeic-intro-listening/part-4-piste-06.mp3">Your browser does not support audio playback.</audio>
 
       <div class="itl-specials-box itl-keep-together" aria-label="Tonight's specials">
         <p class="itl-specials-title">Specials</p>
