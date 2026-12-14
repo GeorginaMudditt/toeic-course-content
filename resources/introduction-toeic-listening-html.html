@@ -179,53 +179,92 @@
     color: #cbd5e1;
     margin-top: 2px;
   }
-  .itl-transcripts {
-    margin-top: 32px;
-    padding-top: 24px;
-    border-top: 2px solid #e5e7eb;
+  .itl-check-section {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    column-gap: 12px;
   }
-  .itl-transcript-block {
-    margin-bottom: 26px;
+  .itl-section-body {
+    flex: 1 0 100%;
+    min-width: 0;
   }
-  .itl-transcript-block:last-child {
-    margin-bottom: 0;
+  .itl-check-section > .grammar-check-controls {
+    order: 1;
+    flex: 0 0 auto;
+    margin-top: 16px !important;
   }
-  .itl-transcript-block h4 {
-    font-size: 16px;
-    font-weight: 700;
-    margin: 0 0 10px;
-    color: #1e3a8a;
-  }
-  .itl-transcript-box {
-    padding: 12px 14px;
-    background: #f8fafc;
-    border: 1px solid #e2e8f0;
+  .itl-script {
+    order: 2;
+    flex: 0 0 auto;
+    align-self: flex-start;
+    margin-top: 16px;
+    max-width: 100%;
+    border: 1px solid #c7d2fe;
     border-radius: 8px;
+    background: #eef2ff;
+    box-sizing: border-box;
+  }
+  .itl-script[open] {
+    flex: 1 1 480px;
+    min-width: min(100%, 480px);
+  }
+  .itl-script summary {
+    cursor: pointer;
+    font-weight: 700;
+    font-size: 14px;
+    line-height: 1.2;
+    color: #1e3a8a;
+    padding: 8px 14px;
+  }
+  .itl-script-panel {
+    padding: 0 14px 14px;
     font-size: 14px;
     line-height: 1.65;
     color: #334155;
   }
-  .itl-transcript-box ul {
+  .itl-script-panel h3 {
+    font-size: 16px;
+    font-weight: 700;
+    margin: 0 0 12px;
+    color: #1e3a8a;
+  }
+  .itl-script-panel h4 {
+    font-size: 15px;
+    font-weight: 700;
+    margin: 14px 0 8px;
+    color: #1e3a8a;
+  }
+  .itl-script-panel ul {
     margin: 0;
     padding-left: 20px;
   }
-  .itl-transcript-box li {
-    margin-bottom: 6px;
+  .itl-script-panel li {
+    margin-bottom: 4px;
   }
-  .itl-transcript-box li:last-child {
-    margin-bottom: 0;
+  .itl-script-panel p {
+    margin: 12px 0 6px;
   }
-  .itl-transcript-questions {
-    margin-top: 12px;
-    padding-top: 12px;
-    border-top: 1px dashed #cbd5e1;
-    font-size: 14px;
-    color: #475569;
+  .itl-script-panel p:first-of-type {
+    margin-top: 0;
   }
-  .itl-transcript-questions p {
-    margin: 0 0 6px;
-    font-weight: 600;
-    color: #1e3a8a;
+  .itl-script-panel .itl-dialogue-table {
+    margin-bottom: 4px;
+  }
+  @media print {
+    .itl-check-section {
+      display: block;
+    }
+    .itl-script {
+      margin-top: 18px;
+      border: 1px solid #e2e8f0;
+      background: #f8fafc;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .itl-script-panel {
+      display: block !important;
+    }
   }
 </style>
 
@@ -256,7 +295,8 @@
     </div>
   </div>
 
-  <div style="margin-bottom: 24px; padding: 20px 22px; background: #ffffff; border-radius: 10px; border: 1px solid #c7d2fe; box-shadow: 0 2px 8px rgba(0,0,0,0.05);" class="itl-keep-together" data-grammar-per-section-check="true">
+  <div style="margin-bottom: 24px; padding: 20px 22px; background: #ffffff; border-radius: 10px; border: 1px solid #c7d2fe; box-shadow: 0 2px 8px rgba(0,0,0,0.05);" class="itl-keep-together itl-check-section" data-grammar-per-section-check="true">
+    <div class="itl-section-body">
     <h2 style="font-size: 20px; font-weight: bold; margin: 0 0 16px 0; color: #1e3a8a; border-bottom: 3px solid #6366f1; padding-bottom: 8px;">Photographs</h2>
 
     <div class="itl-directions-box itl-keep-together">
@@ -290,10 +330,10 @@
 
     <div style="margin-bottom: 28px; padding: 18px 20px; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px;" class="itl-keep-together">
       <p style="margin: 0 0 14px 0; font-size: 15px; font-weight: 600; color: #4338ca;">Exercise 9</p>
-      <img src="/images/toeic-intro-listening/deal-intro-toeic-listening.png" alt="Two men shaking hands in a meeting room while colleagues applaud" class="itl-photo-img" />
+      <img src="/images/toeic-intro-listening/deal-intro-toeic-listening.png" alt="Women clapping their hands" class="itl-photo-img" />
       <audio class="itl-audio screen-only" controls preload="metadata" src="/images/toeic-intro-listening/deal-audio.mp3">Your browser does not support audio playback.</audio>
       <p style="margin: 0 0 8px 0; font-size: 14px; color: #64748b;">Select your answer:</p>
-      <span data-grammar-input="listening-photo-q9" data-grammar-input-type="radio" data-correct="C" style="display: block;"></span>
+      <span data-grammar-input="listening-photo-q9" data-grammar-input-type="radio" data-correct="B" style="display: block;"></span>
     </div>
 
     <div style="margin-bottom: 0; padding: 18px 20px; background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px;" class="itl-keep-together">
@@ -303,9 +343,38 @@
       <p style="margin: 0 0 8px 0; font-size: 14px; color: #64748b;">Select your answer:</p>
       <span data-grammar-input="listening-photo-q24" data-grammar-input-type="radio" data-correct="C" style="display: block;"></span>
     </div>
+    </div>
+    <details class="itl-script">
+      <summary>Transcript</summary>
+      <div class="itl-script-panel">
+        <h3>Photographs</h3>
+        <h4>Exercise 3</h4>
+        <ul>
+          <li>A. The woman is putting a book on the table.</li>
+          <li>B. The woman is entering the library.</li>
+          <li>C. The woman is reading a book.</li>
+          <li>D. The woman is holding some books.</li>
+        </ul>
+        <h4>Exercise 9</h4>
+        <ul>
+          <li>A. They are sitting in an office.</li>
+          <li>B. The women are clapping their hands.</li>
+          <li>C. Everyone is shaking hands.</li>
+          <li>D. The men are bowing.</li>
+        </ul>
+        <h4>Exercise 24</h4>
+        <ul>
+          <li>A. Some people are eating in the kitchen.</li>
+          <li>B. The chef is tasting the dish.</li>
+          <li>C. Some people are working side by side.</li>
+          <li>D. The kitchen is full of activity.</li>
+        </ul>
+      </div>
+    </details>
   </div>
 
-  <div style="margin-bottom: 24px; padding: 20px 22px; background: #ffffff; border-radius: 10px; border: 1px solid #c7d2fe; box-shadow: 0 2px 8px rgba(0,0,0,0.05);" class="itl-keep-together itl-page-break" data-grammar-per-section-check="true">
+  <div style="margin-bottom: 24px; padding: 20px 22px; background: #ffffff; border-radius: 10px; border: 1px solid #c7d2fe; box-shadow: 0 2px 8px rgba(0,0,0,0.05);" class="itl-keep-together itl-page-break itl-check-section" data-grammar-per-section-check="true">
+    <div class="itl-section-body">
     <h2 style="font-size: 20px; font-weight: bold; margin: 0 0 16px 0; color: #1e3a8a; border-bottom: 3px solid #6366f1; padding-bottom: 8px;">Questions - Responses</h2>
 
     <div class="itl-directions-box itl-keep-together">
@@ -369,9 +438,71 @@
         <span data-grammar-input="listening-qr-q10" data-grammar-input-type="radio" data-grammar-input-options="A|B|C" data-correct="A" style="display: inline-block;"></span>
       </div>
     </div>
+    </div>
+    <details class="itl-script">
+      <summary>Transcript</summary>
+      <div class="itl-script-panel">
+        <h3>Questions - Responses</h3>
+        <p><strong>2.</strong> How often do you exercise?</p>
+        <ul>
+          <li>A. Twice a week.</li>
+          <li>B. I&apos;m afraid I forgot my homework.</li>
+          <li>C. I usually have just one or two.</li>
+        </ul>
+        <p><strong>3.</strong> Who is that man over there?</p>
+        <ul>
+          <li>A. Yes, that&apos;s right.</li>
+          <li>B. It&apos;s my new car.</li>
+          <li>C. Actually, he&apos;s my new manager.</li>
+        </ul>
+        <p><strong>4.</strong> When are you going on vacation?</p>
+        <ul>
+          <li>A. To Jamaica.</li>
+          <li>B. Last week.</li>
+          <li>C. On Monday.</li>
+        </ul>
+        <p><strong>5.</strong> How are you going to San Francisco?</p>
+        <ul>
+          <li>A. Fine, thanks.</li>
+          <li>B. I think I&apos;ll drive.</li>
+          <li>C. Yes, I have no other choice.</li>
+        </ul>
+        <p><strong>6.</strong> How many slides have you prepared for your presentation?</p>
+        <ul>
+          <li>A. Half a dozen, I think.</li>
+          <li>B. As soon as possible.</li>
+          <li>C. Not much.</li>
+        </ul>
+        <p><strong>7.</strong> Which shirt did you finally buy?</p>
+        <ul>
+          <li>A. It was a present.</li>
+          <li>B. No, I decided to borrow it.</li>
+          <li>C. The blue one.</li>
+        </ul>
+        <p><strong>8.</strong> How much longer will it take to complete the project?</p>
+        <ul>
+          <li>A. I think it&apos;s shorter.</li>
+          <li>B. You can give it to me if you want.</li>
+          <li>C. About a week.</li>
+        </ul>
+        <p><strong>9.</strong> How far is your house from here?</p>
+        <ul>
+          <li>A. Only two streets away.</li>
+          <li>B. It&apos;s not mine.</li>
+          <li>C. So far, not bad.</li>
+        </ul>
+        <p><strong>10.</strong> What is your new boss like?</p>
+        <ul>
+          <li>A. She&apos;s very friendly.</li>
+          <li>B. I like it very much.</li>
+          <li>C. I&apos;d like two, please.</li>
+        </ul>
+      </div>
+    </details>
   </div>
 
-  <div style="margin-bottom: 24px; padding: 20px 22px; background: #ffffff; border-radius: 10px; border: 1px solid #c7d2fe; box-shadow: 0 2px 8px rgba(0,0,0,0.05);" class="itl-keep-together itl-page-break" data-grammar-per-section-check="true">
+  <div style="margin-bottom: 24px; padding: 20px 22px; background: #ffffff; border-radius: 10px; border: 1px solid #c7d2fe; box-shadow: 0 2px 8px rgba(0,0,0,0.05);" class="itl-keep-together itl-page-break itl-check-section" data-grammar-per-section-check="true">
+    <div class="itl-section-body">
     <h2 style="font-size: 20px; font-weight: bold; margin: 0 0 16px 0; color: #1e3a8a; border-bottom: 3px solid #6366f1; padding-bottom: 8px;">Conversations</h2>
 
     <div class="itl-directions-box itl-keep-together">
@@ -540,9 +671,42 @@
         <span data-grammar-input="listening-conv-q9" data-grammar-input-type="radio" data-correct="C" style="display: block;"></span>
       </div>
     </div>
+    </div>
+    <details class="itl-script">
+      <summary>Transcript</summary>
+      <div class="itl-script-panel">
+        <h3>Conversations</h3>
+        <h4>Part 3 A — Conversation</h4>
+        <table class="itl-dialogue-table">
+          <tr><td>Customer</td><td>Hello. I&apos;ve been suffering a little from heartburn lately. What can you recommend?</td></tr>
+          <tr><td>Pharmacist</td><td>These tablets are very effective. Just make sure you don&apos;t take them on an empty stomach. It&apos;s best to take them in the middle of your evening meal, in fact.</td></tr>
+          <tr><td>Customer</td><td>Do I need a prescription for them?</td></tr>
+          <tr><td>Pharmacist</td><td>They&apos;ll be cheaper with a prescription, but it&apos;s not absolutely necessary.</td></tr>
+          <tr><td>Customer</td><td>Well, I have a consultation with my doctor later this morning, so I&apos;ll ask him for one then. I&apos;ll come back this afternoon.</td></tr>
+        </table>
+        <h4>Part 3 B — Conversation</h4>
+        <table class="itl-dialogue-table">
+          <tr><td>Man</td><td>Good afternoon, Madam. Please take your articles out of the cart and place them on the belt.</td></tr>
+          <tr><td>Woman</td><td>Yes, of course. This special offer cheese is a really good deal. I think I&apos;ll come back tomorrow and get some more. What time do you open tomorrow?</td></tr>
+          <tr><td>Man</td><td>Tomorrow is stock taking. We&apos;ll be closed all day.</td></tr>
+          <tr><td>Woman</td><td>Oh. In that case, I&apos;d better add some more to my purchases now. Can I run and get some?</td></tr>
+          <tr><td>Man</td><td>Certainly. There&apos;s no one else waiting in line at my checkout.</td></tr>
+        </table>
+        <h4>Part 3 C — Conversation</h4>
+        <table class="itl-dialogue-table">
+          <tr><td>Woman</td><td>Hi. I&apos;ve come to pick up my car and to pay. Is it ready?</td></tr>
+          <tr><td>Man</td><td>Absolutely. The work was carried out earlier this morning. Would you like to look your vehicle over before paying?</td></tr>
+          <tr><td>Woman</td><td>I&apos;m sure that won&apos;t be necessary. Thank you.</td></tr>
+          <tr><td>Man</td><td>Here is the invoice.</td></tr>
+          <tr><td>Woman</td><td>Just a minute. I&apos;m not sure it is correct. I saw that your rear tires were still in pretty good condition, so we only took off the two front tires.</td></tr>
+          <tr><td>Man</td><td>So the total comes to $150, in fact. Would you like to pay by check or credit card?</td></tr>
+        </table>
+      </div>
+    </details>
   </div>
 
-  <div style="margin-bottom: 24px; padding: 20px 22px; background: #ffffff; border-radius: 10px; border: 1px solid #c7d2fe; box-shadow: 0 2px 8px rgba(0,0,0,0.05);" class="itl-keep-together itl-page-break" data-grammar-per-section-check="true">
+  <div style="margin-bottom: 24px; padding: 20px 22px; background: #ffffff; border-radius: 10px; border: 1px solid #c7d2fe; box-shadow: 0 2px 8px rgba(0,0,0,0.05);" class="itl-keep-together itl-page-break itl-check-section" data-grammar-per-section-check="true">
+    <div class="itl-section-body">
     <h2 style="font-size: 20px; font-weight: bold; margin: 0 0 16px 0; color: #1e3a8a; border-bottom: 3px solid #6366f1; padding-bottom: 8px;">Talks</h2>
 
     <div class="itl-directions-box itl-keep-together">
@@ -706,6 +870,19 @@
         <span data-grammar-input="listening-talk-q9" data-grammar-input-type="radio" data-correct="C" style="display: block;"></span>
       </div>
     </div>
+    </div>
+    <details class="itl-script">
+      <summary>Transcript</summary>
+      <div class="itl-script-panel">
+        <h3>Talks</h3>
+        <h4>Part 4 A — Talk</h4>
+        <p>Good morning and welcome back. This is Anushka King for <em>Live Food Today</em>. And this morning, I&apos;ll be interviewing Gary Diaz, head chef at Magazinezine, the hottest restaurant of the moment. Mr Diaz has become famous as a world-class vegetarian chef through his own primetime TV cooking show. We&apos;ll get his views on the latest developments in vegetarian cooking and his adventures in the Australian desert and the jungles of Papua New Guinea, tracking down rare and unique ingredients. So stay tuned to this station for Gary Diaz. But first, it&apos;s over to the newsroom for the latest bulletin and a weather report with Jackie Crane. Over to you, Jackie.</p>
+        <h4>Part 4 B — Talk</h4>
+        <p>As you all know, this equipment was designed especially for our facility. For those of you who learned the process on our old machinery, there are a certain number of things that you are going to have to relearn in order to operate this equipment. The main difference lies in the various security features. Before, in order to perform an emergency shutdown, you had to key in a special code, whereas now, all you need to do is push this button three times in quick succession. That way, there will be no more problems with operators forgetting the code.</p>
+        <h4>Part 4 C — Talk</h4>
+        <p>Good evening and welcome to Mashiko&apos;s. It is a pleasure to have you dining with us tonight. My name is Aiko and I will be serving you. To start off your evening, I can recommend a selection of sushi prepared for you at your table by our chef. All of our fish is purchased the same day from the local fish market. You can see tonight&apos;s specials on the chalkboard, but be aware that the first one has sold out. I will bring you the menu and leave you to look over our other dishes before I take your order.</p>
+      </div>
+    </details>
   </div>
 
 </div>
@@ -719,7 +896,7 @@
       <ul class="itl-answer-list" style="padding-left: 0; font-size: 15px; list-style-type: none; margin: 0;">
         <li style="margin-bottom: 14px;"><strong>Example — A</strong> — He is stretching out his arm (snowboard photo).</li>
         <li style="margin-bottom: 14px;"><strong>Exercise 3 — D</strong> — The woman is holding some books (library photo).</li>
-        <li style="margin-bottom: 14px;"><strong>Exercise 9 — C</strong> — Everyone is shaking hands (business meeting photo).</li>
+        <li style="margin-bottom: 14px;"><strong>Exercise 9 — B</strong> — The women are clapping their hands (business meeting photo).</li>
         <li style="margin-bottom: 0;"><strong>Exercise 24 — C</strong> — Some people are working side by side (kitchen photo).</li>
       </ul>
     </div>
@@ -758,162 +935,6 @@
         <li style="margin-bottom: 14px;"><strong>Part 4 B</strong> — 4. D (in a production unit); 5. B (the security characteristics); 6. B (a code).</li>
         <li style="margin-bottom: 0;"><strong>Part 4 C</strong> — 7. D (a waitress); 8. A (Teriyaki Chicken sold out); 9. C (the patrons will receive the menus).</li>
       </ul>
-    </div>
-
-    <div class="itl-transcripts itl-keep-together">
-      <h2 style="font-size: 22px; font-weight: bold; margin-bottom: 20px; color: #000;">Audio Scripts</h2>
-
-      <div class="itl-transcript-block">
-        <h3 style="font-size: 19px; font-weight: bold; margin-bottom: 12px; color: #000;">Photographs</h3>
-
-        <h4>Exercise 3</h4>
-        <div class="itl-transcript-box">
-          <ul>
-            <li>A. The woman is putting a book on the table.</li>
-            <li>B. The woman is entering the library.</li>
-            <li>C. The woman is reading a book.</li>
-            <li>D. The woman is holding some books.</li>
-          </ul>
-        </div>
-
-        <h4 style="margin-top: 16px;">Exercise 9</h4>
-        <div class="itl-transcript-box">
-          <ul>
-            <li>A. They are sitting in an office.</li>
-            <li>B. The women are clapping their hands.</li>
-            <li>C. Everyone is shaking hands.</li>
-            <li>D. The men are bowing.</li>
-          </ul>
-        </div>
-
-        <h4 style="margin-top: 16px;">Exercise 24</h4>
-        <div class="itl-transcript-box">
-          <ul>
-            <li>A. Some people are eating in the kitchen.</li>
-            <li>B. The chef is tasting the dish.</li>
-            <li>C. Some people are working side by side.</li>
-            <li>D. The kitchen is full of activity.</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="itl-transcript-block">
-        <h3 style="font-size: 19px; font-weight: bold; margin-bottom: 12px; color: #000;">Questions - Responses</h3>
-        <h4>Practice (Part 2)</h4>
-        <div class="itl-transcript-box">
-          <p style="margin: 0 0 10px;"><strong>2.</strong> How often do you exercise?</p>
-          <ul>
-            <li>A. Twice a week.</li>
-            <li>B. I&apos;m afraid I forgot my homework.</li>
-            <li>C. I usually have just one or two.</li>
-          </ul>
-          <p style="margin: 14px 0 10px;"><strong>3.</strong> Who is that man over there?</p>
-          <ul>
-            <li>A. Yes, that&apos;s right.</li>
-            <li>B. It&apos;s my new car.</li>
-            <li>C. Actually, he&apos;s my new manager.</li>
-          </ul>
-          <p style="margin: 14px 0 10px;"><strong>4.</strong> When are you going on vacation?</p>
-          <ul>
-            <li>A. To Jamaica.</li>
-            <li>B. Last week.</li>
-            <li>C. On Monday.</li>
-          </ul>
-          <p style="margin: 14px 0 10px;"><strong>5.</strong> How are you going to San Francisco?</p>
-          <ul>
-            <li>A. Fine, thanks.</li>
-            <li>B. I think I&apos;ll drive.</li>
-            <li>C. Yes, I have no other choice.</li>
-          </ul>
-          <p style="margin: 14px 0 10px;"><strong>6.</strong> How many slides have you prepared for your presentation?</p>
-          <ul>
-            <li>A. Half a dozen, I think.</li>
-            <li>B. As soon as possible.</li>
-            <li>C. Not much.</li>
-          </ul>
-          <p style="margin: 14px 0 10px;"><strong>7.</strong> Which shirt did you finally buy?</p>
-          <ul>
-            <li>A. It was a present.</li>
-            <li>B. No, I decided to borrow it.</li>
-            <li>C. The blue one.</li>
-          </ul>
-          <p style="margin: 14px 0 10px;"><strong>8.</strong> How much longer will it take to complete the project?</p>
-          <ul>
-            <li>A. I think it&apos;s shorter.</li>
-            <li>B. You can give it to me if you want.</li>
-            <li>C. About a week.</li>
-          </ul>
-          <p style="margin: 14px 0 10px;"><strong>9.</strong> How far is your house from here?</p>
-          <ul>
-            <li>A. Only two streets away.</li>
-            <li>B. It&apos;s not mine.</li>
-            <li>C. So far, not bad.</li>
-          </ul>
-          <p style="margin: 14px 0 0;"><strong>10.</strong> What is your new boss like?</p>
-          <ul>
-            <li>A. She&apos;s very friendly.</li>
-            <li>B. I like it very much.</li>
-            <li>C. I&apos;d like two, please.</li>
-          </ul>
-        </div>
-      </div>
-
-      <div class="itl-transcript-block">
-        <h3 style="font-size: 19px; font-weight: bold; margin-bottom: 12px; color: #000;">Conversations</h3>
-
-        <h4>Part 3 A — Conversation</h4>
-        <div class="itl-transcript-box">
-          <table class="itl-dialogue-table">
-            <tr><td>Customer</td><td>Hello. I&apos;ve been suffering a little from heartburn lately. What can you recommend?</td></tr>
-            <tr><td>Pharmacist</td><td>These tablets are very effective. Just make sure you don&apos;t take them on an empty stomach. It&apos;s best to take them in the middle of your evening meal, in fact.</td></tr>
-            <tr><td>Customer</td><td>Do I need a prescription for them?</td></tr>
-            <tr><td>Pharmacist</td><td>They&apos;ll be cheaper with a prescription, but it&apos;s not absolutely necessary.</td></tr>
-            <tr><td>Customer</td><td>Well, I have a consultation with my doctor later this morning, so I&apos;ll ask him for one then. I&apos;ll come back this afternoon.</td></tr>
-          </table>
-        </div>
-
-        <h4 style="margin-top: 16px;">Part 3 B — Conversation</h4>
-        <div class="itl-transcript-box">
-          <table class="itl-dialogue-table">
-            <tr><td>Man</td><td>Good afternoon, Madam. Please take your articles out of the cart and place them on the belt.</td></tr>
-            <tr><td>Woman</td><td>Yes, of course. This special offer cheese is a really good deal. I think I&apos;ll come back tomorrow and get some more. What time do you open tomorrow?</td></tr>
-            <tr><td>Man</td><td>Tomorrow is stock taking. We&apos;ll be closed all day.</td></tr>
-            <tr><td>Woman</td><td>Oh. In that case, I&apos;d better add some more to my purchases now. Can I run and get some?</td></tr>
-            <tr><td>Man</td><td>Certainly. There&apos;s no one else waiting in line at my checkout.</td></tr>
-          </table>
-        </div>
-
-        <h4 style="margin-top: 16px;">Part 3 C — Conversation</h4>
-        <div class="itl-transcript-box">
-          <table class="itl-dialogue-table">
-            <tr><td>Woman</td><td>Hi. I&apos;ve come to pick up my car and to pay. Is it ready?</td></tr>
-            <tr><td>Man</td><td>Absolutely. The work was carried out earlier this morning. Would you like to look your vehicle over before paying?</td></tr>
-            <tr><td>Woman</td><td>I&apos;m sure that won&apos;t be necessary. Thank you.</td></tr>
-            <tr><td>Man</td><td>Here is the invoice.</td></tr>
-            <tr><td>Woman</td><td>Just a minute. I&apos;m not sure it is correct. I saw that your rear tires were still in pretty good condition, so we only took off the two front tires.</td></tr>
-            <tr><td>Man</td><td>So the total comes to $150, in fact. Would you like to pay by check or credit card?</td></tr>
-          </table>
-        </div>
-      </div>
-
-      <div class="itl-transcript-block">
-        <h3 style="font-size: 19px; font-weight: bold; margin-bottom: 12px; color: #000;">Talks</h3>
-
-        <h4>Part 4 A — Talk</h4>
-        <div class="itl-transcript-box">
-          <p style="margin: 0;">Good morning and welcome back. This is Anushka King for <em>Live Food Today</em>. And this morning, I&apos;ll be interviewing Gary Diaz, head chef at Magazinezine, the hottest restaurant of the moment. Mr Diaz has become famous as a world-class vegetarian chef through his own primetime TV cooking show. We&apos;ll get his views on the latest developments in vegetarian cooking and his adventures in the Australian desert and the jungles of Papua New Guinea, tracking down rare and unique ingredients. So stay tuned to this station for Gary Diaz. But first, it&apos;s over to the newsroom for the latest bulletin and a weather report with Jackie Crane. Over to you, Jackie.</p>
-        </div>
-
-        <h4 style="margin-top: 16px;">Part 4 B — Talk</h4>
-        <div class="itl-transcript-box">
-          <p style="margin: 0;">As you all know, this equipment was designed especially for our facility. For those of you who learned the process on our old machinery, there are a certain number of things that you are going to have to relearn in order to operate this equipment. The main difference lies in the various security features. Before, in order to perform an emergency shutdown, you had to key in a special code, whereas now, all you need to do is push this button three times in quick succession. That way, there will be no more problems with operators forgetting the code.</p>
-        </div>
-
-        <h4 style="margin-top: 16px;">Part 4 C — Talk</h4>
-        <div class="itl-transcript-box">
-          <p style="margin: 0;">Good evening and welcome to Mashiko&apos;s. It is a pleasure to have you dining with us tonight. My name is Aiko and I will be serving you. To start off your evening, I can recommend a selection of sushi prepared for you at your table by our chef. All of our fish is purchased the same day from the local fish market. You can see tonight&apos;s specials on the chalkboard, but be aware that the first one has sold out. I will bring you the menu and leave you to look over our other dishes before I take your order.</p>
-        </div>
-      </div>
     </div>
   </div>
 </div>
